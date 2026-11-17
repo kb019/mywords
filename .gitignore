@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# A real profile should never be committed
+/.claude/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
