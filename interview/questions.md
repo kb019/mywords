@@ -7,3 +7,16 @@ Ask in small batches of 2 or 3 questions. Wait for the answers before moving on.
 1. What do you make, and on which platforms (YouTube, Shorts, Instagram, podcast, newsletter)?
 2. Who is your audience? Age, country, what they come to you for.
 3. What is your first language? Do you speak others on camera or in comments?
+
+## Batch 2: real writing samples
+
+Ask for 3 to 5 samples the user wrote without AI.
+
+1. Paste 3 to 5 things you wrote yourself. YouTube auto-transcripts of your videos are ideal because they capture how you really talk. Scripts, captions, comments and DMs work too.
+2. Are the samples in different moods or formats? If they are all one type, ask for one more from a different type.
+
+Tips to give the user:
+
+- Roughly 150 words or more per sample is plenty.
+- Do not clean them up first. Typos and rough grammar are useful.
+- Do not paste anything an AI helped with.

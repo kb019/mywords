@@ -3,3 +3,15 @@
 Many creators write English as a second or third language. Some patterns in their writing are mistakes they would fix. Others are the voice their audience loves. Only the creator can say which is which.
 
 **Never assume a non-native pattern is a mistake.** Ask.
+
+## Patterns to look for
+
+### Dropped articles
+
+Looks like: "I bought phone last week." "Battery is good."
+Ask: "You often skip 'a' and 'the'. Is that part of how you write, or should I add them?"
+
+### "Only" and "itself" for emphasis
+
+Looks like: "I used it two weeks only." "Price itself is the problem."
+Ask: "You use 'only' and 'itself' to stress a point. Keep it, or change to 'just' and 'alone'?"
