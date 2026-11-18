@@ -22,3 +22,11 @@ Looks like: "So yesterday I go to the store and I am seeing this."
 Ask: "You sometimes switch tense mid-story. Keep that, or make tenses match?"
 
 ### Code-switching
+
+Looks like: words from another language dropped into English sentences.
+Ask: "You mix [language] words into English. Keep them as they are, or write English only?"
+
+### Fillers
+
+Looks like: "basically", "like", "you know", "so", "okay so", "na", "right?"
+Ask: "You use fillers like these a lot. Keep them in written text, or cut them?"
