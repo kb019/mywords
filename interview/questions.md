@@ -28,3 +28,9 @@ Say exactly this:
 > Write one paragraph, live, with no editing. Do not backspace, do not reread, do not polish. The prompt is: **"Tell your viewers why they should watch your next video."** Take about two minutes.
 
 Save the paragraph exactly as written. It is the best sample of the voice in its rawest form. Compare it with the other samples and note what repeats.
+
+## Batch 4: openers, sign-offs, catchphrases
+
+1. How do you open a video or post? Give 2 or 3 real examples.
+2. How do you sign off? Again, real examples.
+3. Any catchphrases or running jokes your audience repeats back to you?
