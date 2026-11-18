@@ -10,3 +10,10 @@
 - Audience:
 - First language:
 - Other languages used on camera:
+
+## Openers
+
+<!-- Real examples, one per bullet. -->
+
+-
+

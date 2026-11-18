@@ -15,3 +15,10 @@ Ask: "You often skip 'a' and 'the'. Is that part of how you write, or should I a
 
 Looks like: "I used it two weeks only." "Price itself is the problem."
 Ask: "You use 'only' and 'itself' to stress a point. Keep it, or change to 'just' and 'alone'?"
+
+### Tense mixing
+
+Looks like: "So yesterday I go to the store and I am seeing this."
+Ask: "You sometimes switch tense mid-story. Keep that, or make tenses match?"
+
+### Code-switching
