@@ -17,3 +17,23 @@ humanify-yourself learns how you really write and speak English, keeps it, and r
 3. **Voice profile.** Your answers are saved to `~/.claude/humanify/voice.md` and shared across projects. A project-level `.claude/humanify/voice.md` overrides it.
 4. **Every later run.** Give Claude any text and it rewrites it in your voice. Facts, links, numbers and sponsor terms stay exactly the same. You get the rewrite first, then at most 3 short notes.
 5. **Learn.** When you edit a rewrite, Claude offers to save the change to your profile and logs it.
+
+## Install
+
+Clone the repo into your Claude skills folder.
+
+macOS and Linux:
+
+```bash
+git clone https://github.com/kb019/humanify-yourself ~/.claude/skills/humanify-yourself
+```
+
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/kb019/humanify-yourself "$HOME\.claude\skills\humanify-yourself"
+```
+
+To use it in one project only, clone it into that project's `.claude/skills/` folder instead.
+
+Requirements: `bash` and `python3` for the helper scripts. On Windows, Git Bash is enough.
