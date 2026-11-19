@@ -49,3 +49,15 @@
 <!-- Typical sentence length, fragments, run-ons, how they build a point. -->
 
 -
+
+## Keep patterns
+
+<!-- English patterns the creator confirmed are part of their voice. Apply these in every rewrite. Format: pattern: real example. -->
+
+-
+
+## Fix patterns
+
+<!-- Patterns the creator confirmed are mistakes. Correct these. -->
+
+-

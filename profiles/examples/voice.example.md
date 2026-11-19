@@ -27,3 +27,22 @@
 - "Simple thing is..."
 - "Worth the money or not? Let's see."
 - "Buy it only if..."
+
+## Words they use
+
+- honestly
+- basically
+- properly
+- sleek
+- simple thing is
+- value for money
+- legit
+
+## Words they never use
+
+- delve
+- seamless
+- game-changer
+- unleash
+- elevate
+- moreover
