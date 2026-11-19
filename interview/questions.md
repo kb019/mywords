@@ -40,3 +40,10 @@ Save the paragraph exactly as written. It is the best sample of the voice in its
 1. Which words do you use a lot? Which do you never use, even if they are correct?
 2. How do you use emoji? Which ones, how many, where?
 3. Slang, ALL CAPS, lowercase-only, repeated letters like "sooo"? What are your habits?
+
+## Batch 6: keep or fix, then save
+
+1. Read `interview/keep-or-fix.md`. Show 3 to 5 patterns you found in the samples, one at a time, and ask: keep or fix?
+2. After the last pattern, summarize the profile in a few lines and ask: "Does this sound like you? Anything to change?"
+
+Then fill `profiles/voice.template.md` and save it to `~/.claude/humanify/voice.md`.

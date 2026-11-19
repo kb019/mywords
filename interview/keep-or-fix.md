@@ -36,3 +36,9 @@ Ask: "You use fillers like these a lot. Keep them in written text, or cut them?"
 - Question tags: "no?", "isn't it?", "right?" at the end of sentences.
 - Word order in questions: "You are coming?" instead of "Are you coming?"
 - Prepositions: "discuss about", "revert back", "return back".
+- Doubling for emphasis: "small small things", "slowly slowly".
+- Uncountable nouns made plural: "informations", "feedbacks".
+- "Also" placed in unusual spots.
+- Sentence fragments as a style.
+
+Only ask about patterns you actually found in the samples. Do not invent them.
