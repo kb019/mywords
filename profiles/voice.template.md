@@ -36,3 +36,16 @@
 <!-- Never put these in a rewrite, even if they are correct English. -->
 
 -
+
+## Emoji, slang and caps
+
+- Emoji:
+- Slang:
+- ALL CAPS:
+- Lowercase-only or other habits:
+
+## Rhythm
+
+<!-- Typical sentence length, fragments, run-ons, how they build a point. -->
+
+-
