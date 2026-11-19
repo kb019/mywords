@@ -30,3 +30,9 @@ Ask: "You mix [language] words into English. Keep them as they are, or write Eng
 
 Looks like: "basically", "like", "you know", "so", "okay so", "na", "right?"
 Ask: "You use fillers like these a lot. Keep them in written text, or cut them?"
+
+## Other patterns worth asking about
+
+- Question tags: "no?", "isn't it?", "right?" at the end of sentences.
+- Word order in questions: "You are coming?" instead of "Are you coming?"
+- Prepositions: "discuss about", "revert back", "return back".
