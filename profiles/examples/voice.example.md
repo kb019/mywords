@@ -46,3 +46,16 @@
 - unleash
 - elevate
 - moreover
+
+## Emoji, slang and caps
+
+- Emoji: almost none in videos. 🔥 and 😅 in Shorts captions, never more than two.
+- Slang: "solid", "legit", "full value for money"
+- ALL CAPS: only for one word of emphasis, like "NOT worth it"
+- Lowercase-only or other habits: no full stops in captions
+
+## Rhythm
+
+- Short sentences. A lot of fragments: "Battery? Good. Not great."
+- One long run-on sentence when excited, joined by "and".
+- Almost never uses semicolons or em dashes.
