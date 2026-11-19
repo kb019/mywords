@@ -24,3 +24,15 @@
 ## Catchphrases
 
 -
+
+## Words they use
+
+<!-- One word or phrase per bullet. ai_tell_check.py never flags these, even if they are on the AI-tell list. -->
+
+-
+
+## Words they never use
+
+<!-- Never put these in a rewrite, even if they are correct English. -->
+
+-

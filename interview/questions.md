@@ -34,3 +34,9 @@ Save the paragraph exactly as written. It is the best sample of the voice in its
 1. How do you open a video or post? Give 2 or 3 real examples.
 2. How do you sign off? Again, real examples.
 3. Any catchphrases or running jokes your audience repeats back to you?
+
+## Batch 5: word habits
+
+1. Which words do you use a lot? Which do you never use, even if they are correct?
+2. How do you use emoji? Which ones, how many, where?
+3. Slang, ALL CAPS, lowercase-only, repeated letters like "sooo"? What are your habits?
