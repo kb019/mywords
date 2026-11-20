@@ -11,3 +11,16 @@ Words and phrases that show up far more in AI text than in how creators talk. Re
 - harness*
 - unleash*
 - unlock*
+- elevat*
+- foster*
+- embark*
+- underscor*
+- showcas*
+- streamlin*
+- empower*
+- revolutioniz*
+- supercharg*
+- spearhead*
+- bolster*
+- garner*
+- resonat*

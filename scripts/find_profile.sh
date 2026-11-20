@@ -11,3 +11,15 @@ set -u
 
 start="${1:-$PWD}"
 rel=".claude/humanify/voice.md"
+
+dir="$(cd "$start" 2>/dev/null && pwd)" || dir=""
+
+while [ -n "$dir" ]; do
+  if [ -f "$dir/$rel" ]; then
+    echo "$dir/$rel"
+    exit 0
+  fi
+  parent="$(dirname "$dir")"
+  [ "$parent" = "$dir" ] && break
+  dir="$parent"
+done
