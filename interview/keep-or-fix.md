@@ -42,3 +42,13 @@ Ask: "You use fillers like these a lot. Keep them in written text, or cut them?"
 - Sentence fragments as a style.
 
 Only ask about patterns you actually found in the samples. Do not invent them.
+
+## How to ask
+
+1. Choose the 3 to 5 patterns that show up most, or stand out most, in the samples.
+2. Show one real sentence from the user's own writing for each pattern. Do not use made-up sentences.
+3. Ask one at a time: "Keep (part of my voice) or fix (a mistake)?"
+4. If the user is unsure, ask if they would mind seeing it in a video description. If they would not, it is a keep.
+5. Record each answer in the profile under "Keep patterns" or "Fix patterns", with the user's real example.
+
+A pattern marked keep is applied in every rewrite. A pattern marked fix is corrected. A pattern never asked about is left alone.

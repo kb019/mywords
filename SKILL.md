@@ -57,3 +57,11 @@ It prints the path of the profile to use, or `NONE`.
 
    It lists remaining AI tells and skips every word in the profile's "Words they use".
 5. Reply with the rewrite first, then at most 3 short notes. Notes are for things the user needs to decide, such as a sentence you could not rewrite without changing a fact.
+
+## Hard rules
+
+- Facts are frozen. If a rewrite would change a number, a claim, a link or a sponsor requirement, keep the original and add a note.
+- Never "fix" English the user marked as keep. Never assume a pattern is a mistake because it is non-native.
+- Do not add jokes, hooks, catchphrases or stories the user did not give you.
+- No lecture and no long explanation. The rewrite is the answer.
+- If the profile and the text clash on something small, the profile wins. If it is a fact, the text wins.
