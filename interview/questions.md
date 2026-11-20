@@ -1,19 +1,21 @@
 # Setup interview
 
+The goal is to learn how this person writes and talks, so Claude can write like them. It is not about any platform, job or audience.
+
 Ask in small batches of 2 or 3 questions. Wait for the answers before moving on. Keep your own words short. The whole setup should take about 10 minutes.
 
-## Batch 1: who you are
+## Batch 1: about you
 
-1. What do you make, and on which platforms (YouTube, Shorts, Instagram, podcast, newsletter)?
-2. Who is your audience? Age, country, what they come to you for.
-3. What is your first language? Do you speak others on camera or in comments?
+1. What should I call you?
+2. What is your first language? Do you use other languages when you write or speak, or mix them?
+3. How would you describe the way you write and talk? A few words are enough: casual, formal, blunt, warm, funny, short, detailed.
 
 ## Batch 2: real writing samples
 
 Ask for 3 to 5 samples the user wrote without AI.
 
-1. Paste 3 to 5 things you wrote yourself. YouTube auto-transcripts of your videos are ideal because they capture how you really talk. Scripts, captions, comments and DMs work too.
-2. Are the samples in different moods or formats? If they are all one type, ask for one more from a different type.
+1. Paste 3 to 5 things you wrote yourself. Anything counts: messages, emails, notes, comments, essays, captions, posts. A transcript of you talking, such as a voice note or a video, is great because it captures how you really sound.
+2. Are the samples in different moods or situations? If they are all the same kind, ask for one more that is different.
 
 Tips to give the user:
 

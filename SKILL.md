@@ -38,3 +38,22 @@ It prints the path of the profile to use, or `NONE`.
 5. Run keep-or-fix from `interview/keep-or-fix.md`. Show 3 to 5 patterns found in the samples and ask for each one: keep (part of my voice) or fix (a mistake)? Never assume a non-native pattern is a mistake.
 6. Fill in `profiles/voice.template.md` and save it to `~/.claude/humanify/voice.md`. Create the folder if it is missing. Offer a project-level copy at `.claude/humanify/voice.md` only if the user wants one for a single channel.
 7. Read the saved profile back in a short summary and ask the user to confirm it.
+
+## Rewrite (every later run)
+
+1. Read the profile found in Step 0.
+2. Work out the output type and read the matching file in `formats/`.
+3. Rewrite the text in the user's voice:
+   - Keep every fact, link, number, date, name and sponsor term exactly the same.
+   - Apply the profile's keep patterns. Correct only the patterns marked fix.
+   - Remove AI tells listed in `ai-tells/words.md` and `ai-tells/patterns.md`.
+   - Never remove a word the profile lists under "Words they use".
+   - Do not over-polish. Real creators leave rough edges, so leave the ones they leave.
+4. Optional check. Save the draft to a file and run:
+
+   ```bash
+   python3 scripts/ai_tell_check.py draft.txt
+   ```
+
+   It lists remaining AI tells and skips every word in the profile's "Words they use".
+5. Reply with the rewrite first, then at most 3 short notes. Notes are for things the user needs to decide, such as a sentence you could not rewrite without changing a fact.

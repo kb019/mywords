@@ -9,3 +9,11 @@ A Claude skill for YouTubers and creators whose audience already knows their voi
 Most humanizer tools turn AI text into a smooth, generic "human". Your viewers can still tell it is not you. You say "only" where others say "just". You skip articles. You switch languages mid-sentence. Those are not mistakes to sand off. They are the reason people recognize you in two seconds.
 
 humanify-yourself learns how you really write and speak English, keeps it, and rewrites AI drafts to match.
+
+## How it works
+
+1. **Setup (first run, about 10 minutes).** Claude interviews you in small batches: what you make, who watches, your first language, 3 to 5 real writing samples, one live paragraph, your openers, sign-offs, catchphrases and word habits.
+2. **Keep or fix.** Claude shows 3 to 5 English patterns it found in your samples, like dropped articles or tense mixing, and asks if each is part of your voice (keep) or a mistake (fix). It never assumes a non-native pattern is a mistake.
+3. **Voice profile.** Your answers are saved to `~/.claude/humanify/voice.md` and shared across projects. A project-level `.claude/humanify/voice.md` overrides it.
+4. **Every later run.** Give Claude any text and it rewrites it in your voice. Facts, links, numbers and sponsor terms stay exactly the same. You get the rewrite first, then at most 3 short notes.
+5. **Learn.** When you edit a rewrite, Claude offers to save the change to your profile and logs it.
