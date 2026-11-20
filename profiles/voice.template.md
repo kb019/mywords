@@ -61,3 +61,15 @@
 <!-- Patterns the creator confirmed are mistakes. Correct these. -->
 
 -
+
+## Writing samples
+
+<!-- Short excerpts, kept as written. Include the live paragraph. -->
+
+-
+
+## Learned corrections
+
+<!-- Added when the creator edits a rewrite and agrees to save the change. Format: YYYY-MM-DD: change. -->
+
+-

@@ -59,3 +59,25 @@
 - Short sentences. A lot of fragments: "Battery? Good. Not great."
 - One long run-on sentence when excited, joined by "and".
 - Almost never uses semicolons or em dashes.
+
+## Keep patterns
+
+- Dropped articles: "Battery is good." "Camera is the best in this price."
+- "Only" for emphasis at the end: "I used it two weeks only."
+- "Itself" for emphasis: "Price itself is the problem."
+- Starting with "Okay so": "Okay so, quick thing first."
+- Question tags: "Good phone, no?"
+
+## Fix patterns
+
+- "Discuss about": write "discuss".
+- "Revert back": write "reply".
+
+## Writing samples
+
+- "okay so I used this phone for two weeks only. battery is good, not great. one and half day I got, then dead."
+- Live paragraph: "you should watch next video because I am testing the phone everyone is asking, and price itself is crazy, 220 dollars, so simple thing is you will know before buying."
+
+## Learned corrections
+
+- 2026-11-12: Prefers "check once" over "please check" at the end of descriptions.
