@@ -37,3 +37,21 @@ git clone https://github.com/kb019/humanify-yourself "$HOME\.claude\skills\human
 To use it in one project only, clone it into that project's `.claude/skills/` folder instead.
 
 Requirements: `bash` and `python3` for the helper scripts. On Windows, Git Bash is enough.
+
+## Usage
+
+First run, in Claude Code:
+
+```
+/humanify-yourself set up my voice
+```
+
+After that:
+
+```
+/humanify-yourself rewrite this script in my voice: <paste text>
+/humanify-yourself make these 5 title options sound like me
+/humanify-yourself sponsor email reply, keep it accurate: <paste text>
+```
+
+You can also just say "make this sound like me" and paste the text. Claude picks the right rules from `formats/` for scripts, titles, descriptions, Shorts captions, community posts and sponsor emails.
