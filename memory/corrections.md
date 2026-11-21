@@ -10,3 +10,7 @@ Format:
 - After: what the user changed it to
 - Saved to profile: section name, or "no"
 ```
+
+## Entries
+
+<!-- Nothing logged yet. -->
