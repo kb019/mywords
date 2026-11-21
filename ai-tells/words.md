@@ -24,3 +24,16 @@ Words and phrases that show up far more in AI text than in how creators talk. Re
 - bolster*
 - garner*
 - resonat*
+
+## Adjectives and hype
+
+- seamless*
+- sleek
+- robust
+- cutting-edge
+- game-chang*
+- game chang*
+- groundbreaking
+- transformative
+- pivotal
+- vibrant
