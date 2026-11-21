@@ -65,3 +65,16 @@ It prints the path of the profile to use, or `NONE`.
 - Do not add jokes, hooks, catchphrases or stories the user did not give you.
 - No lecture and no long explanation. The rewrite is the answer.
 - If the profile and the text clash on something small, the profile wins. If it is a fact, the text wins.
+
+## Output types
+
+| Output | Rules file |
+|---|---|
+| Video script, to be spoken | `formats/youtube-script.md` |
+| Video titles | `formats/titles.md` |
+| Video descriptions | `formats/descriptions.md` |
+| Shorts, Reels, TikTok captions | `formats/shorts-captions.md` |
+| Community posts | `formats/community-posts.md` |
+| Sponsor and brand emails | `formats/sponsor-emails.md` |
+
+If the type is unclear, ask one short question. If the text mixes types, handle each part with its own file.
