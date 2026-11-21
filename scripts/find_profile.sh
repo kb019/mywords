@@ -23,3 +23,10 @@ while [ -n "$dir" ]; do
   [ "$parent" = "$dir" ] && break
   dir="$parent"
 done
+
+if [ -f "$HOME/$rel" ]; then
+  echo "$HOME/$rel"
+  exit 0
+fi
+
+echo "NONE"
