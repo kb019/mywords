@@ -1,0 +1,16 @@
+{
+  "name": "humanify",
+  "owner": {
+    "name": "Bhargav Kodali"
+  },
+  "metadata": {
+    "description": "Claude skills that make Claude write in your own voice."
+  },
+  "plugins": [
+    {
+      "name": "humanify-yourself",
+      "source": "./",
+      "description": "Learns how you really write and talk, then makes Claude write like you instead of like a generic human."
+    }
+  ]
+}

@@ -93,7 +93,7 @@ Some schools, employers and websites have rules about AI-written text. Following
 ## How it works
 
 1. **Interview** (first run, about 10 minutes). Claude asks small batches of 2 or 3 questions: your first language, how you describe your voice, 3 to 5 real things you wrote without AI, one live paragraph with no editing, and how you start and end things, the phrases you repeat and your word habits.
-2. **Keep or fix.** Claude shows 3 to 5 English patterns it found in your writing, like dropped articles, "only" and "itself" for emphasis, tense mixing, code-switching and fillers. For each one you decide: part of my voice (keep) or a mistake (fix). It never assumes a non-native pattern is a mistake.
+2. **Keep or fix.** Claude shows the 5 most noticeable English patterns it found in your writing, like dropped articles, "only" and "itself" for emphasis, tense mixing, code-switching and fillers. For each one you decide: part of my voice (keep) or a mistake (fix). If it found more, it tells you how many and goes through them in batches only if you want. It never assumes a non-native pattern is a mistake, and patterns you never answered stay exactly as you write them.
 3. **Profile.** Your answers are saved as a voice profile that every later run reads.
 4. **Rewrite.** Give it any text. You get the rewrite first, then at most 3 short notes.
 5. **Learn.** Edit a rewrite and paste it back. Claude offers to save the change to your profile and logs it.
