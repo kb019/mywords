@@ -19,3 +19,6 @@ Fix: use a full stop, a comma or "and". If the profile shows the creator uses da
 "It's not just a phone, it's a lifestyle." "Not only fast, but also reliable." This frame sets up a contrast nobody asked for.
 
 Fix: say the point directly. "It's fast and the battery lasts." Do not keep the frame.
+
+## Uniform sentence length
+
