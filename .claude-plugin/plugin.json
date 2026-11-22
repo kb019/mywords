@@ -1,12 +1,12 @@
 {
-  "name": "humanify-yourself",
+  "name": "own-voice",
   "description": "Learns how you really write and talk, then makes Claude write like you instead of like a generic human.",
   "version": "1.0.0",
   "author": {
     "name": "Bhargav Kodali"
   },
-  "homepage": "https://github.com/kb019/humanify-yourself",
-  "repository": "https://github.com/kb019/humanify-yourself",
+  "homepage": "https://github.com/kb019/own-voice",
+  "repository": "https://github.com/kb019/own-voice",
   "license": "MIT",
   "keywords": ["writing", "voice", "humanizer", "style", "skill"]
 }

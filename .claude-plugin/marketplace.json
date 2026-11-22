@@ -1,5 +1,5 @@
 {
-  "name": "humanify",
+  "name": "own-voice",
   "owner": {
     "name": "Bhargav Kodali"
   },
@@ -8,7 +8,7 @@
   },
   "plugins": [
     {
-      "name": "humanify-yourself",
+      "name": "own-voice",
       "source": "./",
       "description": "Learns how you really write and talk, then makes Claude write like you instead of like a generic human."
     }
