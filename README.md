@@ -102,6 +102,27 @@ Your voice profile does the work, so there are no separate rules per platform or
 
 ## Install
 
+Pick one.
+
+### Claude Code plugin marketplace
+
+```
+/plugin marketplace add kb019/humanify-yourself
+/plugin install humanify-yourself@humanify
+```
+
+When installed as a plugin, Claude Code may show the command with the plugin name in front. Type `/` to see the exact name.
+
+### npx skills
+
+```bash
+npx skills add kb019/humanify-yourself
+```
+
+Add `-g` to install it for all your projects instead of the current one.
+
+### Manual
+
 **macOS / Linux**
 
 ```bash
@@ -114,9 +135,9 @@ git clone https://github.com/kb019/humanify-yourself ~/.claude/skills/humanify-y
 git clone https://github.com/kb019/humanify-yourself "$HOME\.claude\skills\humanify-yourself"
 ```
 
-For a single project, clone into that project's `.claude/skills/` folder instead. Restart Claude Code afterwards.
+For a single project, clone into that project's `.claude/skills/` folder instead.
 
-**Requirements:** `bash` and `python3` for the helper scripts. Git Bash is enough on Windows.
+Restart Claude Code after installing. **Requirements:** `bash` and `python3` for the helper scripts. Git Bash is enough on Windows.
 
 ## Usage
 
@@ -198,12 +219,13 @@ humanify-yourself/
 ├── ai-tells/             AI words and patterns to remove
 ├── scripts/              find_profile.sh, reset_profile.sh, ai_tell_check.py
 ├── tests/                sample drafts for the checker
-└── memory/               log of your edits (corrections.md)
+├── memory/               format of the corrections log (corrections.md)
+└── .claude-plugin/       plugin and marketplace files
 ```
 
 ## Privacy
 
-Your profile and writing samples stay on your machine. Don't commit your real `voice.md` to a public repo. The project-level `.claude/` folder is already in `.gitignore`.
+Your profile, writing samples and corrections log stay on your machine, in `~/.claude/humanify/`, never inside the skill folder. Don't commit your real `voice.md` to a public repo. The project-level `.claude/` folder is already in `.gitignore`.
 
 ## Contributing
 
