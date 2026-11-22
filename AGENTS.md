@@ -1,6 +1,6 @@
-# Humanify Yourself: agent instructions
+# Own Voice: agent instructions
 
-This file holds the full workflow for the humanify-yourself skill, which is made for Claude Code. `SKILL.md` points here.
+This file holds the full workflow for the own-voice skill, which is made for Claude Code. `SKILL.md` points here.
 
 `<skill folder>` below means this skill's base directory, which is shown when the skill loads.
 
@@ -29,8 +29,8 @@ bash "<skill folder>/scripts/find_profile.sh"
 
 It prints the path of the profile to use, or `NONE`.
 
-- A project-level `.claude/humanify/voice.md` overrides the shared one.
-- The shared profile lives at `~/.claude/humanify/voice.md`.
+- A project-level `.claude/own-voice/voice.md` overrides the shared one.
+- The shared profile lives at `~/.claude/own-voice/voice.md`.
 - If the result is `NONE` and the user wants a rewrite, say there is no profile yet and offer Setup. Do not fall back to a generic "human" rewrite.
 
 ## Setup (first run, about 10 minutes)
@@ -40,7 +40,7 @@ It prints the path of the profile to use, or `NONE`.
 3. Ask for one paragraph written live, with no editing, using the prompt in `interview/questions.md`.
 4. Collect how they start and end what they write, phrases they repeat, favorite words, words they never use, emoji, slang and caps habits, and whether their voice changes with who they write to.
 5. Run keep-or-fix from `interview/keep-or-fix.md`. Show the 5 most noticeable patterns found in the samples, one at a time, and ask for each one: keep (part of my voice) or fix (a mistake)? Then say how many more you found and offer to go through them in batches. Never assume a non-native pattern is a mistake.
-6. Fill in `profiles/voice.template.md` and save it to `~/.claude/humanify/voice.md`. Create the folder if it is missing. Offer a project-level copy at `.claude/humanify/voice.md` only if the user wants a different voice for one project.
+6. Fill in `profiles/voice.template.md` and save it to `~/.claude/own-voice/voice.md`. Create the folder if it is missing. Offer a project-level copy at `.claude/own-voice/voice.md` only if the user wants a different voice for one project.
 7. Read the saved profile back in a short summary and ask the user to confirm it.
 
 ## Rewrite (every later run)
@@ -89,7 +89,7 @@ When the user pastes their own edit of a rewrite, or says "edit my voice: <text>
 
 1. Compare it with the rewrite and list what they changed in one or two lines. If the original rewrite is not in this conversation, ask them to paste it too.
 2. Ask whether to save the change to the profile. Offer the likely target: a keep pattern, a fix pattern, a word they use, a word they never use, or a new catchphrase.
-3. If yes, update the profile file and append an entry to `~/.claude/humanify/corrections.md`. The format is in `memory/corrections.md`. Never write into the skill's own folder, because updates and reinstalls would erase it.
+3. If yes, update the profile file and append an entry to `~/.claude/own-voice/corrections.md`. The format is in `memory/corrections.md`. Never write into the skill's own folder, because updates and reinstalls would erase it.
 4. If no, log nothing.
 
 Never save a correction without asking.
@@ -108,7 +108,7 @@ Never delete without a clear yes. Only delete the profile file, never anything e
 ## Folder map
 
 ```
-humanify-yourself/
+own-voice/
 ├── AGENTS.md                   this file: the full workflow and folder map
 ├── SKILL.md                    skill entry point, points to AGENTS.md
 ├── README.md                   pitch, install, usage
@@ -127,5 +127,5 @@ humanify-yourself/
 │   └── ai_tell_check.py        scans a draft for AI tells
 ├── tests/                      two sample drafts for the checker
 └── memory/
-    └── corrections.md          format of the corrections log (the log itself is kept in ~/.claude/humanify/)
+    └── corrections.md          format of the corrections log (the log itself is kept in ~/.claude/own-voice/)
 ```
