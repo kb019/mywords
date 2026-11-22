@@ -50,3 +50,20 @@ Words and phrases that show up far more in AI text than in how creators talk. Re
 - next-level
 - top-notch
 - tailored
+
+## Nouns
+
+- tapestry
+- realm
+- landscape
+- testament
+- beacon
+- treasure trove
+- symphony
+- paradigm
+- synergy
+- plethora
+- myriad
+- cornerstone
+- ever-evolving
+- deep dive

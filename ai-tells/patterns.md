@@ -13,3 +13,9 @@ Fix: keep the items the creator would really say. Drop the one that is filler. T
 One em dash in a long text is normal. Several in a paragraph is a tell. Most creators use none when they speak.
 
 Fix: use a full stop, a comma or "and". If the profile shows the creator uses dashes, keep their kind.
+
+## "It's not X, it's Y"
+
+"It's not just a phone, it's a lifestyle." "Not only fast, but also reliable." This frame sets up a contrast nobody asked for.
+
+Fix: say the point directly. "It's fast and the battery lasts." Do not keep the frame.
