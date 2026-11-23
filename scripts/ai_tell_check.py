@@ -50,3 +50,35 @@ def term_regex(term):
     """Turn a term into a regex. '*' matches the rest of a word."""
     body = re.escape(term).replace(r"\*", r"\w*").replace(r"\ ", r"\s+")
     return re.compile(r"(?<!\w)" + body + r"(?!\w)", re.IGNORECASE)
+
+
+def load_own_words(profile):
+    """Collect the bullets under 'Words they use' in the profile."""
+    if not profile:
+        return set()
+    text = re.sub(r"<!--.*?-->", "", Path(profile).read_text(encoding="utf-8"), flags=re.S)
+    words, in_section = set(), False
+    for line in text.splitlines():
+        if re.match(r"^#{1,6}\s", line):
+            in_section = bool(re.search(r"words\s+they\s+use", line, re.I))
+            continue
+        line = line.strip()
+        if not in_section or not line.startswith(("-", "*")):
+            continue
+        for part in re.split(r"[,;]", line[1:]):
+            word = re.sub(r"\(.*?\)", "", part.split(" — ")[0])
+            word = word.strip().strip("`\"'").lower()
+            if word:
+                words.add(word)
+    return words
+
+
+def is_own_word(own_words, term, matched):
+    """True if the profile says the creator uses this term or this exact match."""
+    for own in own_words:
+        stem = own.rstrip("*")
+        if own in (term, matched.lower()):
+            return True
+        if own.endswith("*") and matched.lower().startswith(stem):
+            return True
+    return False
