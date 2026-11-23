@@ -25,3 +25,7 @@ Fix: say the point directly. "It's fast and the battery lasts." Do not keep the 
 Every sentence 15 to 20 words, one after another. It reads like a metronome. People mix a four-word line with a long run-on.
 
 Fix: break one sentence short. Join two others with "and". Let one be a fragment if the creator writes fragments.
+
+## Other tells
+
+- A neat summary sentence at the end of every paragraph.

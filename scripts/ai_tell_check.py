@@ -82,3 +82,28 @@ def is_own_word(own_words, term, matched):
         if own.endswith("*") and matched.lower().startswith(stem):
             return True
     return False
+
+
+def clean(text):
+    return (
+        text.replace("’", "'").replace("‘", "'")
+        .replace("“", '"').replace("”", '"')
+    )
+
+
+def split_sentences(text):
+    parts = re.split(r"(?<=[.!?])\s+(?=[\"'A-Z0-9])|\n{2,}", text.strip())
+    return [p.strip() for p in parts if re.search(r"\w", p)]
+
+
+def count_words(text):
+    return len(re.findall(r"[\w'-]+", text))
+
+
+def line_of(text, index):
+    return text.count("\n", 0, index) + 1
+
+
+def snippet(text, start, end, pad=30):
+    a, b = max(0, start - pad), min(len(text), end + pad)
+    return " ".join(text[a:b].split())
