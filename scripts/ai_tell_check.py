@@ -21,3 +21,32 @@ from pathlib import Path
 SKILL_DIR = Path(__file__).resolve().parent.parent
 WORDS_FILE = SKILL_DIR / "ai-tells" / "words.md"
 PROFILE_REL = Path(".claude") / "humanify" / "voice.md"
+
+
+def find_profile():
+    """Same lookup order as find_profile.sh: project first, then home."""
+    here = Path.cwd().resolve()
+    for folder in [here, *here.parents]:
+        candidate = folder / PROFILE_REL
+        if candidate.is_file():
+            return candidate
+    home = Path.home() / PROFILE_REL
+    return home if home.is_file() else None
+
+
+def load_ai_terms(path=WORDS_FILE):
+    """Read every '- term' bullet from ai-tells/words.md."""
+    terms = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("- "):
+            continue
+        term = line[2:].split(" — ")[0].strip().strip("`").lower()
+        if re.search(r"[a-z]", term):
+            terms.append(term)
+    return terms
+
+
+def term_regex(term):
+    """Turn a term into a regex. '*' matches the rest of a word."""
+    body = re.escape(term).replace(r"\*", r"\w*").replace(r"\ ", r"\s+")
+    return re.compile(r"(?<!\w)" + body + r"(?!\w)", re.IGNORECASE)
