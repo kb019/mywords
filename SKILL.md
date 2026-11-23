@@ -78,3 +78,14 @@ It prints the path of the profile to use, or `NONE`.
 | Sponsor and brand emails | `formats/sponsor-emails.md` |
 
 If the type is unclear, ask one short question. If the text mixes types, handle each part with its own file.
+
+## Learn
+
+When the user pastes their own edit of a rewrite:
+
+1. Compare it with the rewrite and list what they changed in one or two lines.
+2. Ask whether to save the change to the profile. Offer the likely target: a keep pattern, a fix pattern, a word they use, a word they never use, or a new catchphrase.
+3. If yes, update the profile file and append an entry to `memory/corrections.md`.
+4. If no, log nothing.
+
+Never save a correction without asking.

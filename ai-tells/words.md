@@ -67,3 +67,15 @@ Words and phrases that show up far more in AI text than in how creators talk. Re
 - cornerstone
 - ever-evolving
 - deep dive
+
+## Openers, closers and filler phrases
+
+- in today's fast-paced world
+- in the ever-evolving
+- it's important to note
+- it's worth noting
+- let's dive in
+- div* into
+- without further ado
+- in conclusion
+- in summary
