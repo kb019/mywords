@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="humanify-yourself: every repo humanizes the AI, this one makes it sound like you" width="100%">
+<img src="assets/banner.svg" alt="own-voice: every repo humanizes the AI, this one makes it sound like you" width="100%">
 
 <br>
 
@@ -24,9 +24,9 @@ Most humanizer tools turn AI text into a smooth, generic "human". The people who
 
 You say "only" where others say "just". You skip articles. You switch languages mid-sentence. Those aren't mistakes to sand off. They're why people recognize you in two seconds.
 
-humanify-yourself learns how you really write, keeps what makes you *you*, and removes only what makes text sound like AI.
+own-voice learns how you really write, keeps what makes you *you*, and removes only what makes text sound like AI.
 
-|  | Generic humanizers | humanify-yourself |
+|  | Generic humanizers | own-voice |
 |---|---|---|
 | Target voice | An average human | **You** |
 | Non-native English patterns | "Corrected" | **Kept, if you say so** |
@@ -104,13 +104,13 @@ Anywhere you would otherwise paste an AI draft and then spend time making it sou
 
 | Use | Example |
 |---|---|
-| Emails and replies | `/humanify-yourself rewrite this email in my voice: <text>` |
-| Messages and chats | `/humanify-yourself make this message sound like me: <text>` |
-| Posts, captions and comments | `/humanify-yourself rewrite this post in my voice: <text>` |
-| Scripts, speeches and talks | `/humanify-yourself rewrite this script so I can say it out loud: <text>` |
-| Cover letters, bios and profiles | `/humanify-yourself rewrite my bio in my voice: <text>` |
-| Reviews, notes and essays | `/humanify-yourself make this sound like me: <text>` |
-| Options to pick from | `/humanify-yourself give me 5 versions that sound like me: <text>` |
+| Emails and replies | `/own-voice rewrite this email in my voice: <text>` |
+| Messages and chats | `/own-voice make this message sound like me: <text>` |
+| Posts, captions and comments | `/own-voice rewrite this post in my voice: <text>` |
+| Scripts, speeches and talks | `/own-voice rewrite this script so I can say it out loud: <text>` |
+| Cover letters, bios and profiles | `/own-voice rewrite my bio in my voice: <text>` |
+| Reviews, notes and essays | `/own-voice make this sound like me: <text>` |
+| Options to pick from | `/own-voice give me 5 versions that sound like me: <text>` |
 
 It also helps if:
 
@@ -137,8 +137,8 @@ Pick one.
 ### Claude Code plugin marketplace
 
 ```
-/plugin marketplace add kb019/humanify-yourself
-/plugin install humanify-yourself@humanify
+/plugin marketplace add kb019/own-voice
+/plugin install own-voice@own-voice
 ```
 
 When installed as a plugin, Claude Code may show the command with the plugin name in front. Type `/` to see the exact name.
@@ -146,7 +146,7 @@ When installed as a plugin, Claude Code may show the command with the plugin nam
 ### npx skills
 
 ```bash
-npx skills add kb019/humanify-yourself -a claude-code
+npx skills add kb019/own-voice -a claude-code
 ```
 
 Add `-g` to install it for all your projects instead of the current one.
@@ -156,13 +156,13 @@ Add `-g` to install it for all your projects instead of the current one.
 **macOS / Linux**
 
 ```bash
-git clone https://github.com/kb019/humanify-yourself ~/.claude/skills/humanify-yourself
+git clone https://github.com/kb019/own-voice ~/.claude/skills/own-voice
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/kb019/humanify-yourself "$HOME\.claude\skills\humanify-yourself"
+git clone https://github.com/kb019/own-voice "$HOME\.claude\skills\own-voice"
 ```
 
 For a single project, clone into that project's `.claude/skills/` folder instead.
@@ -174,27 +174,27 @@ Restart Claude Code after installing. **Requirements:** `bash` and `python3` for
 First run, in Claude Code:
 
 ```
-/humanify-yourself set up my voice
+/own-voice set up my voice
 ```
 
 After that:
 
 ```
-/humanify-yourself rewrite this in my voice: <paste text>
-/humanify-yourself make this sound like me, it's for my manager: <paste text>
-/humanify-yourself give me 5 options that sound like me: <paste text>
-/humanify-yourself edit my voice: <your edited version of a rewrite>
-/humanify-yourself delete my voice
+/own-voice rewrite this in my voice: <paste text>
+/own-voice make this sound like me, it's for my manager: <paste text>
+/own-voice give me 5 options that sound like me: <paste text>
+/own-voice edit my voice: <your edited version of a rewrite>
+/own-voice delete my voice
 ```
 
 You can also say "make this sound like me" and paste the text.
 
 | Command | What it does |
 |---|---|
-| `/humanify-yourself set up my voice` | Runs the interview and saves your profile |
-| `/humanify-yourself rewrite this in my voice: <text>` | Rewrites any text like you |
-| `/humanify-yourself edit my voice: <your edited version>` | After a rewrite, paste your own edit. Claude offers to save the change to your profile |
-| `/humanify-yourself delete my voice` | Shows the profile file, asks you to confirm and offers a backup |
+| `/own-voice set up my voice` | Runs the interview and saves your profile |
+| `/own-voice rewrite this in my voice: <text>` | Rewrites any text like you |
+| `/own-voice edit my voice: <your edited version>` | After a rewrite, paste your own edit. Claude offers to save the change to your profile |
+| `/own-voice delete my voice` | Shows the profile file, asks you to confirm and offers a backup |
 
 ## AI-tell checker
 
@@ -232,8 +232,8 @@ It checks words from [`ai-tells/words.md`](ai-tells/words.md) and patterns from 
 
 | Location | Scope |
 |---|---|
-| `~/.claude/humanify/voice.md` | Shared across all projects |
-| `.claude/humanify/voice.md` | Project-level, overrides the shared profile |
+| `~/.claude/own-voice/voice.md` | Shared across all projects |
+| `.claude/own-voice/voice.md` | Project-level, overrides the shared profile |
 
 `bash scripts/find_profile.sh` prints the profile in use, or `NONE`.
 
@@ -242,7 +242,7 @@ Start from [`profiles/voice.template.md`](profiles/voice.template.md), or look a
 ## Structure
 
 ```
-humanify-yourself/
+own-voice/
 ├── AGENTS.md             the full workflow and folder map
 ├── SKILL.md              skill entry point, points to AGENTS.md
 ├── interview/            setup questions and keep-or-fix guide
@@ -256,7 +256,7 @@ humanify-yourself/
 
 ## Privacy
 
-Your profile, writing samples and corrections log stay on your machine, in `~/.claude/humanify/`, never inside the skill folder. Don't commit your real `voice.md` to a public repo. The project-level `.claude/` folder is already in `.gitignore`.
+Your profile, writing samples and corrections log stay on your machine, in `~/.claude/own-voice/`, never inside the skill folder. Don't commit your real `voice.md` to a public repo. The project-level `.claude/` folder is already in `.gitignore`.
 
 ## Contributing
 
