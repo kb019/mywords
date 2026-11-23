@@ -193,6 +193,10 @@ You can also say "make this sound like me" and paste the text.
 | `/mywords rewrite this in my voice: <text>` | Rewrites any text like you |
 | `/mywords edit my voice: <your edited version>` | After a rewrite, paste your own edit. Claude offers to save the change to your profile |
 | `/mywords delete my voice` | Shows the profile file, asks you to confirm and offers a backup |
+| `/mywords set up a voice called email` | Adds another voice, such as one for emails, LinkedIn or tweets |
+| `/mywords rewrite this in my email voice: <text>` | Rewrites using that voice |
+| `/mywords list my voices` | Shows every voice you have and what each one is for |
+| `/mywords delete my email voice` | Deletes just that voice, after you confirm |
 
 ## AI-tell checker
 
@@ -243,8 +247,15 @@ Treat the results with care. The guide itself says these signs are descriptive, 
 
 | Location | Scope |
 |---|---|
-| `~/.claude/mywords/voice.md` | Shared across all projects |
-| `.claude/mywords/voice.md` | Project-level, overrides the shared profile |
+| `~/.claude/mywords/voice.md` | Your main voice, shared across all projects |
+| `~/.claude/mywords/voice.<name>.md` | Extra named voices, such as `voice.email.md` or `voice.linkedin.md` |
+| `.claude/mywords/` | Project-level voices with the same names, which override the shared ones |
+
+### More than one voice
+
+You can keep a separate voice for each kind of writing, for example one for emails, one for LinkedIn and one for tweets. Set each one up with `/mywords set up a voice called <name>`. If you already have a voice, Claude can reuse the answers that rarely change, like your first language and keep-or-fix choices, and only ask for new samples.
+
+When you rewrite, name the voice (`in my email voice`). If you don't, Claude uses the voice whose "Use for" line fits the text and tells you which one, or asks if it's not clear.
 
 Claude finds your profile by checking those two paths itself, so no scripts are needed. If you want to check by hand, `bash scripts/find_profile.sh` does the same lookup and prints the profile in use, or `NONE`.
 
