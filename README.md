@@ -165,7 +165,7 @@ git clone https://github.com/kb019/mywords "$HOME\.claude\skills\mywords"
 
 For a single project, clone into that project's `.claude/skills/` folder instead.
 
-Restart Claude Code after installing. **Requirements:** `bash` and `python3` for the helper scripts. Git Bash is enough on Windows.
+Restart Claude Code after installing. **Requirements:** none for the core skill. Python 3.8 or newer is only needed for the optional AI-tell checker, and `bash` only for the optional helper scripts (Git Bash is enough on Windows).
 
 ## Usage
 
@@ -196,7 +196,7 @@ You can also say "make this sound like me" and paste the text.
 
 ## AI-tell checker
 
-Scan any draft for the usual AI giveaways:
+An optional extra. Scan any draft for the usual AI giveaways. It needs Python 3.8 or newer, and everything else works without it:
 
 ```bash
 python3 scripts/ai_tell_check.py draft.txt
@@ -226,6 +226,19 @@ It checks words from [`ai-tells/words.md`](ai-tells/words.md) and patterns from 
 | `--json` | Machine-readable output |
 | `--fail-over N` | Exit with code 1 if the score is above N |
 
+### Where the AI-tell lists come from
+
+The lists in [`ai-tells/`](ai-tells) are a starting point, not a proven or complete list. The first version was written by Claude, the AI that helped build this project, from its general knowledge of common AI-writing habits. No single source was used. The lists were then extended using the descriptions in Wikipedia's guide [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), and the entries are described in our own words.
+
+Some of the single words are also reported in studies of word frequency in scientific writing after ChatGPT appeared:
+
+- Kobak, González-Márquez, Horvát and Lause, [Delving into LLM-assisted writing in biomedical publications through excess vocabulary](https://arxiv.org/abs/2406.07016) (arXiv:2406.07016, 2024). It reports words such as "delves", "underscores" and "showcasing" rising sharply in biomedical abstracts.
+- Liang et al., [Mapping the Increasing Use of LLMs in Scientific Papers](https://arxiv.org/abs/2404.01268) (arXiv:2404.01268, 2024), and [Monitoring AI-Modified Content at Scale](https://arxiv.org/abs/2403.07183) (arXiv:2403.07183, 2024). They report words such as "realm", "intricate", "showcasing", "pivotal", "commendable" and "meticulous".
+
+These studies looked at scientific text, so their words may not carry over to emails or posts. A 2026 study, El Attar et al., [A Systematic Analysis of Linguistic Features in AI-Generated English Text Detection Across Domains and Models](https://arxiv.org/abs/2606.04177) (arXiv:2606.04177), found that most proposed indicators depend on the model and the type of text. Use the lists as hints, not proof.
+
+Treat the results with care. The guide itself says these signs are descriptive, not rules, and that one sign alone proves nothing. The checker counts tells and does not decide whether text is AI-written. The lists will also age as models change. Suggestions are welcome in an issue or pull request.
+
 ## Voice profile
 
 | Location | Scope |
@@ -233,7 +246,7 @@ It checks words from [`ai-tells/words.md`](ai-tells/words.md) and patterns from 
 | `~/.claude/mywords/voice.md` | Shared across all projects |
 | `.claude/mywords/voice.md` | Project-level, overrides the shared profile |
 
-`bash scripts/find_profile.sh` prints the profile in use, or `NONE`.
+Claude finds your profile by checking those two paths itself, so no scripts are needed. If you want to check by hand, `bash scripts/find_profile.sh` does the same lookup and prints the profile in use, or `NONE`.
 
 Start from [`profiles/voice.template.md`](profiles/voice.template.md), or look at a filled-in [example](profiles/examples/voice.example.md).
 
@@ -246,15 +259,14 @@ mywords/
 ├── interview/            setup questions and keep-or-fix guide
 ├── profiles/             voice template and a filled-in example
 ├── ai-tells/             AI words and patterns to remove
-├── scripts/              find_profile.sh, reset_profile.sh, ai_tell_check.py
+├── scripts/              optional helpers: find_profile.sh, reset_profile.sh, ai_tell_check.py
 ├── tests/                sample drafts for the checker
-├── memory/               format of the corrections log (corrections.md)
 └── .claude-plugin/       plugin and marketplace files
 ```
 
 ## Privacy
 
-Your profile, writing samples and corrections log stay on your machine, in `~/.claude/mywords/`, never inside the skill folder. Don't commit your real `voice.md` to a public repo. The project-level `.claude/` folder is already in `.gitignore`.
+Your profile, with your writing samples and saved corrections, stays on your machine, in `~/.claude/mywords/`, never inside the skill folder. Don't commit your real `voice.md` to a public repo. The project-level `.claude/` folder is already in `.gitignore`.
 
 ## Contributing
 
@@ -264,6 +276,12 @@ Issues and pull requests are welcome. Good first contributions:
 - More keep-or-fix patterns for other first languages
 - Better interview questions
 - More example profiles for different kinds of writers
+
+## Acknowledgements
+
+mywords was inspired by [Humanizer](https://github.com/blader/humanizer) (MIT), a skill that removes signs of AI writing from text. The idea of building the AI-tell lists on Wikipedia's guide [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) also came from there.
+
+The two differ in what they do. Humanizer removes AI tells and can follow a writing sample you paste. mywords learns your own voice through an interview, keeps the English habits you say are yours, and writes in that voice. We did not copy Humanizer's code or text.
 
 ## License
 
