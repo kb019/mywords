@@ -162,3 +162,27 @@ def check_patterns(text, words, sentences):
                 "detail": f"{len(sentences)} sentences, lengths barely vary (spread {spread:.2f})",
             })
     return found
+
+
+def verdict(score):
+    if score == 0:
+        return "reads natural"
+    if score <= 3:
+        return "light"
+    if score <= 8:
+        return "noticeable"
+    return "heavy"
+
+
+def analyze(text, profile=None):
+    text = clean(text)
+    own_words = load_own_words(profile)
+    sentences = split_sentences(text)
+    words = count_words(text)
+    word_hits = check_words(text, load_ai_terms(), own_words)
+    patterns = check_patterns(text, words, sentences)
+    score = len(word_hits) + 2 * len(patterns)
+    return {
+        "words": words,
+        "sentences": len(sentences),
+        "profile": str(profile) if profile else None,

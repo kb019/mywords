@@ -4,3 +4,6 @@ Every time the user edits a rewrite and agrees to save the change, add an entry 
 
 Format:
 
+```
+## YYYY-MM-DD
+- Before: what the rewrite said
