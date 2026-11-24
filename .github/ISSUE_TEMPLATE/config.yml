@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to install and use mywords
+    url: https://github.com/kb019/mywords#readme
+    about: Install steps, commands, and how voices and profiles work.
+  - name: AI detectors still flag the output
+    url: https://github.com/kb019/mywords#where-the-ai-tell-lists-come-from
+    about: mywords is not built to get past AI detectors. It makes text sound like you.
