@@ -134,3 +134,31 @@ def check_words(text, terms, own_words):
     hits.sort(key=lambda h: h["start"])
     for h in hits:
         del h["start"]
+    return hits
+
+
+def check_patterns(text, words, sentences):
+    found = []
+    dashes = text.count("—") + len(re.findall(r"\s--\s", text))
+    allowed = max(1, words // 150)
+    if dashes > allowed:
+        found.append({"name": "em dashes", "detail": f"{dashes} in {words} words (more than {allowed} reads as AI)"})
+
+    not_x = sum(1 for s in sentences if any(re.search(p, s, re.I) for p in NOT_X_PATTERNS))
+    not_x += len(NOT_X_LIST.findall(text))
+    if not_x:
+        found.append({"name": "it's not X, it's Y", "detail": f"{not_x} found"})
+
+    triples = len(TRIPLE.findall(text))
+    if triples >= 2:
+        found.append({"name": "rule of three", "detail": f"{triples} lists of three"})
+
+    if len(sentences) >= 5:
+        lengths = [count_words(s) for s in sentences]
+        spread = statistics.pstdev(lengths) / statistics.mean(lengths)
+        if spread < 0.35:
+            found.append({
+                "name": "uniform sentence length",
+                "detail": f"{len(sentences)} sentences, lengths barely vary (spread {spread:.2f})",
+            })
+    return found
