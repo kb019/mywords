@@ -186,3 +186,28 @@ def analyze(text, profile=None):
         "words": words,
         "sentences": len(sentences),
         "profile": str(profile) if profile else None,
+        "own_words_skipped": sorted(own_words),
+        "word_hits": word_hits,
+        "patterns": patterns,
+        "score": score,
+        "verdict": verdict(score),
+    }
+
+
+def print_report(r):
+    print(f"AI-tell check: {r['words']} words, {r['sentences']} sentences")
+    if r["profile"]:
+        print(f"Profile: {r['profile']} ({len(r['own_words_skipped'])} own words skipped)")
+    else:
+        print("Profile: none found, nothing skipped")
+    print("\nWords and phrases")
+    if not r["word_hits"]:
+        print("  none")
+    for h in r["word_hits"]:
+        print(f"  line {h['line']}: \"{h['term']}\" in ...{h['text']}...")
+    print("\nPatterns")
+    if not r["patterns"]:
+        print("  none")
+    for p in r["patterns"]:
+        print(f"  [!] {p['name']}: {p['detail']}")
+    print(f"\nVerdict: {r['verdict']} (score {r['score']})")

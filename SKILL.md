@@ -1,11 +1,13 @@
 ---
 name: humanify-yourself
-description: Rewrites AI-sounding text in the user's own voice, including how they really write and speak English. Built for YouTubers and creators whose audience knows their voice. Use when the user asks to humanize text, "make this sound like me", or rewrite a script, title, description, Shorts caption, community post or sponsor email in their voice. Also runs the first-time setup interview that builds their voice profile.
+description: Rewrites AI-sounding text in the user's own voice, including how they really write and speak English. Use when the user asks to humanize text, "make this sound like me", or rewrite any draft in their voice. Also runs the first-time setup interview that builds their voice profile, so Claude can write like them.
 ---
 
 # Humanify Yourself
 
-Rewrite text so it sounds like the creator who will say or post it, not like a generic human. The voice includes how they really use English: dropped articles, "only" and "itself" for emphasis, code-switching, all of it, when the creator says it is part of their voice.
+Make Claude write like the user, not like a generic human. The voice includes how they really use English: dropped articles, "only" and "itself" for emphasis, code-switching, all of it, when the user says it is part of their voice.
+
+The setup interview is generic. It learns how the person writes and talks, not where they publish or who reads it. The voice profile it builds decides how every rewrite sounds, for any kind of text.
 
 ## Modes
 
@@ -14,6 +16,7 @@ Rewrite text so it sounds like the creator who will say or post it, not like a g
 | "set up", "build my voice profile", or no profile exists yet | Setup |
 | Gives text and asks to humanize it, rewrite it, or make it sound like them | Rewrite |
 | Pastes their own edit of a rewrite you gave them | Learn |
+| "delete my voice", "reset my profile", "start over" | Reset |
 
 ## Step 0: find the profile
 
@@ -32,19 +35,19 @@ It prints the path of the profile to use, or `NONE`.
 ## Setup (first run, about 10 minutes)
 
 1. Read `interview/questions.md`. Ask in small batches of 2 or 3 questions. Wait for the answers before the next batch.
-2. Collect 3 to 5 real writing samples the user wrote without AI. YouTube auto-transcripts are ideal.
-3. Ask for one paragraph written live, with no editing, on the prompt "Tell your viewers why they should watch your next video".
-4. Collect openers, sign-offs, catchphrases, favorite words, words they never use, and emoji, slang and caps habits.
+2. Collect 3 to 5 real writing samples the user wrote without AI, from different situations if possible. A transcript of them talking, such as a voice note, is ideal for how they really sound.
+3. Ask for one paragraph written live, with no editing, using the prompt in `interview/questions.md`.
+4. Collect how they start and end what they write, phrases they repeat, favorite words, words they never use, emoji, slang and caps habits, and whether their voice changes with who they write to.
 5. Run keep-or-fix from `interview/keep-or-fix.md`. Show 3 to 5 patterns found in the samples and ask for each one: keep (part of my voice) or fix (a mistake)? Never assume a non-native pattern is a mistake.
-6. Fill in `profiles/voice.template.md` and save it to `~/.claude/humanify/voice.md`. Create the folder if it is missing. Offer a project-level copy at `.claude/humanify/voice.md` only if the user wants one for a single channel.
+6. Fill in `profiles/voice.template.md` and save it to `~/.claude/humanify/voice.md`. Create the folder if it is missing. Offer a project-level copy at `.claude/humanify/voice.md` only if the user wants a different voice for one project.
 7. Read the saved profile back in a short summary and ask the user to confirm it.
 
 ## Rewrite (every later run)
 
 1. Read the profile found in Step 0.
-2. Work out the output type and read the matching file in `formats/`.
+2. Work out the medium and who will read the text (see "Adapt to the text" below).
 3. Rewrite the text in the user's voice:
-   - Keep every fact, link, number, date, name and sponsor term exactly the same.
+   - Keep every fact, link, number, date, name and term exactly the same.
    - Apply the profile's keep patterns. Correct only the patterns marked fix.
    - Remove AI tells listed in `ai-tells/words.md` and `ai-tells/patterns.md`.
    - Never remove a word the profile lists under "Words they use".
