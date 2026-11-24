@@ -1,0 +1,31 @@
+name: New AI tell
+description: A word, phrase or pattern that reads as AI and is not in the lists yet.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: Real text that shows the tell. Remove anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: human
+    attributes:
+      label: How a person would write it
+    validations:
+      required: true
+  - type: textarea
+    id: closest
+    attributes:
+      label: Closest existing entry
+      description: Check ai-tells/words.md and ai-tells/patterns.md first. Name the closest entry and say why it misses this, or write "none".
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Optional. A link that shows this is a common AI tell, such as a study or a guide.
+    validations:
+      required: false
