@@ -79,3 +79,16 @@ Words and phrases that show up far more in AI text than in how creators talk. Re
 - without further ado
 - in conclusion
 - in summary
+- at the end of the day
+- buckle up
+- look no further
+- whether you're a
+- here's the thing
+- the bottom line
+- plays a crucial role
+- when it comes to
+- rest assured
+- i hope this helps
+- moreover
+- furthermore
+- additionally

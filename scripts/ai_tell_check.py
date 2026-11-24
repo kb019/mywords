@@ -107,3 +107,30 @@ def line_of(text, index):
 def snippet(text, start, end, pad=30):
     a, b = max(0, start - pad), min(len(text), end + pad)
     return " ".join(text[a:b].split())
+
+
+NOT_X_PATTERNS = [
+    r"\b(?:it|this|that)(?:'s| is| isn't| is not)\s+not\s+(?:just\s+|only\s+|about\s+)?[^.;:!?]{2,60}?[,;—-]+\s*(?:it|this|that)(?:'s| is)\b",
+    r"\bnot\s+(?:just|only|merely)\b[^.!?]{2,80}?\b(?:but(?:\s+also)?|it's)\b",
+    r"\b(?:isn't|is not|aren't|are not)\s+(?:just|only|merely)\b",
+    r"\bmore than just\b",
+]
+NOT_X_LIST = re.compile(r"\bnot\s+\w+(?:\s\w+)?\.\s+not\s+\w+", re.I)
+TRIPLE = re.compile(r"\b[\w'-]+(?:\s[\w'-]+)?,\s+[\w'-]+(?:\s[\w'-]+)?,?\s+and\s+[\w'-]+")
+
+
+def check_words(text, terms, own_words):
+    hits = []
+    for term in terms:
+        for m in term_regex(term).finditer(text):
+            if is_own_word(own_words, term, m.group(0)):
+                continue
+            hits.append({
+                "term": term,
+                "line": line_of(text, m.start()),
+                "text": snippet(text, m.start(), m.end()),
+                "start": m.start(),
+            })
+    hits.sort(key=lambda h: h["start"])
+    for h in hits:
+        del h["start"]
