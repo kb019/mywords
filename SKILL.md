@@ -89,3 +89,15 @@ When the user pastes their own edit of a rewrite:
 4. If no, log nothing.
 
 Never save a correction without asking.
+
+## Folder map
+
+```
+humanify-yourself/
+├── SKILL.md                    this file: workflow and folder map
+├── README.md                   pitch, install, usage
+├── interview/
+│   ├── questions.md            setup questions, in batches
+│   └── keep-or-fix.md          how to find and ask about English patterns
+├── profiles/
+│   ├── voice.template.md       blank profile to fill during setup
