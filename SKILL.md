@@ -101,3 +101,15 @@ humanify-yourself/
 │   └── keep-or-fix.md          how to find and ask about English patterns
 ├── profiles/
 │   ├── voice.template.md       blank profile to fill during setup
+│   └── examples/voice.example.md   a filled-in fictional creator
+├── formats/                    rules for each output type
+├── ai-tells/
+│   ├── words.md                words and phrases that read as AI
+│   └── patterns.md             sentence-level AI patterns
+├── scripts/
+│   ├── find_profile.sh         prints the profile path, or NONE
+│   └── ai_tell_check.py        scans a draft for AI tells
+├── tests/                      two sample drafts for the checker
+└── memory/
+    └── corrections.md          log of the user's edits
+```
