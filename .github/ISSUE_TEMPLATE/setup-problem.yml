@@ -1,0 +1,58 @@
+name: Setup or profile problem
+description: Install, the setup interview, or saving, finding, listing or deleting a voice did not work.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where it went wrong
+      options:
+        - Installing the skill or plugin
+        - The setup interview
+        - Saving a voice profile
+        - Finding the right voice
+        - Learning from my edit (edit my voice)
+        - Listing or deleting a voice
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you installed it
+      options:
+        - Claude Code plugin marketplace
+        - npx skills
+        - Manual git clone
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Your operating system and app, such as Windows 11 with the Claude Code CLI, or macOS with Claude Code desktop.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: The commands you ran, in order.
+      placeholder: |
+        1. /mywords set up a voice called email
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened
+      description: Include any error message. Remove anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
