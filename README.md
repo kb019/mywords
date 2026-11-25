@@ -113,19 +113,54 @@ Scan any draft for the usual AI giveaways:
 python3 scripts/ai_tell_check.py draft.txt
 ```
 
-The checker flags words like "delve" and "seamless" and patterns like the rule of three, heavy em dash use, "it's not X, it's Y" and sentences that are all the same length. It never flags words listed under "Words they use" in your profile.
+```
+AI-tell check: 89 words, 7 sentences
 
-## Where things live
+Words and phrases
+  line 1: "seamless*" in ...this sleek, powerful, and seamless device that is truly a game-c...
+  line 1: "moreover" in ...e has something for everyone. Moreover, the intricate design is...
+  ...
 
-| What | Path |
+Patterns
+  [!] em dashes: 2 in 89 words (more than 1 reads as AI)
+  [!] it's not X, it's Y: 1 found
+  [!] uniform sentence length: 7 sentences, lengths barely vary (spread 0.26)
+
+Verdict: heavy (score 21)
+```
+
+It checks words from [`ai-tells/words.md`](ai-tells/words.md) and patterns from [`ai-tells/patterns.md`](ai-tells/patterns.md): the rule of three, heavy em dash use, "it's not X, it's Y" and uniform sentence length. It **never flags a word listed under "Words they use"** in your profile.
+
+| Flag | Purpose |
 |---|---|
-| Shared voice profile | `~/.claude/humanify/voice.md` |
-| Project override | `.claude/humanify/voice.md` |
-| Blank profile | `profiles/voice.template.md` |
-| Filled-in example | `profiles/examples/voice.example.md` |
-| Correction log | `memory/corrections.md` |
+| `--profile PATH` | Use a specific profile instead of auto-detecting |
+| `--json` | Machine-readable output |
+| `--fail-over N` | Exit with code 1 if the score is above N |
 
-`bash scripts/find_profile.sh` prints which profile will be used, or `NONE`.
+## Voice profile
+
+| Location | Scope |
+|---|---|
+| `~/.claude/humanify/voice.md` | Shared across all projects |
+| `.claude/humanify/voice.md` | Project-level, overrides the shared profile |
+
+`bash scripts/find_profile.sh` prints the profile in use, or `NONE`.
+
+Start from [`profiles/voice.template.md`](profiles/voice.template.md), or look at a filled-in [example](profiles/examples/voice.example.md).
+
+## Structure
+
+```
+humanify-yourself/
+├── SKILL.md              workflow and folder map
+├── interview/            setup questions and keep-or-fix guide
+├── profiles/             voice template and a filled-in example
+├── formats/              rules for each output type
+├── ai-tells/             AI words and patterns to remove
+├── scripts/              find_profile.sh, ai_tell_check.py
+├── tests/                sample drafts for the checker
+└── memory/               log of your edits (corrections.md)
+```
 
 ## Privacy
 
