@@ -51,7 +51,7 @@ It prints the path of the profile to use, or `NONE`.
    - Apply the profile's keep patterns. Correct only the patterns marked fix.
    - Remove AI tells listed in `ai-tells/words.md` and `ai-tells/patterns.md`.
    - Never remove a word the profile lists under "Words they use".
-   - Do not over-polish. Real creators leave rough edges, so leave the ones they leave.
+   - Do not over-polish. Real people leave rough edges, so leave the ones they leave.
 4. Optional check. Save the draft to a file and run:
 
    ```bash
@@ -63,22 +63,15 @@ It prints the path of the profile to use, or `NONE`.
 
 ## Hard rules
 
-- Facts are frozen. If a rewrite would change a number, a claim, a link or a sponsor requirement, keep the original and add a note.
+- Facts are frozen. If a rewrite would change a number, a claim, a link or a requirement, keep the original and add a note.
 - Never "fix" English the user marked as keep. Never assume a pattern is a mistake because it is non-native.
 - Do not add jokes, hooks, catchphrases or stories the user did not give you.
 - No lecture and no long explanation. The rewrite is the answer.
 - If the profile and the text clash on something small, the profile wins. If it is a fact, the text wins.
 
-## Output types
+## Adapt to the text
 
-| Output | Rules file |
-|---|---|
-| Video script, to be spoken | `formats/youtube-script.md` |
-| Video titles | `formats/titles.md` |
-| Video descriptions | `formats/descriptions.md` |
-| Shorts, Reels, TikTok captions | `formats/shorts-captions.md` |
-| Community posts | `formats/community-posts.md` |
-| Sponsor and brand emails | `formats/sponsor-emails.md` |
+The profile does the work. The text shows what it is for. Write like the user, in whatever form is asked.
 
 If the type is unclear, ask one short question. If the text mixes types, handle each part with its own file.
 

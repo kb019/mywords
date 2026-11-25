@@ -55,3 +55,15 @@ After that:
 ```
 
 You can also just say "make this sound like me" and paste the text. Claude picks the right rules from `formats/` for scripts, titles, descriptions, Shorts captions, community posts and sponsor emails.
+
+## Teaching it
+
+Edit any rewrite, paste your version back, and Claude asks if it should save the change. Saved changes go into your profile and into `memory/corrections.md`, so the next rewrite is closer.
+
+## Check a draft for AI tells
+
+```bash
+python3 scripts/ai_tell_check.py draft.txt
+```
+
+The checker flags words like "delve" and "seamless" and patterns like the rule of three, heavy em dash use, "it's not X, it's Y" and sentences that are all the same length. It never flags words listed under "Words they use" in your profile.
