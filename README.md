@@ -50,19 +50,19 @@ humanify-yourself learns how you really write, keeps what makes you *you*, and r
 git clone https://github.com/kb019/humanify-yourself ~/.claude/skills/humanify-yourself
 ```
 
-Windows (PowerShell):
+**Windows (PowerShell)**
 
 ```powershell
 git clone https://github.com/kb019/humanify-yourself "$HOME\.claude\skills\humanify-yourself"
 ```
 
-To use it in one project only, clone it into that project's `.claude/skills/` folder instead.
+For a single project, clone into that project's `.claude/skills/` folder instead.
 
-Requirements: `bash` and `python3` for the helper scripts. On Windows, Git Bash is enough.
+**Requirements:** `bash` and `python3` for the helper scripts. Git Bash is enough on Windows.
 
 ## Usage
 
-First run, in Claude Code:
+First run:
 
 ```
 /humanify-yourself set up my voice
@@ -72,17 +72,42 @@ After that:
 
 ```
 /humanify-yourself rewrite this script in my voice: <paste text>
-/humanify-yourself make these 5 title options sound like me
+/humanify-yourself give me 5 titles that sound like me: <paste text>
 /humanify-yourself sponsor email reply, keep it accurate: <paste text>
 ```
 
-You can also just say "make this sound like me" and paste the text. Claude picks the right rules from `formats/` for scripts, titles, descriptions, Shorts captions, community posts and sponsor emails.
+You can also say "make this sound like me" and paste the text.
 
-## Teaching it
+### Example
 
-Edit any rewrite, paste your version back, and Claude asks if it should save the change. Saved changes go into your profile and into `memory/corrections.md`, so the next rewrite is closer.
+Illustrative output for the fictional creator in [`profiles/examples/voice.example.md`](profiles/examples/voice.example.md).
 
-## Check a draft for AI tells
+**AI draft**
+
+> This sleek device delivers a seamless experience. Moreover, the camera is stunning and the battery is robust. Priced at $220, it is a game-changer for budget buyers.
+
+**In your voice**
+
+> Okay so, this phone is sleek, no doubt. Camera is stunning, battery is good, not great. And price itself is $220 only. Budget buyers, listen.
+
+Facts stay put ($220, battery, camera). "Seamless", "moreover", "robust" and "game-changer" are gone. "Sleek" stays because this creator really uses it. "Only" and the dropped article stay because the creator marked them as keep.
+
+## Formats
+
+Each output type has its own rules in [`formats/`](formats).
+
+| Format | Rules | Focus |
+|---|---|---|
+| YouTube script | [`youtube-script.md`](formats/youtube-script.md) | Written to be spoken |
+| Titles | [`titles.md`](formats/titles.md) | Short, clear, in your words |
+| Descriptions | [`descriptions.md`](formats/descriptions.md) | Links and disclosures untouched |
+| Shorts captions | [`shorts-captions.md`](formats/shorts-captions.md) | Your emoji, caps and slang habits |
+| Community posts | [`community-posts.md`](formats/community-posts.md) | Talking to regulars |
+| Sponsor emails | [`sponsor-emails.md`](formats/sponsor-emails.md) | Voice light, accuracy first |
+
+## AI-tell checker
+
+Scan any draft for the usual AI giveaways:
 
 ```bash
 python3 scripts/ai_tell_check.py draft.txt
