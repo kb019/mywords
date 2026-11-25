@@ -7,3 +7,6 @@ Format:
 ```
 ## YYYY-MM-DD
 - Before: what the rewrite said
+- After: what the user changed it to
+- Saved to profile: section name, or "no"
+```

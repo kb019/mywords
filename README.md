@@ -1,28 +1,50 @@
-# humanify-yourself
+<div align="center">
 
-**Every repo humanizes the AI. This one makes it sound like you.**
+<img src="assets/banner.svg" alt="humanify-yourself: every repo humanizes the AI, this one makes it sound like you" width="100%">
 
-A Claude skill for YouTubers and creators whose audience already knows their voice.
+<br>
+
+A Claude skill that rewrites AI drafts in *your* voice, including how you really speak English.<br>
+Built for YouTubers and creators whose audience already knows how they sound.
+
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Claude Skill](https://img.shields.io/badge/Claude-skill-orange.svg)
+![Python](https://img.shields.io/badge/python-3.8%2B-3776AB.svg)
+![Setup](https://img.shields.io/badge/setup-~10%20min-green.svg)
+
+[Install](#install) · [How it works](#how-it-works) · [Usage](#usage) · [AI-tell checker](#ai-tell-checker) · [Structure](#structure)
+
+</div>
+
+---
 
 ## Why
 
-Most humanizer tools turn AI text into a smooth, generic "human". Your viewers can still tell it is not you. You say "only" where others say "just". You skip articles. You switch languages mid-sentence. Those are not mistakes to sand off. They are the reason people recognize you in two seconds.
+Most humanizer tools turn AI text into a smooth, generic "human". Your viewers can still tell it isn't you.
 
-humanify-yourself learns how you really write and speak English, keeps it, and rewrites AI drafts to match.
+You say "only" where others say "just". You skip articles. You switch languages mid-sentence. Those aren't mistakes to sand off. They're why people recognize you in two seconds.
+
+humanify-yourself learns how you really write, keeps what makes you *you*, and removes only what makes text sound like AI.
+
+|  | Generic humanizers | humanify-yourself |
+|---|---|---|
+| Target voice | An average human | **You** |
+| Non-native English patterns | "Corrected" | **Kept, if you say so** |
+| Facts, links, numbers, sponsor terms | Sometimes reworded | **Never changed** |
+| Output types | One size fits all | **Rules per format** |
+| Learns from your edits | No | **Yes** |
 
 ## How it works
 
-1. **Setup (first run, about 10 minutes).** Claude interviews you in small batches: what you make, who watches, your first language, 3 to 5 real writing samples, one live paragraph, your openers, sign-offs, catchphrases and word habits.
-2. **Keep or fix.** Claude shows 3 to 5 English patterns it found in your samples, like dropped articles or tense mixing, and asks if each is part of your voice (keep) or a mistake (fix). It never assumes a non-native pattern is a mistake.
-3. **Voice profile.** Your answers are saved to `~/.claude/humanify/voice.md` and shared across projects. A project-level `.claude/humanify/voice.md` overrides it.
-4. **Every later run.** Give Claude any text and it rewrites it in your voice. Facts, links, numbers and sponsor terms stay exactly the same. You get the rewrite first, then at most 3 short notes.
-5. **Learn.** When you edit a rewrite, Claude offers to save the change to your profile and logs it.
+1. **Setup** (first run, about 10 minutes). Claude interviews you in small batches of 2 or 3 questions: what you make, who watches, your first language, 3 to 5 real writing samples, one live unedited paragraph, and your openers, sign-offs, catchphrases and word habits.
+2. **Keep or fix.** Claude shows 3 to 5 English patterns it found in your samples, like dropped articles, "only" and "itself" for emphasis, tense mixing, code-switching and fillers. For each one you decide: part of my voice (keep) or a mistake (fix). It never assumes a non-native pattern is a mistake.
+3. **Profile.** Your answers are saved as a voice profile that every later run reads.
+4. **Rewrite.** Give it any text. You get the rewrite first, then at most 3 short notes.
+5. **Learn.** Edit a rewrite and paste it back. Claude offers to save the change to your profile and logs it.
 
 ## Install
 
-Clone the repo into your Claude skills folder.
-
-macOS and Linux:
+**macOS / Linux**
 
 ```bash
 git clone https://github.com/kb019/humanify-yourself ~/.claude/skills/humanify-yourself
