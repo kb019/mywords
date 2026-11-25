@@ -211,3 +211,37 @@ def print_report(r):
     for p in r["patterns"]:
         print(f"  [!] {p['name']}: {p['detail']}")
     print(f"\nVerdict: {r['verdict']} (score {r['score']})")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Scan a draft for AI tells.")
+    ap.add_argument("file", help="draft file, or - for stdin")
+    ap.add_argument("--profile", help="voice profile (default: auto-detect)")
+    ap.add_argument("--json", action="store_true", help="print JSON instead of text")
+    ap.add_argument("--fail-over", type=int, metavar="N", help="exit 1 if score is above N")
+    args = ap.parse_args()
+
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    if args.profile and not Path(args.profile).is_file():
+        ap.error(f"profile not found: {args.profile}")
+
+    if args.file == "-":
+        text = sys.stdin.read()
+    else:
+        text = Path(args.file).read_text(encoding="utf-8")
+
+    profile = Path(args.profile) if args.profile else find_profile()
+    result = analyze(text, profile)
+
+    if args.json:
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    else:
+        print_report(result)
+
+    if args.fail_over is not None and result["score"] > args.fail_over:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

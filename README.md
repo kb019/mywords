@@ -67,3 +67,23 @@ python3 scripts/ai_tell_check.py draft.txt
 ```
 
 The checker flags words like "delve" and "seamless" and patterns like the rule of three, heavy em dash use, "it's not X, it's Y" and sentences that are all the same length. It never flags words listed under "Words they use" in your profile.
+
+## Where things live
+
+| What | Path |
+|---|---|
+| Shared voice profile | `~/.claude/humanify/voice.md` |
+| Project override | `.claude/humanify/voice.md` |
+| Blank profile | `profiles/voice.template.md` |
+| Filled-in example | `profiles/examples/voice.example.md` |
+| Correction log | `memory/corrections.md` |
+
+`bash scripts/find_profile.sh` prints which profile will be used, or `NONE`.
+
+## Privacy
+
+Your profile and samples stay on your machine. Do not commit your real `voice.md` to a public repo.
+
+## License
+
+MIT
