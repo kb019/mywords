@@ -164,8 +164,16 @@ humanify-yourself/
 
 ## Privacy
 
-Your profile and samples stay on your machine. Do not commit your real `voice.md` to a public repo.
+Your profile and writing samples stay on your machine. Don't commit your real `voice.md` to a public repo. The project-level `.claude/` folder is already in `.gitignore`.
+
+## Contributing
+
+Issues and pull requests are welcome. Good first contributions:
+
+- More AI-tell words and patterns
+- More keep-or-fix patterns for other first languages
+- New format rules, such as podcast show notes or newsletters
 
 ## License
 
-MIT
+[MIT](LICENSE)
