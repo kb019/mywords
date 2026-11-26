@@ -27,15 +27,15 @@ Tips to give the user:
 
 Say exactly this:
 
-> Write one paragraph, live, with no editing. Do not backspace, do not reread, do not polish. The prompt is: **"Tell your viewers why they should watch your next video."** Take about two minutes.
+> Write one paragraph, live, with no editing. Do not backspace, do not reread, do not polish. The prompt is: **"Tell a friend about something you care about, and why they should care too."** Take about two minutes.
 
 Save the paragraph exactly as written. It is the best sample of the voice in its rawest form. Compare it with the other samples and note what repeats.
 
-## Batch 4: openers, sign-offs, catchphrases
+## Batch 4: habits and phrases
 
-1. How do you open a video or post? Give 2 or 3 real examples.
-2. How do you sign off? Again, real examples.
-3. Any catchphrases or running jokes your audience repeats back to you?
+1. How do you usually start and end what you write? Greetings, closings, or nothing at all? Real examples help.
+2. Do you have phrases or expressions you repeat, or jokes people know you for?
+3. Does the way you write change depending on who it is for, such as a friend, a boss or a stranger? How?
 
 ## Batch 5: word habits
 

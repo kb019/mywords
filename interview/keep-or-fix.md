@@ -1,6 +1,6 @@
 # Keep or fix
 
-Many creators write English as a second or third language. Some patterns in their writing are mistakes they would fix. Others are the voice their audience loves. Only the creator can say which is which.
+Many people write English as a second or third language. Some patterns in their writing are mistakes they would fix. Others are part of how they sound, and the people who know them would notice if they vanished. Only the user can say which is which.
 
 **Never assume a non-native pattern is a mistake.** Ask.
 
@@ -48,7 +48,7 @@ Only ask about patterns you actually found in the samples. Do not invent them.
 1. Choose the 3 to 5 patterns that show up most, or stand out most, in the samples.
 2. Show one real sentence from the user's own writing for each pattern. Do not use made-up sentences.
 3. Ask one at a time: "Keep (part of my voice) or fix (a mistake)?"
-4. If the user is unsure, ask if they would mind seeing it in a video description. If they would not, it is a keep.
+4. If the user is unsure, ask if they would mind seeing it in a message they send to a friend. If they would not, it is a keep.
 5. Record each answer in the profile under "Keep patterns" or "Fix patterns", with the user's real example.
 
 A pattern marked keep is applied in every rewrite. A pattern marked fix is corrected. A pattern never asked about is left alone.
