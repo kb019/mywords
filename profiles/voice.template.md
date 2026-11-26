@@ -4,24 +4,26 @@
 
 ## Basics
 
-- Name / channel:
-- What they make:
-- Platforms:
-- Audience:
+- Name:
 - First language:
-- Other languages used on camera:
+- Other languages used when writing or speaking:
+- How they describe their own voice:
 
 ## Openers
 
-<!-- Real examples, one per bullet. -->
+<!-- How they usually start what they write. Real examples, one per bullet. -->
 
 -
 
 ## Sign-offs
 
+<!-- How they usually end. -->
+
 -
 
 ## Catchphrases
+
+<!-- Phrases or expressions they repeat. -->
 
 -
 
