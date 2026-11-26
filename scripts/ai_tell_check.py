@@ -74,7 +74,7 @@ def load_own_words(profile):
 
 
 def is_own_word(own_words, term, matched):
-    """True if the profile says the creator uses this term or this exact match."""
+    """True if the profile says the user uses this term or this exact match."""
     for own in own_words:
         stem = own.rstrip("*")
         if own in (term, matched.lower()):
