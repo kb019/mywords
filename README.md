@@ -4,7 +4,7 @@
 
 <br>
 
-**A Claude skill that learns how you really write and talk, then writes like you.**<br>
+**A Claude Code skill that learns how you really write and talk, then writes like you.**<br>
 Any topic. Any kind of text. Including how you really speak English.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
@@ -36,37 +36,67 @@ humanify-yourself learns how you really write, keeps what makes you *you*, and r
 
 ## Before and after
 
-Both examples use the example profile in [`profiles/examples/voice.example.md`](profiles/examples/voice.example.md). The person keeps dropped articles, "only" and "itself" for emphasis, and question tags in casual writing. They write plainly and formally to a boss or a company. They never use "seamless" or "game-changer".
+Every rewrite follows the voice you teach it in the interview. In these four, that voice keeps dropped articles, "only" and "itself" for emphasis, and question tags in casual writing. It stays plain with work readers, and never uses "seamless" or "game-changer".
 
 ### A casual message
 
-**AI draft**
+**Before**
 
 > I recently purchased this sleek smartphone, and I must say that it delivers a seamless experience. Moreover, the camera is stunning and the battery life is robust. At a price of $220, it truly is a game-changer for budget-conscious buyers.
 
-**In their voice**
+**After**
 
 > Okay so, I bought this phone recently and honestly, it is sleek, camera is very good and battery is solid. Price itself is $220 only. For budget buyers, full value for money, no?
 
 - **Facts stay put:** the phone, the $220, the camera, the battery and the budget buyers.
 - **AI tells are gone:** "seamless", "moreover", "stunning", "robust" and "game-changer".
-- **Their habits stay:** "sleek" (a word they really use), the dropped articles, "price itself", "only", "value for money" and the question tag "no?".
+- **Voice kept:** "sleek" (a word the voice really uses), the dropped articles, "price itself", "only", "value for money" and the question tag "no?".
 - **AI-tell check:** score 5 ("noticeable") before, score 0 ("reads natural") after.
 
 ### A work email
 
-**AI draft**
+**Before**
 
 > I hope this email finds you well. I wanted to reach out to inform you that the project timeline has been extended by two weeks due to unforeseen circumstances. Furthermore, we would greatly appreciate your continued support during this transition.
 
-**In their voice**
+**After**
 
 > Hi, quick update. The project timeline is now two weeks longer, because of some problems we did not expect. Please keep supporting us during this time. Thanks.
 
 - **Facts stay put:** the timeline, the two extra weeks and the request for support.
-- **Tone follows the context:** this is for a work reader, so it is plain and polite, with no slang and no mixed-in words, as the profile says.
+- **Tone follows the context:** this is for a work reader, so it is plain and polite, with no slang and no mixed-in words.
 - **AI tells are gone:** the stock opener, "furthermore", "unforeseen circumstances" and "continued support during this transition".
 - **AI-tell check:** score 3 ("light") before, score 0 ("reads natural") after.
+
+### A LinkedIn post
+
+**Before**
+
+> I'm thrilled to announce that I have successfully completed my certification in data analytics! This journey has been transformative, and I'm incredibly grateful to my mentors for their unwavering support. Here's what I learned: consistency is key, curiosity drives growth, and community matters. Agree? #growth #learning
+
+**After**
+
+> I completed my data analytics certification. Thank you to my mentors for all the support, it helped a lot. What I learned: be consistent, stay curious, and community itself matters a lot. #growth #learning
+
+- **Facts stay put:** the certification, the mentors, the three lessons and the hashtags.
+- **AI tells are gone:** "thrilled to announce", "transformative", "incredibly grateful", "unwavering", "here's what I learned" and the "Agree?" closer.
+- **Voice kept:** "itself" for emphasis, and plain wording for a work audience.
+- **AI-tell check:** score 5 ("noticeable") before, score 0 ("reads natural") after.
+
+### A tweet
+
+**Before**
+
+> Unlock your potential! In today's fast-paced world, consistency is the game-changer that empowers you to thrive. Small steps lead to big results. 🚀 #growth
+
+**After**
+
+> Consistency is what helps you grow. Small steps, big results, no? #growth
+
+- **Facts stay put:** consistency, small steps leading to big results, and the hashtag.
+- **AI tells are gone:** "unlock your potential", "in today's fast-paced world", "game-changer" and "empowers".
+- **Voice kept:** short and direct, the question tag "no?", and almost no emoji.
+- **AI-tell check:** score 4 ("noticeable") before, score 0 ("reads natural") after.
 
 ## Uses
 
@@ -116,7 +146,7 @@ When installed as a plugin, Claude Code may show the command with the plugin nam
 ### npx skills
 
 ```bash
-npx skills add kb019/humanify-yourself
+npx skills add kb019/humanify-yourself -a claude-code
 ```
 
 Add `-g` to install it for all your projects instead of the current one.
@@ -213,7 +243,8 @@ Start from [`profiles/voice.template.md`](profiles/voice.template.md), or look a
 
 ```
 humanify-yourself/
-├── SKILL.md              workflow and folder map
+├── AGENTS.md             the full workflow and folder map
+├── SKILL.md              skill entry point, points to AGENTS.md
 ├── interview/            setup questions and keep-or-fix guide
 ├── profiles/             voice template and a filled-in example
 ├── ai-tells/             AI words and patterns to remove

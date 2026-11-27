@@ -91,6 +91,10 @@ Words and phrases that show up far more in AI text than in how creators talk. Re
 - i hope this helps
 - i hope this email finds you well
 - i wanted to reach out
+- thrilled to announce
+- unwavering
+- incredibly grateful
+- here's what i learned
 - moreover
 - furthermore
 - additionally
