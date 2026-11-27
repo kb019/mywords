@@ -38,7 +38,7 @@ It prints the path of the profile to use, or `NONE`.
 2. Collect 3 to 5 real writing samples the user wrote without AI, from different situations if possible. A transcript of them talking, such as a voice note, is ideal for how they really sound.
 3. Ask for one paragraph written live, with no editing, using the prompt in `interview/questions.md`.
 4. Collect how they start and end what they write, phrases they repeat, favorite words, words they never use, emoji, slang and caps habits, and whether their voice changes with who they write to.
-5. Run keep-or-fix from `interview/keep-or-fix.md`. Show 3 to 5 patterns found in the samples and ask for each one: keep (part of my voice) or fix (a mistake)? Never assume a non-native pattern is a mistake.
+5. Run keep-or-fix from `interview/keep-or-fix.md`. Show the 5 most noticeable patterns found in the samples, one at a time, and ask for each one: keep (part of my voice) or fix (a mistake)? Then say how many more you found and offer to go through them in batches. Never assume a non-native pattern is a mistake.
 6. Fill in `profiles/voice.template.md` and save it to `~/.claude/humanify/voice.md`. Create the folder if it is missing. Offer a project-level copy at `.claude/humanify/voice.md` only if the user wants a different voice for one project.
 7. Read the saved profile back in a short summary and ask the user to confirm it.
 
@@ -65,6 +65,7 @@ It prints the path of the profile to use, or `NONE`.
 
 - Facts are frozen. If a rewrite would change a number, a claim, a link or a requirement, keep the original and add a note.
 - Never "fix" English the user marked as keep. Never assume a pattern is a mistake because it is non-native.
+- A pattern in neither the keep list nor the fix list stays exactly as the user would write it. Do not correct it and do not add it.
 - Do not add jokes, hooks, catchphrases or stories the user did not give you.
 - No lecture and no long explanation. The rewrite is the answer.
 - If the profile and the text clash on something small, the profile wins. If it is a fact, the text wins.

@@ -45,10 +45,11 @@ Only ask about patterns you actually found in the samples. Do not invent them.
 
 ## How to ask
 
-1. Choose the 3 to 5 patterns that show up most, or stand out most, in the samples.
-2. Show one real sentence from the user's own writing for each pattern. Do not use made-up sentences.
+1. Go through all the samples and find every pattern you can, grouped by type: articles, prepositions, word order, plurals, tense, fillers, other.
+2. Start with the 5 that show up most, or stand out most. Show one real sentence from the user's own writing for each pattern. Do not use made-up sentences.
 3. Ask one at a time: "Keep (part of my voice) or fix (a mistake)?"
-4. If the user is unsure, ask if they would mind seeing it in a message they send to a friend. If they would not, it is a keep.
-5. Record each answer in the profile under "Keep patterns" or "Fix patterns", with the user's real example.
+4. After those 5, say how many more you found, for example "I found 6 more. Want to go through them, or skip them?". If they want to continue, ask the next 5, grouped by type, and repeat until they say stop or none are left. Never push them to finish.
+5. If the user is unsure, ask if they would mind seeing it in a message they send to a friend. If they would not, it is a keep.
+6. Record each answer in the profile under "Keep patterns" or "Fix patterns", with the user's real example.
 
-A pattern marked keep is applied in every rewrite. A pattern marked fix is corrected. A pattern never asked about is left alone.
+A pattern marked keep is applied in every rewrite. A pattern marked fix is corrected. A pattern never asked about is left exactly as the user wrote it. It is neither corrected nor added. The user can settle it later with `edit my voice`.

@@ -45,7 +45,7 @@ Save the paragraph exactly as written. It is the best sample of the voice in its
 
 ## Batch 6: keep or fix, then save
 
-1. Read `interview/keep-or-fix.md`. Show 3 to 5 patterns you found in the samples, one at a time, and ask: keep or fix?
+1. Read `interview/keep-or-fix.md`. Show the 5 most noticeable patterns you found in the samples, one at a time, and ask: keep or fix? Then offer to go through any others you found.
 2. After the last pattern, summarize the profile in a few lines and ask: "Does this sound like you? Anything to change?"
 
 Then fill `profiles/voice.template.md` and save it to `~/.claude/humanify/voice.md`.
