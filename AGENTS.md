@@ -1,6 +1,6 @@
-# Own Voice: agent instructions
+# MyWords: agent instructions
 
-This file holds the full workflow for the own-voice skill, which is made for Claude Code. `SKILL.md` points here.
+This file holds the full workflow for the mywords skill, which is made for Claude Code. `SKILL.md` points here.
 
 `<skill folder>` below means this skill's base directory, which is shown when the skill loads.
 
@@ -8,7 +8,7 @@ If you are only editing this repository's files, not running the skill for a use
 
 Make the agent write like the user, not like a generic human. The voice includes how they really use English: dropped articles, "only" and "itself" for emphasis, code-switching, all of it, when the user says it is part of their voice.
 
-The setup interview is generic. It learns how the person writes and talks, not where they publish or who reads it. The voice profile it builds decides how every rewrite sounds, for any kind of text.
+The setup interview is generic. It learns how the person writes, not where they publish or who reads it. The voice profile it builds decides how every rewrite sounds, for any kind of text.
 
 ## Modes
 
@@ -29,18 +29,18 @@ bash "<skill folder>/scripts/find_profile.sh"
 
 It prints the path of the profile to use, or `NONE`.
 
-- A project-level `.claude/own-voice/voice.md` overrides the shared one.
-- The shared profile lives at `~/.claude/own-voice/voice.md`.
+- A project-level `.claude/mywords/voice.md` overrides the shared one.
+- The shared profile lives at `~/.claude/mywords/voice.md`.
 - If the result is `NONE` and the user wants a rewrite, say there is no profile yet and offer Setup. Do not fall back to a generic "human" rewrite.
 
 ## Setup (first run, about 10 minutes)
 
 1. Read `interview/questions.md`. Ask in small batches of 2 or 3 questions. Wait for the answers before the next batch.
-2. Collect 3 to 5 real writing samples the user wrote without AI, from different situations if possible. A transcript of them talking, such as a voice note, is ideal for how they really sound.
+2. Collect 3 to 5 real writing samples the user wrote without AI, from different situations if possible, so you can see how they really write.
 3. Ask for one paragraph written live, with no editing, using the prompt in `interview/questions.md`.
 4. Collect how they start and end what they write, phrases they repeat, favorite words, words they never use, emoji, slang and caps habits, and whether their voice changes with who they write to.
 5. Run keep-or-fix from `interview/keep-or-fix.md`. Show the 5 most noticeable patterns found in the samples, one at a time, and ask for each one: keep (part of my voice) or fix (a mistake)? Then say how many more you found and offer to go through them in batches. Never assume a non-native pattern is a mistake.
-6. Fill in `profiles/voice.template.md` and save it to `~/.claude/own-voice/voice.md`. Create the folder if it is missing. Offer a project-level copy at `.claude/own-voice/voice.md` only if the user wants a different voice for one project.
+6. Fill in `profiles/voice.template.md` and save it to `~/.claude/mywords/voice.md`. Create the folder if it is missing. Offer a project-level copy at `.claude/mywords/voice.md` only if the user wants a different voice for one project.
 7. Read the saved profile back in a short summary and ask the user to confirm it.
 
 ## Rewrite (every later run)
@@ -89,7 +89,7 @@ When the user pastes their own edit of a rewrite, or says "edit my voice: <text>
 
 1. Compare it with the rewrite and list what they changed in one or two lines. If the original rewrite is not in this conversation, ask them to paste it too.
 2. Ask whether to save the change to the profile. Offer the likely target: a keep pattern, a fix pattern, a word they use, a word they never use, or a new catchphrase.
-3. If yes, update the profile file and append an entry to `~/.claude/own-voice/corrections.md`. The format is in `memory/corrections.md`. Never write into the skill's own folder, because updates and reinstalls would erase it.
+3. If yes, update the profile file and append an entry to `~/.claude/mywords/corrections.md`. The format is in `memory/corrections.md`. Never write into the skill's own folder, because updates and reinstalls would erase it.
 4. If no, log nothing.
 
 Never save a correction without asking.
@@ -108,7 +108,7 @@ Never delete without a clear yes. Only delete the profile file, never anything e
 ## Folder map
 
 ```
-own-voice/
+mywords/
 ├── AGENTS.md                   this file: the full workflow and folder map
 ├── SKILL.md                    skill entry point, points to AGENTS.md
 ├── README.md                   pitch, install, usage
@@ -127,5 +127,5 @@ own-voice/
 │   └── ai_tell_check.py        scans a draft for AI tells
 ├── tests/                      two sample drafts for the checker
 └── memory/
-    └── corrections.md          format of the corrections log (the log itself is kept in ~/.claude/own-voice/)
+    └── corrections.md          format of the corrections log (the log itself is kept in ~/.claude/mywords/)
 ```

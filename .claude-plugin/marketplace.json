@@ -1,5 +1,5 @@
 {
-  "name": "own-voice",
+  "name": "mywords",
   "owner": {
     "name": "Bhargav Kodali"
   },
@@ -8,9 +8,9 @@
   },
   "plugins": [
     {
-      "name": "own-voice",
+      "name": "mywords",
       "source": "./",
-      "description": "Learns how you really write and talk, then makes Claude write like you instead of like a generic human."
+      "description": "Learns how you really write, then makes Claude write like you instead of like a generic human."
     }
   ]
 }
