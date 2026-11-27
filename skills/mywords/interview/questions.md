@@ -55,4 +55,4 @@ Save the paragraph exactly as written. It is the best sample of the voice in its
 1. Read `interview/keep-or-fix.md`. Show the 5 most noticeable patterns you found in the samples, one at a time, and ask: keep or fix? Then offer to go through any others you found.
 2. After the last pattern, summarize the profile in a few lines and ask: "Does this sound like you? Anything to change?"
 
-Then fill `profiles/voice.template.md` and save it to `~/.claude/mywords/voice.md` for the `default` voice, or `~/.claude/mywords/voice.<name>.md` for a named voice.
+Then fill `profiles/voice.template.md` and save it in the shared folder for the agent you are (`~/.claude/mywords/` in Claude Code, `~/.codex/mywords/` in Codex), as `voice.md` for the `default` voice or `voice.<name>.md` for a named voice.
