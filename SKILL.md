@@ -20,10 +20,10 @@ The setup interview is generic. It learns how the person writes and talks, not w
 
 ## Step 0: find the profile
 
-Always start here. From this skill's folder run:
+Always start here. The scripts live in this skill's base directory, which is shown when the skill loads. Run them using that path:
 
 ```bash
-bash scripts/find_profile.sh
+bash "<base directory>/scripts/find_profile.sh"
 ```
 
 It prints the path of the profile to use, or `NONE`.
@@ -55,7 +55,7 @@ It prints the path of the profile to use, or `NONE`.
 4. Optional check. Save the draft to a file and run:
 
    ```bash
-   python3 scripts/ai_tell_check.py draft.txt
+   python3 "<base directory>/scripts/ai_tell_check.py" draft.txt
    ```
 
    It lists remaining AI tells and skips every word in the profile's "Words they use".
@@ -88,7 +88,7 @@ When the user pastes their own edit of a rewrite, or says "edit my voice: <text>
 
 1. Compare it with the rewrite and list what they changed in one or two lines. If the original rewrite is not in this conversation, ask them to paste it too.
 2. Ask whether to save the change to the profile. Offer the likely target: a keep pattern, a fix pattern, a word they use, a word they never use, or a new catchphrase.
-3. If yes, update the profile file and append an entry to `memory/corrections.md`.
+3. If yes, update the profile file and append an entry to `~/.claude/humanify/corrections.md`. The format is in `memory/corrections.md`. Never write into the skill's own folder, because updates and reinstalls would erase it.
 4. If no, log nothing.
 
 Never save a correction without asking.
@@ -99,7 +99,7 @@ When the user wants to delete or reset their voice:
 
 1. Run Step 0 and tell the user exactly which file you found.
 2. Ask them to confirm, and ask if they want to keep a backup (`voice.backup.md`) or delete it for good.
-3. Only after they confirm, run `bash scripts/reset_profile.sh` (add `--keep-backup` to keep a backup).
+3. Only after they confirm, run `bash "<base directory>/scripts/reset_profile.sh"` (add `--keep-backup` to keep a backup).
 4. Say what was deleted and offer Setup if they want a new voice.
 
 Never delete without a clear yes. Only delete the profile file, never anything else.
@@ -125,5 +125,5 @@ humanify-yourself/
 │   └── ai_tell_check.py        scans a draft for AI tells
 ├── tests/                      two sample drafts for the checker
 └── memory/
-    └── corrections.md          log of the user's edits
+    └── corrections.md          format of the corrections log (the log itself is kept in ~/.claude/humanify/)
 ```
