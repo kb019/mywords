@@ -5,7 +5,7 @@
 <br>
 
 A Claude skill that rewrites AI drafts in *your* voice, including how you really speak English.<br>
-Built for YouTubers and creators whose audience already knows how they sound.
+Claude learns how you really write and talk, then writes like you, on any topic.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Claude Skill](https://img.shields.io/badge/Claude-skill-orange.svg)
@@ -20,7 +20,7 @@ Built for YouTubers and creators whose audience already knows how they sound.
 
 ## Why
 
-Most humanizer tools turn AI text into a smooth, generic "human". Your viewers can still tell it isn't you.
+Most humanizer tools turn AI text into a smooth, generic "human". The people who know you can still tell it isn't you.
 
 You say "only" where others say "just". You skip articles. You switch languages mid-sentence. Those aren't mistakes to sand off. They're why people recognize you in two seconds.
 
@@ -30,13 +30,13 @@ humanify-yourself learns how you really write, keeps what makes you *you*, and r
 |---|---|---|
 | Target voice | An average human | **You** |
 | Non-native English patterns | "Corrected" | **Kept, if you say so** |
-| Facts, links, numbers, sponsor terms | Sometimes reworded | **Never changed** |
-| Output types | One size fits all | **Rules per format** |
+| Facts, links, numbers, terms | Sometimes reworded | **Never changed** |
+| Kinds of text | Tuned for one thing | **Any text, shaped by your profile** |
 | Learns from your edits | No | **Yes** |
 
 ## How it works
 
-1. **Setup** (first run, about 10 minutes). Claude interviews you in small batches of 2 or 3 questions: what you make, who watches, your first language, 3 to 5 real writing samples, one live unedited paragraph, and your openers, sign-offs, catchphrases and word habits.
+1. **Setup** (first run, about 10 minutes). Claude interviews you in small batches of 2 or 3 questions: your first language, how you describe your voice, 3 to 5 real writing samples, one live unedited paragraph, and how you start and end things, the phrases you repeat and your word habits.
 2. **Keep or fix.** Claude shows 3 to 5 English patterns it found in your samples, like dropped articles, "only" and "itself" for emphasis, tense mixing, code-switching and fillers. For each one you decide: part of my voice (keep) or a mistake (fix). It never assumes a non-native pattern is a mistake.
 3. **Profile.** Your answers are saved as a voice profile that every later run reads.
 4. **Rewrite.** Give it any text. You get the rewrite first, then at most 3 short notes.
@@ -71,16 +71,16 @@ First run:
 After that:
 
 ```
-/humanify-yourself rewrite this script in my voice: <paste text>
-/humanify-yourself give me 5 titles that sound like me: <paste text>
-/humanify-yourself sponsor email reply, keep it accurate: <paste text>
+/humanify-yourself rewrite this in my voice: <paste text>
+/humanify-yourself make this sound like me, it's for my manager: <paste text>
+/humanify-yourself give me 5 options that sound like me: <paste text>
 ```
 
-You can also say "make this sound like me" and paste the text.
+You can also say "make this sound like me" and paste the text. It works for any kind of writing.
 
 ### Example
 
-Illustrative output for the fictional creator in [`profiles/examples/voice.example.md`](profiles/examples/voice.example.md).
+Illustrative output for the fictional person in [`profiles/examples/voice.example.md`](profiles/examples/voice.example.md).
 
 **AI draft**
 
@@ -90,20 +90,16 @@ Illustrative output for the fictional creator in [`profiles/examples/voice.examp
 
 > Okay so, this phone is sleek, no doubt. Camera is stunning, battery is good, not great. And price itself is $220 only. Budget buyers, listen.
 
-Facts stay put ($220, battery, camera). "Seamless", "moreover", "robust" and "game-changer" are gone. "Sleek" stays because this creator really uses it. "Only" and the dropped article stay because the creator marked them as keep.
+Facts stay put ($220, battery, camera). "Seamless", "moreover", "robust" and "game-changer" are gone. "Sleek" stays because this person really uses it. "Only" and the dropped article stay because they marked them as keep.
 
-## Formats
+## Works on any text
 
-Each output type has its own rules in [`formats/`](formats).
+Your voice profile does the work. Give Claude any text and it rewrites it like you.
 
-| Format | Rules | Focus |
-|---|---|---|
-| YouTube script | [`youtube-script.md`](formats/youtube-script.md) | Written to be spoken |
-| Titles | [`titles.md`](formats/titles.md) | Short, clear, in your words |
-| Descriptions | [`descriptions.md`](formats/descriptions.md) | Links and disclosures untouched |
-| Shorts captions | [`shorts-captions.md`](formats/shorts-captions.md) | Your emoji, caps and slang habits |
-| Community posts | [`community-posts.md`](formats/community-posts.md) | Talking to regulars |
-| Sponsor emails | [`sponsor-emails.md`](formats/sponsor-emails.md) | Voice light, accuracy first |
+- It picks the tone from the text and your profile's "Voice by context" notes.
+- Spoken text stays easy to say out loud. Short text stays short.
+- Money, dates, contracts and legal terms stay exact, with your voice kept light.
+- If it can't tell who the text is for, it asks one short question.
 
 ## AI-tell checker
 
@@ -146,6 +142,14 @@ It checks words from [`ai-tells/words.md`](ai-tells/words.md) and patterns from 
 
 `bash scripts/find_profile.sh` prints the profile in use, or `NONE`.
 
+To delete your voice and start over, run:
+
+```
+/humanify-yourself delete my voice
+```
+
+Claude shows which file it will delete, asks you to confirm and offers to keep a backup.
+
 Start from [`profiles/voice.template.md`](profiles/voice.template.md), or look at a filled-in [example](profiles/examples/voice.example.md).
 
 ## Structure
@@ -155,9 +159,8 @@ humanify-yourself/
 ├── SKILL.md              workflow and folder map
 ├── interview/            setup questions and keep-or-fix guide
 ├── profiles/             voice template and a filled-in example
-├── formats/              rules for each output type
 ├── ai-tells/             AI words and patterns to remove
-├── scripts/              find_profile.sh, ai_tell_check.py
+├── scripts/              find_profile.sh, reset_profile.sh, ai_tell_check.py
 ├── tests/                sample drafts for the checker
 └── memory/               log of your edits (corrections.md)
 ```
@@ -172,7 +175,8 @@ Issues and pull requests are welcome. Good first contributions:
 
 - More AI-tell words and patterns
 - More keep-or-fix patterns for other first languages
-- New format rules, such as podcast show notes or newsletters
+- Better interview questions
+- More example profiles for different kinds of writers
 
 ## License
 

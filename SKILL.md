@@ -73,7 +73,13 @@ It prints the path of the profile to use, or `NONE`.
 
 The profile does the work. The text shows what it is for. Write like the user, in whatever form is asked.
 
-If the type is unclear, ask one short question. If the text mixes types, handle each part with its own file.
+- Work out the medium and the reader from the text and from what the user says. Use the profile's "Voice by context" notes if they match. Otherwise use the general voice.
+- If it matters and you cannot tell, ask one short question, such as "Who is this for?".
+- Keep the shape of the original: its length, its order and any greeting or sign-off it already has. Do not add structure.
+- Spoken text stays easy to say out loud. Short text, such as a title or caption, stays short.
+- Money, dates, contracts, deadlines and legal terms stay exact. Keep the voice light there and the wording plain.
+- Do not add hooks, hashtags or emoji the user did not ask for or does not use in the profile.
+- Follow any rules a school, employer or website has about AI-written text. The user is responsible for that.
 
 ## Learn
 
@@ -86,6 +92,17 @@ When the user pastes their own edit of a rewrite:
 
 Never save a correction without asking.
 
+## Reset
+
+When the user wants to delete or reset their voice:
+
+1. Run Step 0 and tell the user exactly which file you found.
+2. Ask them to confirm, and ask if they want to keep a backup (`voice.backup.md`) or delete it for good.
+3. Only after they confirm, run `bash scripts/reset_profile.sh` (add `--keep-backup` to keep a backup).
+4. Say what was deleted and offer Setup if they want a new voice.
+
+Never delete without a clear yes. Only delete the profile file, never anything else.
+
 ## Folder map
 
 ```
@@ -97,13 +114,13 @@ humanify-yourself/
 │   └── keep-or-fix.md          how to find and ask about English patterns
 ├── profiles/
 │   ├── voice.template.md       blank profile to fill during setup
-│   └── examples/voice.example.md   a filled-in fictional creator
-├── formats/                    rules for each output type
+│   └── examples/voice.example.md   a filled-in fictional person
 ├── ai-tells/
 │   ├── words.md                words and phrases that read as AI
 │   └── patterns.md             sentence-level AI patterns
 ├── scripts/
 │   ├── find_profile.sh         prints the profile path, or NONE
+│   ├── reset_profile.sh        deletes (or backs up) the profile
 │   └── ai_tell_check.py        scans a draft for AI tells
 ├── tests/                      two sample drafts for the checker
 └── memory/
