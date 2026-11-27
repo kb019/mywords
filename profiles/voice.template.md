@@ -1,6 +1,6 @@
 # Voice profile
 
-<!-- Filled in during setup. Saved to ~/.claude/humanify/voice.md. -->
+<!-- Filled in during setup. Saved to ~/.claude/own-voice/voice.md. -->
 
 ## Basics
 
