@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="own-voice: every repo humanizes the AI, this one makes it sound like you" width="100%">
+<img src="assets/banner.svg" alt="mywords: every repo humanizes the AI, this one makes it sound like you" width="100%">
 
 <br>
 
-**A Claude Code skill that learns how you really write and talk, then writes like you.**<br>
-Any topic. Any kind of text. Including how you really speak English.
+**A Claude Code skill that learns how you really write, then writes like you.**<br>
+Any topic. Any kind of text. Including how you really write English.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Claude Skill](https://img.shields.io/badge/Claude-skill-orange.svg)
@@ -24,9 +24,9 @@ Most humanizer tools turn AI text into a smooth, generic "human". The people who
 
 You say "only" where others say "just". You skip articles. You switch languages mid-sentence. Those aren't mistakes to sand off. They're why people recognize you in two seconds.
 
-own-voice learns how you really write, keeps what makes you *you*, and removes only what makes text sound like AI.
+mywords learns how you really write, keeps what makes you *you*, and removes only what makes text sound like AI.
 
-|  | Generic humanizers | own-voice |
+|  | Generic humanizers | mywords |
 |---|---|---|
 | Target voice | An average human | **You** |
 | Non-native English patterns | "Corrected" | **Kept, if you say so** |
@@ -35,8 +35,6 @@ own-voice learns how you really write, keeps what makes you *you*, and removes o
 | Learns from your edits | No | **Yes** |
 
 ## Before and after
-
-Every rewrite follows the voice you teach it in the interview. In these four, that voice keeps dropped articles, "only" and "itself" for emphasis, and question tags in casual writing. It stays plain with work readers, and never uses "seamless" or "game-changer".
 
 ### A casual message
 
@@ -104,13 +102,13 @@ Anywhere you would otherwise paste an AI draft and then spend time making it sou
 
 | Use | Example |
 |---|---|
-| Emails and replies | `/own-voice rewrite this email in my voice: <text>` |
-| Messages and chats | `/own-voice make this message sound like me: <text>` |
-| Posts, captions and comments | `/own-voice rewrite this post in my voice: <text>` |
-| Scripts, speeches and talks | `/own-voice rewrite this script so I can say it out loud: <text>` |
-| Cover letters, bios and profiles | `/own-voice rewrite my bio in my voice: <text>` |
-| Reviews, notes and essays | `/own-voice make this sound like me: <text>` |
-| Options to pick from | `/own-voice give me 5 versions that sound like me: <text>` |
+| Emails and replies | `/mywords rewrite this email in my voice: <text>` |
+| Messages and chats | `/mywords make this message sound like me: <text>` |
+| Posts, captions and comments | `/mywords rewrite this post in my voice: <text>` |
+| Scripts and longer drafts | `/mywords rewrite this script in my voice: <text>` |
+| Cover letters, bios and profiles | `/mywords rewrite my bio in my voice: <text>` |
+| Reviews, notes and essays | `/mywords make this sound like me: <text>` |
+| Options to pick from | `/mywords give me 5 versions that sound like me: <text>` |
 
 It also helps if:
 
@@ -137,8 +135,8 @@ Pick one.
 ### Claude Code plugin marketplace
 
 ```
-/plugin marketplace add kb019/own-voice
-/plugin install own-voice@own-voice
+/plugin marketplace add kb019/mywords
+/plugin install mywords@mywords
 ```
 
 When installed as a plugin, Claude Code may show the command with the plugin name in front. Type `/` to see the exact name.
@@ -146,7 +144,7 @@ When installed as a plugin, Claude Code may show the command with the plugin nam
 ### npx skills
 
 ```bash
-npx skills add kb019/own-voice -a claude-code
+npx skills add kb019/mywords -a claude-code
 ```
 
 Add `-g` to install it for all your projects instead of the current one.
@@ -156,13 +154,13 @@ Add `-g` to install it for all your projects instead of the current one.
 **macOS / Linux**
 
 ```bash
-git clone https://github.com/kb019/own-voice ~/.claude/skills/own-voice
+git clone https://github.com/kb019/mywords ~/.claude/skills/mywords
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/kb019/own-voice "$HOME\.claude\skills\own-voice"
+git clone https://github.com/kb019/mywords "$HOME\.claude\skills\mywords"
 ```
 
 For a single project, clone into that project's `.claude/skills/` folder instead.
@@ -174,27 +172,27 @@ Restart Claude Code after installing. **Requirements:** `bash` and `python3` for
 First run, in Claude Code:
 
 ```
-/own-voice set up my voice
+/mywords set up my voice
 ```
 
 After that:
 
 ```
-/own-voice rewrite this in my voice: <paste text>
-/own-voice make this sound like me, it's for my manager: <paste text>
-/own-voice give me 5 options that sound like me: <paste text>
-/own-voice edit my voice: <your edited version of a rewrite>
-/own-voice delete my voice
+/mywords rewrite this in my voice: <paste text>
+/mywords make this sound like me, it's for my manager: <paste text>
+/mywords give me 5 options that sound like me: <paste text>
+/mywords edit my voice: <your edited version of a rewrite>
+/mywords delete my voice
 ```
 
 You can also say "make this sound like me" and paste the text.
 
 | Command | What it does |
 |---|---|
-| `/own-voice set up my voice` | Runs the interview and saves your profile |
-| `/own-voice rewrite this in my voice: <text>` | Rewrites any text like you |
-| `/own-voice edit my voice: <your edited version>` | After a rewrite, paste your own edit. Claude offers to save the change to your profile |
-| `/own-voice delete my voice` | Shows the profile file, asks you to confirm and offers a backup |
+| `/mywords set up my voice` | Runs the interview and saves your profile |
+| `/mywords rewrite this in my voice: <text>` | Rewrites any text like you |
+| `/mywords edit my voice: <your edited version>` | After a rewrite, paste your own edit. Claude offers to save the change to your profile |
+| `/mywords delete my voice` | Shows the profile file, asks you to confirm and offers a backup |
 
 ## AI-tell checker
 
@@ -232,8 +230,8 @@ It checks words from [`ai-tells/words.md`](ai-tells/words.md) and patterns from 
 
 | Location | Scope |
 |---|---|
-| `~/.claude/own-voice/voice.md` | Shared across all projects |
-| `.claude/own-voice/voice.md` | Project-level, overrides the shared profile |
+| `~/.claude/mywords/voice.md` | Shared across all projects |
+| `.claude/mywords/voice.md` | Project-level, overrides the shared profile |
 
 `bash scripts/find_profile.sh` prints the profile in use, or `NONE`.
 
@@ -242,7 +240,7 @@ Start from [`profiles/voice.template.md`](profiles/voice.template.md), or look a
 ## Structure
 
 ```
-own-voice/
+mywords/
 ├── AGENTS.md             the full workflow and folder map
 ├── SKILL.md              skill entry point, points to AGENTS.md
 ├── interview/            setup questions and keep-or-fix guide
@@ -256,7 +254,7 @@ own-voice/
 
 ## Privacy
 
-Your profile, writing samples and corrections log stay on your machine, in `~/.claude/own-voice/`, never inside the skill folder. Don't commit your real `voice.md` to a public repo. The project-level `.claude/` folder is already in `.gitignore`.
+Your profile, writing samples and corrections log stay on your machine, in `~/.claude/mywords/`, never inside the skill folder. Don't commit your real `voice.md` to a public repo. The project-level `.claude/` folder is already in `.gitignore`.
 
 ## Contributing
 
