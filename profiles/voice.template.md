@@ -52,15 +52,21 @@
 
 -
 
+## Voice by context
+
+<!-- How the voice changes by reader or place. Format: where or who: how it changes. -->
+
+-
+
 ## Keep patterns
 
-<!-- English patterns the creator confirmed are part of their voice. Apply these in every rewrite. Format: pattern: real example. -->
+<!-- English patterns the user confirmed are part of their voice. Apply these in every rewrite. Format: pattern: real example. -->
 
 -
 
 ## Fix patterns
 
-<!-- Patterns the creator confirmed are mistakes. Correct these. -->
+<!-- Patterns the user confirmed are mistakes. Correct these. -->
 
 -
 
@@ -72,6 +78,6 @@
 
 ## Learned corrections
 
-<!-- Added when the creator edits a rewrite and agrees to save the change. Format: YYYY-MM-DD: change. -->
+<!-- Added when the user edits a rewrite and agrees to save the change. Format: YYYY-MM-DD: change. -->
 
 -

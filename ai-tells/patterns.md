@@ -29,3 +29,8 @@ Fix: break one sentence short. Join two others with "and". Let one be a fragment
 ## Other tells
 
 - A neat summary sentence at the end of every paragraph.
+- Starting with a question, then answering it right away.
+- Hedging stacks: "it can be argued that it may possibly".
+- Bold headings and bullet lists inside what should be talk.
+- Praise before every point: "Great question!"
+- Perfect grammar and punctuation in a voice that is not perfect. This is the biggest tell for creators whose audience knows how they write.

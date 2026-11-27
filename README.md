@@ -70,11 +70,13 @@ Both examples use the example profile in [`profiles/examples/voice.example.md`](
 
 ## How it works
 
-1. **Setup** (first run, about 10 minutes). Claude interviews you in small batches of 2 or 3 questions: your first language, how you describe your voice, 3 to 5 real writing samples, one live unedited paragraph, and how you start and end things, the phrases you repeat and your word habits.
-2. **Keep or fix.** Claude shows 3 to 5 English patterns it found in your samples, like dropped articles, "only" and "itself" for emphasis, tense mixing, code-switching and fillers. For each one you decide: part of my voice (keep) or a mistake (fix). It never assumes a non-native pattern is a mistake.
+1. **Interview** (first run, about 10 minutes). Claude asks small batches of 2 or 3 questions: your first language, how you describe your voice, 3 to 5 real things you wrote without AI, one live paragraph with no editing, and how you start and end things, the phrases you repeat and your word habits.
+2. **Keep or fix.** Claude shows 3 to 5 English patterns it found in your writing, like dropped articles, "only" and "itself" for emphasis, tense mixing, code-switching and fillers. For each one you decide: part of my voice (keep) or a mistake (fix). It never assumes a non-native pattern is a mistake.
 3. **Profile.** Your answers are saved as a voice profile that every later run reads.
 4. **Rewrite.** Give it any text. You get the rewrite first, then at most 3 short notes.
 5. **Learn.** Edit a rewrite and paste it back. Claude offers to save the change to your profile and logs it.
+
+Your voice profile does the work, so there are no separate rules per platform or kind of text. Claude picks the tone from the text and your profile's "Voice by context" notes. Spoken text stays easy to say out loud, short text stays short, and money, dates, contracts and legal terms stay exact. If it can't tell who the text is for, it asks one short question.
 
 ## Install
 
@@ -90,13 +92,13 @@ git clone https://github.com/kb019/humanify-yourself ~/.claude/skills/humanify-y
 git clone https://github.com/kb019/humanify-yourself "$HOME\.claude\skills\humanify-yourself"
 ```
 
-For a single project, clone into that project's `.claude/skills/` folder instead.
+For a single project, clone into that project's `.claude/skills/` folder instead. Restart Claude Code afterwards.
 
 **Requirements:** `bash` and `python3` for the helper scripts. Git Bash is enough on Windows.
 
 ## Usage
 
-First run:
+First run, in Claude Code:
 
 ```
 /humanify-yourself set up my voice
@@ -110,30 +112,14 @@ After that:
 /humanify-yourself give me 5 options that sound like me: <paste text>
 ```
 
-You can also say "make this sound like me" and paste the text. It works for any kind of writing.
+You can also say "make this sound like me" and paste the text.
 
-### Example
-
-Illustrative output for the fictional person in [`profiles/examples/voice.example.md`](profiles/examples/voice.example.md).
-
-**AI draft**
-
-> This sleek device delivers a seamless experience. Moreover, the camera is stunning and the battery is robust. Priced at $220, it is a game-changer for budget buyers.
-
-**In your voice**
-
-> Okay so, this phone is sleek, no doubt. Camera is stunning, battery is good, not great. And price itself is $220 only. Budget buyers, listen.
-
-Facts stay put ($220, battery, camera). "Seamless", "moreover", "robust" and "game-changer" are gone. "Sleek" stays because this person really uses it. "Only" and the dropped article stay because they marked them as keep.
-
-## Works on any text
-
-Your voice profile does the work. Give Claude any text and it rewrites it like you.
-
-- It picks the tone from the text and your profile's "Voice by context" notes.
-- Spoken text stays easy to say out loud. Short text stays short.
-- Money, dates, contracts and legal terms stay exact, with your voice kept light.
-- If it can't tell who the text is for, it asks one short question.
+| Command | What it does |
+|---|---|
+| `/humanify-yourself set up my voice` | Runs the interview and saves your profile |
+| `/humanify-yourself rewrite this in my voice: ...` | Rewrites any text like you |
+| Paste your own edit of a rewrite | Offers to save the change to your profile |
+| `/humanify-yourself delete my voice` | Shows the profile file, asks you to confirm and offers a backup |
 
 ## AI-tell checker
 
@@ -175,14 +161,6 @@ It checks words from [`ai-tells/words.md`](ai-tells/words.md) and patterns from 
 | `.claude/humanify/voice.md` | Project-level, overrides the shared profile |
 
 `bash scripts/find_profile.sh` prints the profile in use, or `NONE`.
-
-To delete your voice and start over, run:
-
-```
-/humanify-yourself delete my voice
-```
-
-Claude shows which file it will delete, asks you to confirm and offers to keep a backup.
 
 Start from [`profiles/voice.template.md`](profiles/voice.template.md), or look at a filled-in [example](profiles/examples/voice.example.md).
 
