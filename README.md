@@ -12,7 +12,7 @@ Any topic. Any kind of text. Including how you really speak English.
 ![Python](https://img.shields.io/badge/python-3.8%2B-3776AB.svg)
 ![Setup](https://img.shields.io/badge/setup-~10%20min-green.svg)
 
-[Why](#why) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Install](#install) · [Usage](#usage) · [AI-tell checker](#ai-tell-checker) · [Structure](#structure)
+[Why](#why) · [Before and after](#before-and-after) · [Uses](#uses) · [How it works](#how-it-works) · [Install](#install) · [Usage](#usage) · [AI-tell checker](#ai-tell-checker) · [Structure](#structure)
 
 </div>
 
@@ -67,6 +67,28 @@ Both examples use the example profile in [`profiles/examples/voice.example.md`](
 - **Tone follows the context:** this is for a work reader, so it is plain and polite, with no slang and no mixed-in words, as the profile says.
 - **AI tells are gone:** the stock opener, "furthermore", "unforeseen circumstances" and "continued support during this transition".
 - **AI-tell check:** score 3 ("light") before, score 0 ("reads natural") after.
+
+## Uses
+
+Anywhere you would otherwise paste an AI draft and then spend time making it sound like you.
+
+| Use | Example |
+|---|---|
+| Emails and replies | `/humanify-yourself rewrite this email in my voice: <text>` |
+| Messages and chats | `/humanify-yourself make this message sound like me: <text>` |
+| Posts, captions and comments | `/humanify-yourself rewrite this post in my voice: <text>` |
+| Scripts, speeches and talks | `/humanify-yourself rewrite this script so I can say it out loud: <text>` |
+| Cover letters, bios and profiles | `/humanify-yourself rewrite my bio in my voice: <text>` |
+| Reviews, notes and essays | `/humanify-yourself make this sound like me: <text>` |
+| Options to pick from | `/humanify-yourself give me 5 versions that sound like me: <text>` |
+
+It also helps if:
+
+- **English is not your first language.** Keep the patterns that make you sound like you, and fix only the ones you call mistakes.
+- **You use AI for first drafts.** Get your own voice back without rewriting every line by hand.
+- **You want one consistent voice** across everything you write, whatever it is for.
+
+Some schools, employers and websites have rules about AI-written text. Following them is up to you.
 
 ## How it works
 
