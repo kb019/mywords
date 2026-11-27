@@ -1,8 +1,8 @@
 # MyWords: agent instructions
 
-This file holds the full workflow for the mywords skill, which is made for Claude Code. `SKILL.md` points here.
+This file holds the full workflow for the mywords skill, which works in Claude Code and Codex. `SKILL.md` points here. "Claude" below means whichever agent is running the skill.
 
-The core workflow needs no scripts. Claude uses its own file tools to find, read, write and back up the voice profiles. The files in `scripts/` are optional helpers. When one is used, `<skill folder>` means this skill's base directory, which is shown when the skill loads.
+The core workflow needs no scripts. Claude uses its own file tools to find, read, write and back up the voice profiles. The files in `scripts/` are optional helpers. When one is used, `<skill folder>` means this skill's base directory: the folder that contains `SKILL.md`. Claude Code shows it when the skill loads. In Codex, work it out from the path of `SKILL.md`.
 
 If you are only editing this repository's files, not running the skill for a user, treat this file as documentation and do not start the setup interview.
 
@@ -19,6 +19,26 @@ A user can have more than one voice profile, for example one for emails and one 
 
 Voice names are short and lowercase, using only letters, numbers and hyphens. `default` always means `voice.md`. Do not use `backup` or `template` as names. Each profile has a "Use for" line in Basics that says what the voice is for.
 
+### Where voices are stored
+
+Voices live outside the skill folder, in a folder that depends on which agent is running. Claude Code and Codex keep separate voices on purpose.
+
+| Agent       | Shared folder (all projects) | Project folder (overrides the shared one) |
+|-------------|------------------------------|-------------------------------------------|
+| Claude Code | `~/.claude/mywords/`         | `.claude/mywords/`                        |
+| Codex       | `~/.codex/mywords/`          | `.codex/mywords/`                         |
+
+Below, `<shared folder>` and `<project folder>` mean the two folders for the agent you are. Replace `~` with the real home path, for example `C:\Users\NAME` on Windows, `/Users/NAME` on a Mac or `/home/NAME` on Linux. If you are not sure of the home path, find it first.
+
+#### How to tell which agent you are
+
+- Your own instructions usually say whether you are Claude Code or Codex. Trust that first.
+- Claude Code: the line "Base directory for this skill" appears when the skill loads, and its shell has the environment variable `CLAUDECODE=1`.
+- Codex: your instructions say you are Codex. The skill is often installed under `.agents/skills`, but that alone is not proof.
+- If you still cannot tell, ask the user which one they are using.
+
+When you run one of the helper scripts, always pass `--agent claude` or `--agent codex`, so it uses the right folder.
+
 ## Modes
 
 | The user says                                                                                  | Mode    |
@@ -33,14 +53,14 @@ Voice names are short and lowercase, using only letters, numbers and hyphens. `d
 
 Always start here. Use your own file tools (read or glob), not a script.
 
-1. Look for voice files (`voice.md` and `voice.*.md`) in two places: first `.claude/mywords/` in the current project folder, then `~/.claude/mywords/` in the user's home folder. Replace `~` with the real home path, for example `C:\Users\NAME` on Windows, `/Users/NAME` on a Mac or `/home/NAME` on Linux. If you are not sure of the home path, find it first. A file in the project folder overrides the file with the same name in the home folder.
+1. Look for voice files (`voice.md` and `voice.*.md`) in two places: first the `<project folder>` inside the current project, then the `<shared folder>` in the user's home folder (see "Where voices are stored"). A file in the project folder overrides the file with the same name in the shared folder.
 2. Choose the voice:
    - If the user names a voice, such as "my email voice", use `voice.email.md`. If it does not exist, say so, list the voices that do exist, and offer Setup for the new one.
    - If they name none and there is only one voice, use it.
    - If they name none and there are several, use the one whose "Use for" line clearly matches the text, and say in a note which one you used. If none clearly matches, ask which one to use, listing each voice by name and "Use for".
 - A file that is empty or only the blank template does not count as a voice.
 - If there is no voice at all and the user wants a rewrite, say so and offer Setup. Do not fall back to a generic "human" rewrite.
-- `scripts/find_profile.sh --name <name>` does the same lookup for one voice, but it is an optional helper. Never depend on bash being installed.
+- `scripts/find_profile.sh --agent <claude|codex> --name <name>` does the same lookup for one voice, but it is an optional helper. Never depend on bash being installed.
 
 ## Setup (first run, about 10 minutes)
 
@@ -50,7 +70,7 @@ Always start here. Use your own file tools (read or glob), not a script.
 3. Ask for one paragraph written live, with no editing, using the prompt in `interview/questions.md`.
 4. Collect how they start and end what they write, phrases they repeat, favorite words, words they never use, emoji, slang and caps habits, and whether their voice changes with who they write to.
 5. Run keep-or-fix from `interview/keep-or-fix.md`. Show the 5 most noticeable patterns found in the samples, one at a time, and ask for each one: keep (part of my voice) or fix (a mistake)? Then say how many more you found and offer to go through them in batches. Never assume a non-native pattern is a mistake.
-6. Fill in `profiles/voice.template.md`, including the "Use for" line, and save it to `~/.claude/mywords/voice.md` for the `default` voice or `~/.claude/mywords/voice.<name>.md` for a named voice, with your file tools. If the write fails because the folder is missing, create the folder (with a shell if you have one) or ask the user to create it. Offer a project-level copy in `.claude/mywords/` only if the user wants a different voice for one project.
+6. Fill in `profiles/voice.template.md`, including the "Use for" line, and save it in the `<shared folder>` as `voice.md` for the `default` voice or `voice.<name>.md` for a named voice, with your file tools. If the write fails because the folder is missing, create the folder (with a shell if you have one) or ask the user to create it. If the write is blocked because you may only write inside the project, as in Codex's default sandbox, say so and offer two choices: the user approves writing to the `<shared folder>`, or you save the voice in the `<project folder>` instead. In the second case, remind them not to commit it to a public repo. Offer a project-level copy in the `<project folder>` only if the user wants a different voice for one project.
 7. Read the saved profile back in a short summary and ask the user to confirm it.
 
 ## Rewrite (every later run)
@@ -67,7 +87,7 @@ Always start here. Use your own file tools (read or glob), not a script.
 4. Optional check. Only if Python 3.8 or newer is available (`python3`, `python` or `py`), save the draft to a file and run:
 
    ```bash
-   python3 "<skill folder>/scripts/ai_tell_check.py" draft.txt
+   python3 "<skill folder>/scripts/ai_tell_check.py" draft.txt --agent <claude|codex>
    ```
 
    It lists remaining AI tells and skips every word in the profile's "Words they use". If Python is not available, skip this step. The rewrite does not depend on it.
@@ -122,15 +142,16 @@ When the user wants to delete or reset a voice:
    - Then remove the profile. If you can run shell commands, delete the file (`rm` on Mac, Linux or Git Bash, `Remove-Item` in PowerShell). If you cannot delete files, overwrite the profile with the blank `profiles/voice.template.md`, tell the user the profile is now empty, and give them the path in case they want to delete it themselves.
 4. Say exactly what you did and offer Setup if they want a new voice.
 
-Never delete without a clear yes. Only touch the profile file and its backup, never anything else. `scripts/reset_profile.sh --name <name>` does the same job for one voice and is an optional helper.
+Never delete without a clear yes. Only touch the profile file and its backup, never anything else. `scripts/reset_profile.sh --agent <claude|codex> --name <name>` does the same job for one voice and is an optional helper.
 
 ## Folder map
+
+This is the skill folder. In the repository it lives at `skills/mywords/`. The README, license, plugin files and tests sit at the repository root, outside the skill.
 
 ```
 mywords/
 ├── AGENTS.md                   this file: the full workflow and folder map
 ├── SKILL.md                    skill entry point, points to AGENTS.md
-├── README.md                   pitch, install, usage
 ├── interview/
 │   ├── questions.md            setup questions, in batches
 │   └── keep-or-fix.md          how to find and ask about English patterns
@@ -140,9 +161,8 @@ mywords/
 ├── ai-tells/
 │   ├── words.md                words and phrases that read as AI
 │   └── patterns.md             sentence-level AI patterns
-├── scripts/                    optional helpers, not needed for the core workflow
-│   ├── find_profile.sh         prints the profile path, or NONE
-│   ├── reset_profile.sh        deletes (or backs up) the profile
-│   └── ai_tell_check.py        scans a draft for AI tells (needs Python 3.8+)
-└── tests/                      two sample drafts for the checker
+└── scripts/                    optional helpers, not needed for the core workflow
+    ├── find_profile.sh         prints the profile path, or NONE
+    ├── reset_profile.sh        deletes (or backs up) the profile
+    └── ai_tell_check.py        scans a draft for AI tells (needs Python 3.8+)
 ```
