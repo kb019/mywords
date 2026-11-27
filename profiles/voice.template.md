@@ -1,12 +1,12 @@
 # Voice profile
 
-<!-- Filled in during setup. Saved to ~/.claude/own-voice/voice.md. -->
+<!-- Filled in during setup. Saved to ~/.claude/mywords/voice.md. -->
 
 ## Basics
 
 - Name:
 - First language:
-- Other languages used when writing or speaking:
+- Other languages used when writing:
 - How they describe their own voice:
 
 ## Openers

@@ -1,20 +1,20 @@
 # Setup interview
 
-The goal is to learn how this person writes and talks, so Claude can write like them. It is not about any platform, job or audience.
+The goal is to learn how this person writes, so Claude can write like them. It is not about any platform, job or audience.
 
 Ask in small batches of 2 or 3 questions. Wait for the answers before moving on. Keep your own words short. The whole setup should take about 10 minutes.
 
 ## Batch 1: about you
 
 1. What should I call you?
-2. What is your first language? Do you use other languages when you write or speak, or mix them?
-3. How would you describe the way you write and talk? A few words are enough: casual, formal, blunt, warm, funny, short, detailed.
+2. What is your first language? Do you use other languages when you write, or mix them?
+3. How would you describe the way you write? A few words are enough: casual, formal, blunt, warm, funny, short, detailed.
 
 ## Batch 2: real writing samples
 
 Ask for 3 to 5 samples the user wrote without AI.
 
-1. Paste 3 to 5 things you wrote yourself. Anything counts: messages, emails, notes, comments, essays, captions, posts. A transcript of you talking, such as a voice note or a video, is great because it captures how you really sound.
+1. Paste 3 to 5 things you wrote yourself. Anything counts: messages, emails, notes, comments, essays, captions, posts. Pick ones that show how you really write.
 2. Are the samples in different moods or situations? If they are all the same kind, ask for one more that is different.
 
 Tips to give the user:
@@ -48,4 +48,4 @@ Save the paragraph exactly as written. It is the best sample of the voice in its
 1. Read `interview/keep-or-fix.md`. Show the 5 most noticeable patterns you found in the samples, one at a time, and ask: keep or fix? Then offer to go through any others you found.
 2. After the last pattern, summarize the profile in a few lines and ask: "Does this sound like you? Anything to change?"
 
-Then fill `profiles/voice.template.md` and save it to `~/.claude/own-voice/voice.md`.
+Then fill `profiles/voice.template.md` and save it to `~/.claude/mywords/voice.md`.

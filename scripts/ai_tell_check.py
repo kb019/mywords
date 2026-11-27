@@ -20,7 +20,7 @@ from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 WORDS_FILE = SKILL_DIR / "ai-tells" / "words.md"
-PROFILE_REL = Path(".claude") / "own-voice" / "voice.md"
+PROFILE_REL = Path(".claude") / "mywords" / "voice.md"
 
 
 def find_profile():

@@ -6,7 +6,7 @@
 
 - Name: Sam
 - First language: a language other than English
-- Other languages used when writing or speaking: English, with a few words from their first language mixed in
+- Other languages used when writing: English, with a few words from their first language mixed in
 - How they describe their own voice: casual, direct, a bit funny, short
 
 ## Openers
