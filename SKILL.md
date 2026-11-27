@@ -15,7 +15,7 @@ The setup interview is generic. It learns how the person writes and talks, not w
 |---|---|
 | "set up", "build my voice profile", or no profile exists yet | Setup |
 | Gives text and asks to humanize it, rewrite it, or make it sound like them | Rewrite |
-| Pastes their own edit of a rewrite you gave them | Learn |
+| Pastes their own edit of a rewrite you gave them, or says "edit my voice: <text>" | Learn |
 | "delete my voice", "reset my profile", "start over" | Reset |
 
 ## Step 0: find the profile
@@ -83,9 +83,9 @@ The profile does the work. The text shows what it is for. Write like the user, i
 
 ## Learn
 
-When the user pastes their own edit of a rewrite:
+When the user pastes their own edit of a rewrite, or says "edit my voice: <text>":
 
-1. Compare it with the rewrite and list what they changed in one or two lines.
+1. Compare it with the rewrite and list what they changed in one or two lines. If the original rewrite is not in this conversation, ask them to paste it too.
 2. Ask whether to save the change to the profile. Offer the likely target: a keep pattern, a fix pattern, a word they use, a word they never use, or a new catchphrase.
 3. If yes, update the profile file and append an entry to `memory/corrections.md`.
 4. If no, log nothing.

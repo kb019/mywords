@@ -110,6 +110,8 @@ After that:
 /humanify-yourself rewrite this in my voice: <paste text>
 /humanify-yourself make this sound like me, it's for my manager: <paste text>
 /humanify-yourself give me 5 options that sound like me: <paste text>
+/humanify-yourself edit my voice: <your edited version of a rewrite>
+/humanify-yourself delete my voice
 ```
 
 You can also say "make this sound like me" and paste the text.
@@ -117,8 +119,8 @@ You can also say "make this sound like me" and paste the text.
 | Command | What it does |
 |---|---|
 | `/humanify-yourself set up my voice` | Runs the interview and saves your profile |
-| `/humanify-yourself rewrite this in my voice: ...` | Rewrites any text like you |
-| Paste your own edit of a rewrite | Offers to save the change to your profile |
+| `/humanify-yourself rewrite this in my voice: <text>` | Rewrites any text like you |
+| `/humanify-yourself edit my voice: <your edited version>` | After a rewrite, paste your own edit. Claude offers to save the change to your profile |
 | `/humanify-yourself delete my voice` | Shows the profile file, asks you to confirm and offers a backup |
 
 ## AI-tell checker
