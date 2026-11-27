@@ -89,6 +89,8 @@ Words and phrases that show up far more in AI text than in how creators talk. Re
 - when it comes to
 - rest assured
 - i hope this helps
+- i hope this email finds you well
+- i wanted to reach out
 - moreover
 - furthermore
 - additionally
