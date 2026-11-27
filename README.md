@@ -4,15 +4,15 @@
 
 <br>
 
-A Claude skill that rewrites AI drafts in *your* voice, including how you really speak English.<br>
-Claude learns how you really write and talk, then writes like you, on any topic.
+**A Claude skill that learns how you really write and talk, then writes like you.**<br>
+Any topic. Any kind of text. Including how you really speak English.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Claude Skill](https://img.shields.io/badge/Claude-skill-orange.svg)
 ![Python](https://img.shields.io/badge/python-3.8%2B-3776AB.svg)
 ![Setup](https://img.shields.io/badge/setup-~10%20min-green.svg)
 
-[Install](#install) · [How it works](#how-it-works) · [Usage](#usage) · [AI-tell checker](#ai-tell-checker) · [Structure](#structure)
+[Why](#why) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Install](#install) · [Usage](#usage) · [AI-tell checker](#ai-tell-checker) · [Structure](#structure)
 
 </div>
 
@@ -33,6 +33,40 @@ humanify-yourself learns how you really write, keeps what makes you *you*, and r
 | Facts, links, numbers, terms | Sometimes reworded | **Never changed** |
 | Kinds of text | Tuned for one thing | **Any text, shaped by your profile** |
 | Learns from your edits | No | **Yes** |
+
+## Before and after
+
+Both examples use the example profile in [`profiles/examples/voice.example.md`](profiles/examples/voice.example.md). The person keeps dropped articles, "only" and "itself" for emphasis, and question tags in casual writing. They write plainly and formally to a boss or a company. They never use "seamless" or "game-changer".
+
+### A casual message
+
+**AI draft**
+
+> I recently purchased this sleek smartphone, and I must say that it delivers a seamless experience. Moreover, the camera is stunning and the battery life is robust. At a price of $220, it truly is a game-changer for budget-conscious buyers.
+
+**In their voice**
+
+> Okay so, I bought this phone recently and honestly, it is sleek, camera is very good and battery is solid. Price itself is $220 only. For budget buyers, full value for money, no?
+
+- **Facts stay put:** the phone, the $220, the camera, the battery and the budget buyers.
+- **AI tells are gone:** "seamless", "moreover", "stunning", "robust" and "game-changer".
+- **Their habits stay:** "sleek" (a word they really use), the dropped articles, "price itself", "only", "value for money" and the question tag "no?".
+- **AI-tell check:** score 5 ("noticeable") before, score 0 ("reads natural") after.
+
+### A work email
+
+**AI draft**
+
+> I hope this email finds you well. I wanted to reach out to inform you that the project timeline has been extended by two weeks due to unforeseen circumstances. Furthermore, we would greatly appreciate your continued support during this transition.
+
+**In their voice**
+
+> Hi, quick update. The project timeline is now two weeks longer, because of some problems we did not expect. Please keep supporting us during this time. Thanks.
+
+- **Facts stay put:** the timeline, the two extra weeks and the request for support.
+- **Tone follows the context:** this is for a work reader, so it is plain and polite, with no slang and no mixed-in words, as the profile says.
+- **AI tells are gone:** the stock opener, "furthermore", "unforeseen circumstances" and "continued support during this transition".
+- **AI-tell check:** score 3 ("light") before, score 0 ("reads natural") after.
 
 ## How it works
 
