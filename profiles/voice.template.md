@@ -78,6 +78,6 @@
 
 ## Learned corrections
 
-<!-- Added when the user edits a rewrite and agrees to save the change. Format: YYYY-MM-DD: change. -->
+<!-- Added when the user edits a rewrite and agrees to save the change. One line each, newest at the bottom. Format: YYYY-MM-DD: "what the rewrite said" -> "what the user changed it to". Every rewrite reads this section. -->
 
 -

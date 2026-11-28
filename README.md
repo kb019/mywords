@@ -248,13 +248,12 @@ mywords/
 ├── ai-tells/             AI words and patterns to remove
 ├── scripts/              find_profile.sh, reset_profile.sh, ai_tell_check.py
 ├── tests/                sample drafts for the checker
-├── memory/               format of the corrections log (corrections.md)
 └── .claude-plugin/       plugin and marketplace files
 ```
 
 ## Privacy
 
-Your profile, writing samples and corrections log stay on your machine, in `~/.claude/mywords/`, never inside the skill folder. Don't commit your real `voice.md` to a public repo. The project-level `.claude/` folder is already in `.gitignore`.
+Your profile, with your writing samples and saved corrections, stays on your machine, in `~/.claude/mywords/`, never inside the skill folder. Don't commit your real `voice.md` to a public repo. The project-level `.claude/` folder is already in `.gitignore`.
 
 ## Contributing
 

@@ -12,12 +12,12 @@ The setup interview is generic. It learns how the person writes, not where they 
 
 ## Modes
 
-| The user says | Mode |
-|---|---|
-| "set up", "build my voice profile", or no profile exists yet | Setup |
-| Gives text and asks to humanize it, rewrite it, or make it sound like them | Rewrite |
-| Pastes their own edit of a rewrite you gave them, or says "edit my voice: <text>" | Learn |
-| "delete my voice", "reset my profile", "start over" | Reset |
+| The user says                                                                              | Mode    |
+|--------------------------------------------------------------------------------------------|---------|
+| `set up`, `build my voice profile`, or no profile exists yet                               | Setup   |
+| Gives text and asks to humanize it, rewrite it, or make it sound like them                 | Rewrite |
+| Pastes their own edit of a rewrite you gave them, or says `edit my voice: <text>`          | Learn   |
+| `delete my voice`, `reset my profile`, or `start over`                                     | Reset   |
 
 ## Step 0: find the profile
 
@@ -52,6 +52,7 @@ It prints the path of the profile to use, or `NONE`.
    - Apply the profile's keep patterns. Correct only the patterns marked fix.
    - Remove AI tells listed in `ai-tells/words.md` and `ai-tells/patterns.md`.
    - Never remove a word the profile lists under "Words they use".
+   - Learn from past corrections. Apply every note under "Learned corrections" in the profile. They are changes the user made to earlier rewrites, so repeat what they changed to and do not repeat what they changed away from.
    - Do not over-polish. Real people leave rough edges, so leave the ones they leave.
 4. Optional check. Save the draft to a file and run:
 
@@ -89,7 +90,9 @@ When the user pastes their own edit of a rewrite, or says "edit my voice: <text>
 
 1. Compare it with the rewrite and list what they changed in one or two lines. If the original rewrite is not in this conversation, ask them to paste it too.
 2. Ask whether to save the change to the profile. Offer the likely target: a keep pattern, a fix pattern, a word they use, a word they never use, or a new catchphrase.
-3. If yes, update the profile file and append an entry to `~/.claude/mywords/corrections.md`. The format is in `memory/corrections.md`. Never write into the skill's own folder, because updates and reinstalls would erase it.
+3. If yes, update the profile in two ways. Never write into the skill's own folder, because updates and reinstalls would erase it.
+   - Put the change in the section it belongs to: a keep pattern, a fix pattern, a word they use or never use, or a catchphrase.
+   - Add one dated line at the bottom of "Learned corrections", such as `2026-11-12: "please check" -> "check once"`. Later rewrites read this section. If the section grows past about 20 lines, merge repeats and drop notes that a keep or fix pattern already covers.
 4. If no, log nothing.
 
 Never save a correction without asking.
@@ -125,7 +128,5 @@ mywords/
 │   ├── find_profile.sh         prints the profile path, or NONE
 │   ├── reset_profile.sh        deletes (or backs up) the profile
 │   └── ai_tell_check.py        scans a draft for AI tells
-├── tests/                      two sample drafts for the checker
-└── memory/
-    └── corrections.md          format of the corrections log (the log itself is kept in ~/.claude/mywords/)
+└── tests/                      two sample drafts for the checker
 ```

@@ -82,4 +82,4 @@
 
 ## Learned corrections
 
-- 2026-11-12: Prefers "check once" over "please check" at the end of messages.
+- 2026-11-12: "please check" -> "check once", at the end of messages.
