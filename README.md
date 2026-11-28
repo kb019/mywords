@@ -8,7 +8,7 @@
 Any topic. Any kind of text. Including how you really write English.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Claude Skill](https://img.shields.io/badge/Claude-skill-orange.svg)
+![Claude Code and Codex skill](https://img.shields.io/badge/Claude%20Code%20%2B%20Codex-skill-orange.svg)
 ![Python](https://img.shields.io/badge/python-3.8%2B-3776AB.svg)
 ![Setup](https://img.shields.io/badge/setup-~10%20min-green.svg)
 
@@ -116,6 +116,45 @@ mywords learns how you really write, keeps what makes you *you*, and removes onl
 
 </details>
 
+<details>
+<summary><b>A WhatsApp message</b></summary>
+
+<br>
+
+**Before**
+
+> Hey! I hope you're doing well. I just wanted to let you know that I won't be able to make it to dinner tonight due to an unexpected work commitment that came up at the last minute. I truly apologize for any inconvenience this may cause, especially since we've been planning this for a while. I was really looking forward to catching up and hearing all about your trip to the mountains. Let's definitely reschedule for sometime next week, maybe Thursday or Friday? Let me know what works best for you, and I'll make sure to keep that evening free. Thanks so much for understanding!
+
+**After**
+
+> Okay so, bad news 😅 can't come for dinner tonight, work came up last minute. Sorry, I know we planned this for long time and honestly I was waiting to hear about your mountains trip itself. Next week for sure. Thursday or Friday? Tell me which day works, I'll keep that evening free. Thanks for understanding
+
+- **Facts stay put:** missing dinner tonight, the last-minute work reason, the long-planned plan, wanting to hear about the trip, next Thursday or Friday, keeping that evening free, and the thanks.
+- **AI tells are gone:** "I hope you're doing well", "I just wanted to let you know", "I truly apologize for any inconvenience", "definitely" and "Thanks so much for understanding!".
+- **Voice kept:** "Okay so", one 😅, the dropped article in "for long time", "trip itself", a short fragment ("Next week for sure."), and no full stop at the end.
+
+</details>
+
+<details>
+<summary><b>A Reddit comment</b></summary>
+
+<br>
+
+**Before**
+
+> Great question! When it comes to choosing a budget phone, there are several crucial factors to consider. Firstly, battery life plays a pivotal role in your overall experience, so look for at least 5,000 mAh. Additionally, camera quality and display are essential, and a 120Hz screen makes a noticeable difference in everyday use. It's worth noting that software updates matter more than most people think. Ultimately, I would recommend the Pixel 7a, as it offers a seamless experience, a great camera and long software support at a reasonable price. If your budget is tighter, the Galaxy A35 is a solid alternative. Hope this helps!
+
+**After**
+
+> Okay so, for budget phone I check battery first, honestly that matters most. Look for 5,000 mAh at least. Then camera and screen, and 120Hz screen is legit big difference in daily use. Software updates also matter more than people think. Simple thing is, Pixel 7a. Smooth to use, camera is very good, updates come for long time, and price itself is not crazy, value for money, no? If budget is tighter, Galaxy A35 is solid option.
+
+- **Facts stay put:** battery first and at least 5,000 mAh, camera and screen, the 120Hz screen, software updates, the Pixel 7a recommendation and why, and the Galaxy A35 for a tighter budget.
+- **AI tells are gone:** "Great question!", "when it comes to", "crucial", "pivotal", "additionally", "it's worth noting", "seamless" and "Hope this helps!".
+- **Voice kept:** "Okay so", dropped articles ("for budget phone", "120Hz screen is"), "honestly", "legit", "simple thing is", "price itself", "value for money" and the question tag "no?".
+- **AI-tell check:** score 6 ("noticeable") before, score 0 ("reads natural") after.
+
+</details>
+
 ## Uses
 
 Anywhere you would otherwise paste an AI draft and then spend time making it sound like you.
@@ -140,13 +179,13 @@ Some schools, employers and websites have rules about AI-written text. Following
 
 ## How it works
 
-1. **Interview** (first run, about 10 minutes). Claude asks small batches of 2 or 3 questions: your first language, how you describe your voice, 3 to 5 real things you wrote without AI, one live paragraph with no editing, and how you start and end things, the phrases you repeat and your word habits.
-2. **Keep or fix.** Claude shows the 5 most noticeable English patterns it found in your writing, like dropped articles, "only" and "itself" for emphasis, tense mixing, code-switching and fillers. For each one you decide: part of my voice (keep) or a mistake (fix). If it found more, it tells you how many and goes through them in batches only if you want. It never assumes a non-native pattern is a mistake, and patterns you never answered stay exactly as you write them.
+1. **Interview** (first run, about 10 minutes). mywords asks small batches of 2 or 3 questions: your first language, how you describe your voice, 3 to 5 real things you wrote without AI, one live paragraph with no editing, and how you start and end things, the phrases you repeat and your word habits.
+2. **Keep or fix.** mywords shows the 5 most noticeable English patterns it found in your writing, like dropped articles, "only" and "itself" for emphasis, tense mixing, code-switching and fillers. For each one you decide: part of my voice (keep) or a mistake (fix). If it found more, it tells you how many and goes through them in batches only if you want. It never assumes a non-native pattern is a mistake, and patterns you never answered stay exactly as you write them.
 3. **Profile.** Your answers are saved as a voice profile that every later run reads.
 4. **Rewrite.** Give it any text. You get the rewrite first, then at most 3 short notes.
-5. **Learn.** Edit a rewrite and paste it back. Claude offers to save the change to your profile and logs it.
+5. **Learn.** Edit a rewrite and paste it back. mywords offers to save the change to your profile and logs it.
 
-Your voice profile does the work, so there are no separate rules per platform or kind of text. Claude picks the tone from the text and your profile's "Voice by context" notes. Spoken text stays easy to say out loud, short text stays short, and money, dates, contracts and legal terms stay exact. If it can't tell who the text is for, it asks one short question.
+Your voice profile does the work, so there are no separate rules per platform or kind of text. mywords picks the tone from the text and your profile's "Voice by context" notes. Spoken text stays easy to say out loud, short text stays short, and money, dates, contracts and legal terms stay exact. If it can't tell who the text is for, it asks one short question.
 
 ## Install
 
@@ -270,7 +309,7 @@ You can also say "make this sound like me" and paste the text.
 |---|---|
 | `/mywords set up my voice` | Runs the interview and saves your profile |
 | `/mywords rewrite this in my voice: <text>` | Rewrites any text like you |
-| `/mywords edit my voice: <your edited version>` | After a rewrite, paste your own edit. Claude offers to save the change to your profile |
+| `/mywords edit my voice: <your edited version>` | After a rewrite, paste your own edit. mywords offers to save the change to your profile |
 | `/mywords delete my voice` | Shows the profile file, asks you to confirm and offers a backup |
 | `/mywords set up a voice called email` | Adds another voice, such as one for emails, LinkedIn or tweets |
 | `/mywords rewrite this in my email voice: <text>` | Rewrites using that voice |
@@ -336,9 +375,9 @@ Claude Code and Codex each keep their own voices:
 
 ### More than one voice
 
-You can keep a separate voice for each kind of writing, for example one for emails, one for LinkedIn and one for tweets. Set each one up with `/mywords set up a voice called <name>`. If you already have a voice, Claude can reuse the answers that rarely change, like your first language and keep-or-fix choices, and only ask for new samples.
+You can keep a separate voice for each kind of writing, for example one for emails, one for LinkedIn and one for tweets. Set each one up with `/mywords set up a voice called <name>`. If you already have a voice, mywords can reuse the answers that rarely change, like your first language and keep-or-fix choices, and only ask for new samples.
 
-When you rewrite, name the voice (`in my email voice`). If you don't, Claude uses the voice whose "Use for" line fits the text and tells you which one, or asks if it's not clear.
+When you rewrite, name the voice (`in my email voice`). If you don't, mywords uses the voice whose "Use for" line fits the text and tells you which one, or asks if it's not clear.
 
 The skill finds your profile by checking these folders itself, so no scripts are needed. If you want to check by hand, `bash skills/mywords/scripts/find_profile.sh` does the same lookup and prints the profile in use, or `NONE`. Pass `--agent claude` or `--agent codex` to choose whose folders to check, and `--name email` for a named voice.
 
