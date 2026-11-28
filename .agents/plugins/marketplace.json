@@ -1,0 +1,21 @@
+{
+  "name": "mywords",
+  "interface": {
+    "displayName": "mywords"
+  },
+  "plugins": [
+    {
+      "name": "mywords",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kb019/mywords.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Writing"
+    }
+  ]
+}

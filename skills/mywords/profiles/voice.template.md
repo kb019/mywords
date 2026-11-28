@@ -1,6 +1,6 @@
 # Voice profile
 
-<!-- Filled in during setup. Saved to ~/.claude/mywords/voice.md for the default voice, or ~/.claude/mywords/voice.<name>.md for a named voice. -->
+<!-- Filled in during setup. Saved as voice.md (default voice) or voice.<name>.md (named voice) in ~/.claude/mywords/ for Claude Code or ~/.codex/mywords/ for Codex. -->
 
 ## Basics
 

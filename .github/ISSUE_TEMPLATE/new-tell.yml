@@ -19,7 +19,7 @@ body:
     id: closest
     attributes:
       label: Closest existing entry
-      description: Check ai-tells/words.md and ai-tells/patterns.md first. Name the closest entry and say why it misses this, or write "none".
+      description: Check skills/mywords/ai-tells/words.md and skills/mywords/ai-tells/patterns.md first. Name the closest entry and say why it misses this, or write "none".
     validations:
       required: true
   - type: textarea

@@ -4,6 +4,7 @@ __pycache__/
 
 # A real profile should never be committed
 /.claude/
+/.codex/
 
 # OS and editor files
 .DS_Store

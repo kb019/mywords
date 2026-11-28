@@ -20,12 +20,17 @@ from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 WORDS_FILE = SKILL_DIR / "ai-tells" / "words.md"
-PROFILE_DIR = Path(".claude") / "mywords"
+# Claude Code and Codex keep separate voices.
+PROFILE_DIRS = {
+    "claude": Path(".claude") / "mywords",
+    "codex": Path(".codex") / "mywords",
+}
 
 
-def find_profile(name="default"):
+def find_profile(name="default", agent="claude"):
     """Same lookup order as find_profile.sh: project first, then home."""
-    rel = PROFILE_DIR / ("voice.md" if name == "default" else f"voice.{name}.md")
+    base = PROFILE_DIRS.get(agent, PROFILE_DIRS["claude"])
+    rel = base / ("voice.md" if name == "default" else f"voice.{name}.md")
     here = Path.cwd().resolve()
     for folder in [here, *here.parents]:
         candidate = folder / rel
@@ -219,6 +224,7 @@ def main():
     ap.add_argument("file", help="draft file, or - for stdin")
     ap.add_argument("--profile", help="voice profile file (default: auto-detect)")
     ap.add_argument("--voice", default="default", help="named voice to auto-detect, such as email")
+    ap.add_argument("--agent", choices=["claude", "codex"], help="whose voice folder to search (default: claude inside Claude Code)")
     ap.add_argument("--json", action="store_true", help="print JSON instead of text")
     ap.add_argument("--fail-over", type=int, metavar="N", help="exit 1 if score is above N")
     args = ap.parse_args()
@@ -233,7 +239,16 @@ def main():
     else:
         text = Path(args.file).read_text(encoding="utf-8")
 
-    profile = Path(args.profile) if args.profile else find_profile(args.voice)
+    if args.profile:
+        profile = Path(args.profile)
+    else:
+        # Claude Code sets CLAUDECODE=1. Anywhere else, never guess the agent.
+        agent = args.agent or ("claude" if os.environ.get("CLAUDECODE") == "1" else None)
+        if agent:
+            profile = find_profile(args.voice, agent)
+        else:
+            profile = None
+            print("No --agent given, so no voice profile was used. Pass --agent claude or --agent codex.", file=sys.stderr)
     result = analyze(text, profile)
 
     if args.json:

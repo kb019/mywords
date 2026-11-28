@@ -4,7 +4,7 @@
 
 <br>
 
-**A Claude Code skill that learns how you really write, then writes like you.**<br>
+**A skill for Claude Code and Codex that learns how you really write, then writes like you.**<br>
 Any topic. Any kind of text. Including how you really write English.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
@@ -149,27 +149,50 @@ npx skills add kb019/mywords -a claude-code
 
 Add `-g` to install it for all your projects instead of the current one.
 
+### Codex
+
+```bash
+npx skills add kb019/mywords -a codex
+```
+
+Or install it as a Codex plugin:
+
+```bash
+codex plugin marketplace add kb019/mywords
+codex plugin add mywords@mywords
+```
+
+Add `-g` to install it for all your projects. Codex finds skills in `.agents/skills` in your project and in `~/.agents/skills`, so you can also install it by hand: clone the repo, then link or copy its `skills/mywords` folder to `~/.agents/skills/mywords`, as in the manual steps below. Start a new Codex session, then type `$mywords` or pick it from `/skills`.
+
+In Codex, your voices are saved in `~/.codex/mywords/`. Codex's default sandbox only lets it write inside your project, so when mywords saves a voice there, approve the prompt, or let it save the voice in the project's `.codex/mywords/` folder instead.
+
+Claude Code and Codex keep separate voices. A voice you set up in one is not visible in the other.
+
 ### Manual
+
+The skill itself is the `skills/mywords` folder in this repo. Clone the repo anywhere, then link that folder into your skills folder. A link means `git pull` updates the skill in place.
 
 **macOS / Linux**
 
 ```bash
-git clone https://github.com/kb019/mywords ~/.claude/skills/mywords
+git clone https://github.com/kb019/mywords ~/mywords
+ln -s ~/mywords/skills/mywords ~/.claude/skills/mywords
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/kb019/mywords "$HOME\.claude\skills\mywords"
+git clone https://github.com/kb019/mywords "$HOME\mywords"
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\mywords" -Target "$HOME\mywords\skills\mywords"
 ```
 
-For a single project, clone into that project's `.claude/skills/` folder instead.
+For Codex, link to `~/.agents/skills/mywords` instead. For a single project, link into that project's `.claude/skills/` (or `.agents/skills/`) folder. You can also copy the folder, but then `git pull` won't update it.
 
-Restart Claude Code after installing. **Requirements:** none for the core skill. Python 3.8 or newer is only needed for the optional AI-tell checker, and `bash` only for the optional helper scripts (Git Bash is enough on Windows).
+Restart Claude Code or Codex after installing. **Requirements:** none for the core skill. Python 3.8 or newer is only needed for the optional AI-tell checker, and `bash` only for the optional helper scripts (Git Bash is enough on Windows).
 
 ## Usage
 
-First run, in Claude Code:
+First run, in Claude Code (in Codex, type `$mywords` instead of `/mywords`):
 
 ```
 /mywords set up my voice
@@ -203,7 +226,7 @@ You can also say "make this sound like me" and paste the text.
 An optional extra. Scan any draft for the usual AI giveaways. It needs Python 3.8 or newer, and everything else works without it:
 
 ```bash
-python3 scripts/ai_tell_check.py draft.txt
+python3 skills/mywords/scripts/ai_tell_check.py draft.txt --agent claude
 ```
 
 ```
@@ -222,17 +245,19 @@ Patterns
 Verdict: heavy (score 21)
 ```
 
-It checks words from [`ai-tells/words.md`](ai-tells/words.md) and patterns from [`ai-tells/patterns.md`](ai-tells/patterns.md): the rule of three, heavy em dash use, "it's not X, it's Y" and uniform sentence length. It **never flags a word listed under "Words they use"** in your profile.
+It checks words from [`ai-tells/words.md`](skills/mywords/ai-tells/words.md) and patterns from [`ai-tells/patterns.md`](skills/mywords/ai-tells/patterns.md): the rule of three, heavy em dash use, "it's not X, it's Y" and uniform sentence length. It **never flags a word listed under "Words they use"** in your profile.
 
 | Flag | Purpose |
 |---|---|
 | `--profile PATH` | Use a specific profile instead of auto-detecting |
 | `--json` | Machine-readable output |
 | `--fail-over N` | Exit with code 1 if the score is above N |
+| `--agent claude` or `--agent codex` | Whose voice folder to read your profile from. Inside Claude Code it defaults to `claude` |
+| `--voice NAME` | Use a named voice, such as `email` |
 
 ### Where the AI-tell lists come from
 
-The lists in [`ai-tells/`](ai-tells) are a starting point, not a proven or complete list. The first version was written by Claude, the AI that helped build this project, from its general knowledge of common AI-writing habits. No single source was used. The lists were then extended using the descriptions in Wikipedia's guide [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), and the entries are described in our own words.
+The lists in [`ai-tells/`](skills/mywords/ai-tells) are a starting point, not a proven or complete list. The first version was written by Claude, the AI that helped build this project, from its general knowledge of common AI-writing habits. No single source was used. The lists were then extended using the descriptions in Wikipedia's guide [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), and the entries are described in our own words.
 
 Some of the single words are also reported in studies of word frequency in scientific writing after ChatGPT appeared:
 
@@ -245,11 +270,13 @@ Treat the results with care. The guide itself says these signs are descriptive, 
 
 ## Voice profile
 
-| Location | Scope |
-|---|---|
-| `~/.claude/mywords/voice.md` | Your main voice, shared across all projects |
-| `~/.claude/mywords/voice.<name>.md` | Extra named voices, such as `voice.email.md` or `voice.linkedin.md` |
-| `.claude/mywords/` | Project-level voices with the same names, which override the shared ones |
+Claude Code and Codex each keep their own voices:
+
+| | Claude Code | Codex |
+|---|---|---|
+| Main voice, shared across all projects | `~/.claude/mywords/voice.md` | `~/.codex/mywords/voice.md` |
+| Extra named voices, such as `voice.email.md` | `~/.claude/mywords/voice.<name>.md` | `~/.codex/mywords/voice.<name>.md` |
+| Project-level voices, which override the shared ones | `.claude/mywords/` | `.codex/mywords/` |
 
 ### More than one voice
 
@@ -257,27 +284,31 @@ You can keep a separate voice for each kind of writing, for example one for emai
 
 When you rewrite, name the voice (`in my email voice`). If you don't, Claude uses the voice whose "Use for" line fits the text and tells you which one, or asks if it's not clear.
 
-Claude finds your profile by checking those two paths itself, so no scripts are needed. If you want to check by hand, `bash scripts/find_profile.sh` does the same lookup and prints the profile in use, or `NONE`.
+The skill finds your profile by checking these folders itself, so no scripts are needed. If you want to check by hand, `bash skills/mywords/scripts/find_profile.sh` does the same lookup and prints the profile in use, or `NONE`. Pass `--agent claude` or `--agent codex` to choose whose folders to check, and `--name email` for a named voice.
 
-Start from [`profiles/voice.template.md`](profiles/voice.template.md), or look at a filled-in [example](profiles/examples/voice.example.md).
+Start from [`profiles/voice.template.md`](skills/mywords/profiles/voice.template.md), or look at a filled-in [example](skills/mywords/profiles/examples/voice.example.md).
 
 ## Structure
 
 ```
 mywords/
-├── AGENTS.md             the full workflow and folder map
-├── SKILL.md              skill entry point, points to AGENTS.md
-├── interview/            setup questions and keep-or-fix guide
-├── profiles/             voice template and a filled-in example
-├── ai-tells/             AI words and patterns to remove
-├── scripts/              optional helpers: find_profile.sh, reset_profile.sh, ai_tell_check.py
+├── skills/
+│   └── mywords/          the skill itself
+│       ├── SKILL.md      skill entry point, points to AGENTS.md
+│       ├── AGENTS.md     the full workflow and folder map
+│       ├── interview/    setup questions and keep-or-fix guide
+│       ├── profiles/     voice template and a filled-in example
+│       ├── ai-tells/     AI words and patterns to remove
+│       └── scripts/      optional helpers: find_profile.sh, reset_profile.sh, ai_tell_check.py
 ├── tests/                sample drafts for the checker
-└── .claude-plugin/       plugin and marketplace files
+├── .claude-plugin/       Claude Code plugin and marketplace files
+├── .codex-plugin/        Codex plugin file
+└── .agents/plugins/      Codex marketplace file
 ```
 
 ## Privacy
 
-Your profile, with your writing samples and saved corrections, stays on your machine, in `~/.claude/mywords/`, never inside the skill folder. Don't commit your real `voice.md` to a public repo. The project-level `.claude/` folder is already in `.gitignore`.
+Your profile, with your writing samples and saved corrections, stays on your machine, in `~/.claude/mywords/` or `~/.codex/mywords/`, never inside the skill folder. Don't commit your real `voice.md` to a public repo. The project-level `.claude/` and `.codex/` folders are already in `.gitignore`.
 
 ## Contributing
 
