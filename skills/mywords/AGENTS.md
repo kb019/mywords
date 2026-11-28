@@ -152,6 +152,8 @@ This is the skill folder. In the repository it lives at `skills/mywords/`. The R
 mywords/
 ├── AGENTS.md                   this file: the full workflow and folder map
 ├── SKILL.md                    skill entry point, points to AGENTS.md
+├── agents/
+│   └── openai.yaml             how the skill appears in Codex's skill picker
 ├── interview/
 │   ├── questions.md            setup questions, in batches
 │   └── keep-or-fix.md          how to find and ask about English patterns

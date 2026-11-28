@@ -1,0 +1,4 @@
+interface:
+  display_name: "mywords"
+  short_description: "Rewrite AI drafts so they sound like you"
+  default_prompt: "Use $mywords to rewrite this text in my voice without changing its facts."
