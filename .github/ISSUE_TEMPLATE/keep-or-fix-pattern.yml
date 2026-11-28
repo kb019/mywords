@@ -1,0 +1,33 @@
+name: Keep-or-fix pattern
+description: An English pattern the setup interview should ask about, for example one common for speakers of a certain first language.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: pattern
+    attributes:
+      label: The pattern
+      description: Describe it in a sentence, such as "uses 'only' at the end for emphasis".
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example sentences
+      description: Two or three real sentences that show it. Remove anything private.
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: First language, if it is linked to one
+      description: Optional. Many patterns are not tied to one language.
+    validations:
+      required: false
+  - type: textarea
+    id: question
+    attributes:
+      label: How the interview should ask about it
+      description: The keep-or-fix question you would want to see.
+      placeholder: "You put 'only' at the end to stress a point. Keep it, or change it?"
+    validations:
+      required: true

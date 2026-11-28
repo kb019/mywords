@@ -1,0 +1,57 @@
+name: Rewrite problem
+description: A rewrite did not sound like you, changed a fact, fixed English you kept, or left an AI tell.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your voice profile and samples can hold personal writing. Remove names, emails, numbers and anything else private before you paste.
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What went wrong
+      options:
+        - It did not sound like me
+        - It "fixed" English I marked as keep
+        - It added, dropped or changed a fact
+        - An AI tell survived the rewrite
+        - It used the wrong voice
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Input text
+      description: The text you asked mywords to rewrite.
+    validations:
+      required: true
+  - type: textarea
+    id: call
+    attributes:
+      label: How you called it
+      description: The app, the model and your exact command.
+      placeholder: "Claude Code, Opus 5.5: /mywords rewrite this in my email voice: ..."
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: What mywords returned.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should have done
+      description: Quote the part that is wrong and write how you would say it.
+    validations:
+      required: true
+  - type: textarea
+    id: profile
+    attributes:
+      label: Relevant lines from your voice profile
+      description: Optional. Only the lines that matter, such as a keep pattern or "Words they use". Do not paste your whole profile.
+    validations:
+      required: false
