@@ -1,16 +1,30 @@
 #!/usr/bin/env bash
-# Print the path of the voice profile to use, or NONE.
+# Print the path of a voice profile, or NONE.
+#
+# The default voice is voice.md. A named voice is voice.<name>.md.
 #
 # Order:
-#   1. .claude/mywords/voice.md in the current folder or any parent folder
-#   2. ~/.claude/mywords/voice.md
+#   1. .claude/mywords/<file> in the current folder or any parent folder
+#   2. ~/.claude/mywords/<file>
 #
-# Usage: bash scripts/find_profile.sh [start_dir]
+# Usage: bash scripts/find_profile.sh [--name NAME] [start_dir]
 
 set -u
 
+name="default"
+if [ "${1:-}" = "--name" ]; then
+  name="${2:-default}"
+  shift 2 2>/dev/null || shift $#
+fi
+
 start="${1:-$PWD}"
-rel=".claude/mywords/voice.md"
+
+if [ "$name" = "default" ]; then
+  file="voice.md"
+else
+  file="voice.$name.md"
+fi
+rel=".claude/mywords/$file"
 
 dir="$(cd "$start" 2>/dev/null && pwd)" || dir=""
 

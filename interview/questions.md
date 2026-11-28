@@ -4,6 +4,13 @@ The goal is to learn how this person writes, so Claude can write like them. It i
 
 Ask in small batches of 2 or 3 questions. Wait for the answers before moving on. Keep your own words short. The whole setup should take about 10 minutes.
 
+## Batch 0: which voice
+
+1. What is this voice for? For example: everything, emails, LinkedIn posts, tweets, or messages to friends.
+2. What should I call it? Use one short word. For the user's first voice, suggest `default`, which makes it their main voice. They can choose another name.
+
+If the user already has another voice, offer to reuse their name, first language, and keep and fix patterns from it, and skip those questions. Still ask for new samples of this kind of writing.
+
 ## Batch 1: about you
 
 1. What should I call you?
@@ -48,4 +55,4 @@ Save the paragraph exactly as written. It is the best sample of the voice in its
 1. Read `interview/keep-or-fix.md`. Show the 5 most noticeable patterns you found in the samples, one at a time, and ask: keep or fix? Then offer to go through any others you found.
 2. After the last pattern, summarize the profile in a few lines and ask: "Does this sound like you? Anything to change?"
 
-Then fill `profiles/voice.template.md` and save it to `~/.claude/mywords/voice.md`.
+Then fill `profiles/voice.template.md` and save it to `~/.claude/mywords/voice.md` for the `default` voice, or `~/.claude/mywords/voice.<name>.md` for a named voice.

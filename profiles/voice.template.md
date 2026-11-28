@@ -1,9 +1,11 @@
 # Voice profile
 
-<!-- Filled in during setup. Saved to ~/.claude/mywords/voice.md. -->
+<!-- Filled in during setup. Saved to ~/.claude/mywords/voice.md for the default voice, or ~/.claude/mywords/voice.<name>.md for a named voice. -->
 
 ## Basics
 
+- Voice name:
+- Use for:
 - Name:
 - First language:
 - Other languages used when writing:

@@ -20,17 +20,18 @@ from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 WORDS_FILE = SKILL_DIR / "ai-tells" / "words.md"
-PROFILE_REL = Path(".claude") / "mywords" / "voice.md"
+PROFILE_DIR = Path(".claude") / "mywords"
 
 
-def find_profile():
+def find_profile(name="default"):
     """Same lookup order as find_profile.sh: project first, then home."""
+    rel = PROFILE_DIR / ("voice.md" if name == "default" else f"voice.{name}.md")
     here = Path.cwd().resolve()
     for folder in [here, *here.parents]:
-        candidate = folder / PROFILE_REL
+        candidate = folder / rel
         if candidate.is_file():
             return candidate
-    home = Path.home() / PROFILE_REL
+    home = Path.home() / rel
     return home if home.is_file() else None
 
 
@@ -216,7 +217,8 @@ def print_report(r):
 def main():
     ap = argparse.ArgumentParser(description="Scan a draft for AI tells.")
     ap.add_argument("file", help="draft file, or - for stdin")
-    ap.add_argument("--profile", help="voice profile (default: auto-detect)")
+    ap.add_argument("--profile", help="voice profile file (default: auto-detect)")
+    ap.add_argument("--voice", default="default", help="named voice to auto-detect, such as email")
     ap.add_argument("--json", action="store_true", help="print JSON instead of text")
     ap.add_argument("--fail-over", type=int, metavar="N", help="exit 1 if score is above N")
     args = ap.parse_args()
@@ -231,7 +233,7 @@ def main():
     else:
         text = Path(args.file).read_text(encoding="utf-8")
 
-    profile = Path(args.profile) if args.profile else find_profile()
+    profile = Path(args.profile) if args.profile else find_profile(args.voice)
     result = analyze(text, profile)
 
     if args.json:

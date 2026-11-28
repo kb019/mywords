@@ -4,6 +4,8 @@
 
 ## Basics
 
+- Voice name: default
+- Use for: everything, unless another voice fits better
 - Name: Sam
 - First language: a language other than English
 - Other languages used when writing: English, with a few words from their first language mixed in
