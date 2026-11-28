@@ -1,8 +1,8 @@
 # MyWords: agent instructions
 
-This file holds the full workflow for the mywords skill, which works in Claude Code and Codex. `SKILL.md` points here. "Claude" below means whichever agent is running the skill.
+This file holds the full workflow for the mywords skill, which works in Claude Code and Codex. `SKILL.md` points here. "The agent" below means whichever one is running the skill.
 
-The core workflow needs no scripts. Claude uses its own file tools to find, read, write and back up the voice profiles. The files in `scripts/` are optional helpers. When one is used, `<skill folder>` means this skill's base directory: the folder that contains `SKILL.md`. Claude Code shows it when the skill loads. In Codex, work it out from the path of `SKILL.md`.
+The core workflow needs no scripts. The agent uses its own file tools to find, read, write and back up the voice profiles. The files in `scripts/` are optional helpers. When one is used, `<skill folder>` means this skill's base directory: the folder that contains `SKILL.md`. Claude Code shows it when the skill loads. In Codex, work it out from the path of `SKILL.md`.
 
 If you are only editing this repository's files, not running the skill for a user, treat this file as documentation and do not start the setup interview.
 

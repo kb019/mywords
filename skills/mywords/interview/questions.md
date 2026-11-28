@@ -1,6 +1,6 @@
 # Setup interview
 
-The goal is to learn how this person writes, so Claude can write like them. It is not about any platform, job or audience.
+The goal is to learn how this person writes, so the agent can write like them. It is not about any platform, job or audience.
 
 Ask in small batches of 2 or 3 questions. Wait for the answers before moving on. Keep your own words short. The whole setup should take about 10 minutes.
 
