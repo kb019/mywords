@@ -36,7 +36,10 @@ mywords learns how you really write, keeps what makes you *you*, and removes onl
 
 ## Before and after
 
-### A casual message
+<details>
+<summary><b>A casual message</b></summary>
+
+<br>
 
 **Before**
 
@@ -51,7 +54,12 @@ mywords learns how you really write, keeps what makes you *you*, and removes onl
 - **Voice kept:** "sleek" (a word the voice really uses), the dropped articles, "price itself", "only", "value for money" and the question tag "no?".
 - **AI-tell check:** score 5 ("noticeable") before, score 0 ("reads natural") after.
 
-### A work email
+</details>
+
+<details>
+<summary><b>A work email</b></summary>
+
+<br>
 
 **Before**
 
@@ -66,7 +74,12 @@ mywords learns how you really write, keeps what makes you *you*, and removes onl
 - **AI tells are gone:** the stock opener, "furthermore", "unforeseen circumstances" and "continued support during this transition".
 - **AI-tell check:** score 3 ("light") before, score 0 ("reads natural") after.
 
-### A LinkedIn post
+</details>
+
+<details>
+<summary><b>A LinkedIn post</b></summary>
+
+<br>
 
 **Before**
 
@@ -81,7 +94,12 @@ mywords learns how you really write, keeps what makes you *you*, and removes onl
 - **Voice kept:** "itself" for emphasis, and plain wording for a work audience.
 - **AI-tell check:** score 5 ("noticeable") before, score 0 ("reads natural") after.
 
-### A tweet
+</details>
+
+<details>
+<summary><b>A tweet</b></summary>
+
+<br>
 
 **Before**
 
@@ -95,6 +113,8 @@ mywords learns how you really write, keeps what makes you *you*, and removes onl
 - **AI tells are gone:** "unlock your potential", "in today's fast-paced world", "game-changer" and "empowers".
 - **Voice kept:** short and direct, the question tag "no?", and almost no emoji.
 - **AI-tell check:** score 4 ("noticeable") before, score 0 ("reads natural") after.
+
+</details>
 
 ## Uses
 
@@ -132,7 +152,7 @@ Your voice profile does the work, so there are no separate rules per platform or
 
 Click the app you use to see its install steps.
 
-<details open>
+<details>
 <summary><b>Claude Code</b></summary>
 
 <br>
