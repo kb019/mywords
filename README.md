@@ -226,6 +226,19 @@ It checks words from [`ai-tells/words.md`](ai-tells/words.md) and patterns from 
 | `--json` | Machine-readable output |
 | `--fail-over N` | Exit with code 1 if the score is above N |
 
+### Where the AI-tell lists come from
+
+The lists in [`ai-tells/`](ai-tells) are a starting point, not a proven or complete list. The first version was written by Claude, the AI that helped build this project, from its general knowledge of common AI-writing habits. No single source was used. The lists were then extended using the descriptions in Wikipedia's guide [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), and the entries are described in our own words.
+
+Some of the single words are also reported in studies of word frequency in scientific writing after ChatGPT appeared:
+
+- Kobak, González-Márquez, Horvát and Lause, [Delving into LLM-assisted writing in biomedical publications through excess vocabulary](https://arxiv.org/abs/2406.07016) (arXiv:2406.07016, 2024). It reports words such as "delves", "underscores" and "showcasing" rising sharply in biomedical abstracts.
+- Liang et al., [Mapping the Increasing Use of LLMs in Scientific Papers](https://arxiv.org/abs/2404.01268) (arXiv:2404.01268, 2024), and [Monitoring AI-Modified Content at Scale](https://arxiv.org/abs/2403.07183) (arXiv:2403.07183, 2024). They report words such as "realm", "intricate", "showcasing", "pivotal", "commendable" and "meticulous".
+
+These studies looked at scientific text, so their words may not carry over to emails or posts. A 2026 study, El Attar et al., [A Systematic Analysis of Linguistic Features in AI-Generated English Text Detection Across Domains and Models](https://arxiv.org/abs/2606.04177) (arXiv:2606.04177), found that most proposed indicators depend on the model and the type of text. Use the lists as hints, not proof.
+
+Treat the results with care. The guide itself says these signs are descriptive, not rules, and that one sign alone proves nothing. The checker counts tells and does not decide whether text is AI-written. The lists will also age as models change. Suggestions are welcome in an issue or pull request.
+
 ## Voice profile
 
 | Location | Scope |
@@ -263,6 +276,12 @@ Issues and pull requests are welcome. Good first contributions:
 - More keep-or-fix patterns for other first languages
 - Better interview questions
 - More example profiles for different kinds of writers
+
+## Acknowledgements
+
+mywords was inspired by [Humanizer](https://github.com/blader/humanizer) (MIT), a skill that removes signs of AI writing from text. The idea of building the AI-tell lists on Wikipedia's guide [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) also came from there.
+
+The two differ in what they do. Humanizer removes AI tells and can follow a writing sample you paste. mywords learns your own voice through an interview, keeps the English habits you say are yours, and writes in that voice. We did not copy Humanizer's code or text.
 
 ## License
 
