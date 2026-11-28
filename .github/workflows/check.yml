@@ -1,0 +1,39 @@
+name: Check package
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Check Claude Code plugin and marketplace
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.303
+          claude plugin validate .
+
+      - name: Check skill discovery
+        run: |
+          set -o pipefail
+          npx --yes skills@1.5.20 add . --list | tee skills-list.txt
+          grep -q "mywords" skills-list.txt
+
+      - name: Check plugin versions match
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          claude = json.load(open(".claude-plugin/plugin.json"))["version"]
+          codex = json.load(open(".codex-plugin/plugin.json"))["version"]
+          print(f"Claude Code plugin: {claude}, Codex plugin: {codex}")
+          sys.exit(0 if claude == codex else "Versions differ: update both plugin.json files")
+          EOF
