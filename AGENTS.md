@@ -2,7 +2,7 @@
 
 This file holds the full workflow for the mywords skill, which is made for Claude Code. `SKILL.md` points here.
 
-`<skill folder>` below means this skill's base directory, which is shown when the skill loads.
+The core workflow needs no scripts. Claude uses its own file tools to find, read, write and back up the profile. The files in `scripts/` are optional helpers. When one is used, `<skill folder>` means this skill's base directory, which is shown when the skill loads.
 
 If you are only editing this repository's files, not running the skill for a user, treat this file as documentation and do not start the setup interview.
 
@@ -21,17 +21,14 @@ The setup interview is generic. It learns how the person writes, not where they 
 
 ## Step 0: find the profile
 
-Always start here. The scripts live in the folder that contains this file, which is the skill's base directory. Run them using that path:
+Always start here. Use your own file tools (read or glob), not a script. Check these two places in this order and use the first one that exists:
 
-```bash
-bash "<skill folder>/scripts/find_profile.sh"
-```
+1. `.claude/mywords/voice.md` in the current project folder.
+2. `~/.claude/mywords/voice.md` in the user's home folder. Replace `~` with the real home path, for example `C:\Users\NAME` on Windows, `/Users/NAME` on a Mac or `/home/NAME` on Linux. If you are not sure of the home path, find it first.
 
-It prints the path of the profile to use, or `NONE`.
-
-- A project-level `.claude/mywords/voice.md` overrides the shared one.
-- The shared profile lives at `~/.claude/mywords/voice.md`.
-- If the result is `NONE` and the user wants a rewrite, say there is no profile yet and offer Setup. Do not fall back to a generic "human" rewrite.
+- A project-level profile overrides the shared one.
+- If neither file exists, or the file is empty or only the blank template, there is no profile yet. If the user wants a rewrite, say so and offer Setup. Do not fall back to a generic "human" rewrite.
+- `scripts/find_profile.sh` does the same lookup, but it is an optional helper. Never depend on bash being installed.
 
 ## Setup (first run, about 10 minutes)
 
@@ -40,7 +37,7 @@ It prints the path of the profile to use, or `NONE`.
 3. Ask for one paragraph written live, with no editing, using the prompt in `interview/questions.md`.
 4. Collect how they start and end what they write, phrases they repeat, favorite words, words they never use, emoji, slang and caps habits, and whether their voice changes with who they write to.
 5. Run keep-or-fix from `interview/keep-or-fix.md`. Show the 5 most noticeable patterns found in the samples, one at a time, and ask for each one: keep (part of my voice) or fix (a mistake)? Then say how many more you found and offer to go through them in batches. Never assume a non-native pattern is a mistake.
-6. Fill in `profiles/voice.template.md` and save it to `~/.claude/mywords/voice.md`. Create the folder if it is missing. Offer a project-level copy at `.claude/mywords/voice.md` only if the user wants a different voice for one project.
+6. Fill in `profiles/voice.template.md` and save it to `~/.claude/mywords/voice.md` with your file tools. If the write fails because the folder is missing, create the folder (with a shell if you have one) or ask the user to create it. Offer a project-level copy at `.claude/mywords/voice.md` only if the user wants a different voice for one project.
 7. Read the saved profile back in a short summary and ask the user to confirm it.
 
 ## Rewrite (every later run)
@@ -54,13 +51,13 @@ It prints the path of the profile to use, or `NONE`.
    - Never remove a word the profile lists under "Words they use".
    - Learn from past corrections. Apply every note under "Learned corrections" in the profile. They are changes the user made to earlier rewrites, so repeat what they changed to and do not repeat what they changed away from.
    - Do not over-polish. Real people leave rough edges, so leave the ones they leave.
-4. Optional check. Save the draft to a file and run:
+4. Optional check. Only if Python 3.8 or newer is available (`python3`, `python` or `py`), save the draft to a file and run:
 
    ```bash
    python3 "<skill folder>/scripts/ai_tell_check.py" draft.txt
    ```
 
-   It lists remaining AI tells and skips every word in the profile's "Words they use".
+   It lists remaining AI tells and skips every word in the profile's "Words they use". If Python is not available, skip this step. The rewrite does not depend on it.
 5. Reply with the rewrite first, then at most 3 short notes. Notes are for things the user needs to decide, such as a sentence you could not rewrite without changing a fact.
 
 ## Hard rules
@@ -103,10 +100,12 @@ When the user wants to delete or reset their voice:
 
 1. Run Step 0 and tell the user exactly which file you found.
 2. Ask them to confirm, and ask if they want to keep a backup (`voice.backup.md`) or delete it for good.
-3. Only after they confirm, run `bash "<skill folder>/scripts/reset_profile.sh"` (add `--keep-backup` to keep a backup).
-4. Say what was deleted and offer Setup if they want a new voice.
+3. Only after they confirm:
+   - If they want a backup, read the profile and write the same content to `voice.backup.md` in the same folder, using your file tools.
+   - Then remove the profile. If you can run shell commands, delete the file (`rm` on Mac, Linux or Git Bash, `Remove-Item` in PowerShell). If you cannot delete files, overwrite the profile with the blank `profiles/voice.template.md`, tell the user the profile is now empty, and give them the path in case they want to delete it themselves.
+4. Say exactly what you did and offer Setup if they want a new voice.
 
-Never delete without a clear yes. Only delete the profile file, never anything else.
+Never delete without a clear yes. Only touch the profile file and its backup, never anything else. `scripts/reset_profile.sh` does the same job and is an optional helper.
 
 ## Folder map
 
@@ -124,9 +123,9 @@ mywords/
 ├── ai-tells/
 │   ├── words.md                words and phrases that read as AI
 │   └── patterns.md             sentence-level AI patterns
-├── scripts/
+├── scripts/                    optional helpers, not needed for the core workflow
 │   ├── find_profile.sh         prints the profile path, or NONE
 │   ├── reset_profile.sh        deletes (or backs up) the profile
-│   └── ai_tell_check.py        scans a draft for AI tells
+│   └── ai_tell_check.py        scans a draft for AI tells (needs Python 3.8+)
 └── tests/                      two sample drafts for the checker
 ```

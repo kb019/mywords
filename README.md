@@ -165,7 +165,7 @@ git clone https://github.com/kb019/mywords "$HOME\.claude\skills\mywords"
 
 For a single project, clone into that project's `.claude/skills/` folder instead.
 
-Restart Claude Code after installing. **Requirements:** `bash` and `python3` for the helper scripts. Git Bash is enough on Windows.
+Restart Claude Code after installing. **Requirements:** none for the core skill. Python 3.8 or newer is only needed for the optional AI-tell checker, and `bash` only for the optional helper scripts (Git Bash is enough on Windows).
 
 ## Usage
 
@@ -196,7 +196,7 @@ You can also say "make this sound like me" and paste the text.
 
 ## AI-tell checker
 
-Scan any draft for the usual AI giveaways:
+An optional extra. Scan any draft for the usual AI giveaways. It needs Python 3.8 or newer, and everything else works without it:
 
 ```bash
 python3 scripts/ai_tell_check.py draft.txt
@@ -246,7 +246,7 @@ Treat the results with care. The guide itself says these signs are descriptive, 
 | `~/.claude/mywords/voice.md` | Shared across all projects |
 | `.claude/mywords/voice.md` | Project-level, overrides the shared profile |
 
-`bash scripts/find_profile.sh` prints the profile in use, or `NONE`.
+Claude finds your profile by checking those two paths itself, so no scripts are needed. If you want to check by hand, `bash scripts/find_profile.sh` does the same lookup and prints the profile in use, or `NONE`.
 
 Start from [`profiles/voice.template.md`](profiles/voice.template.md), or look at a filled-in [example](profiles/examples/voice.example.md).
 
@@ -259,7 +259,7 @@ mywords/
 ├── interview/            setup questions and keep-or-fix guide
 ├── profiles/             voice template and a filled-in example
 ├── ai-tells/             AI words and patterns to remove
-├── scripts/              find_profile.sh, reset_profile.sh, ai_tell_check.py
+├── scripts/              optional helpers: find_profile.sh, reset_profile.sh, ai_tell_check.py
 ├── tests/                sample drafts for the checker
 └── .claude-plugin/       plugin and marketplace files
 ```
