@@ -130,9 +130,14 @@ Your voice profile does the work, so there are no separate rules per platform or
 
 ## Install
 
-Pick one.
+Click the app you use to see its install steps.
 
-### Claude Code plugin marketplace
+<details open>
+<summary><b>Claude Code</b></summary>
+
+<br>
+
+**Plugin marketplace**
 
 ```
 /plugin marketplace add kb019/mywords
@@ -141,7 +146,7 @@ Pick one.
 
 When installed as a plugin, Claude Code may show the command with the plugin name in front. Type `/` to see the exact name.
 
-### npx skills
+**npx skills**
 
 ```bash
 npx skills add kb019/mywords -a claude-code
@@ -149,46 +154,77 @@ npx skills add kb019/mywords -a claude-code
 
 Add `-g` to install it for all your projects instead of the current one.
 
-### Codex
+**Manual**
 
-```bash
-npx skills add kb019/mywords -a codex
-```
+The skill itself is the `skills/mywords` folder in this repo. Clone the repo anywhere, then link that folder into your skills folder, so `git pull` updates the skill in place.
 
-Or install it as a Codex plugin:
-
-```bash
-codex plugin marketplace add kb019/mywords
-codex plugin add mywords@mywords
-```
-
-Add `-g` to install it for all your projects. Codex finds skills in `.agents/skills` in your project and in `~/.agents/skills`, so you can also install it by hand: clone the repo, then link or copy its `skills/mywords` folder to `~/.agents/skills/mywords`, as in the manual steps below. Start a new Codex session, then type `$mywords` or pick it from `/skills`.
-
-In Codex, your voices are saved in `~/.codex/mywords/`. Codex's default sandbox only lets it write inside your project, so when mywords saves a voice there, approve the prompt, or let it save the voice in the project's `.codex/mywords/` folder instead.
-
-Claude Code and Codex keep separate voices. A voice you set up in one is not visible in the other.
-
-### Manual
-
-The skill itself is the `skills/mywords` folder in this repo. Clone the repo anywhere, then link that folder into your skills folder. A link means `git pull` updates the skill in place.
-
-**macOS / Linux**
+macOS / Linux:
 
 ```bash
 git clone https://github.com/kb019/mywords ~/mywords
 ln -s ~/mywords/skills/mywords ~/.claude/skills/mywords
 ```
 
-**Windows (PowerShell)**
+Windows (PowerShell):
 
 ```powershell
 git clone https://github.com/kb019/mywords "$HOME\mywords"
 New-Item -ItemType Junction -Path "$HOME\.claude\skills\mywords" -Target "$HOME\mywords\skills\mywords"
 ```
 
-For Codex, link to `~/.agents/skills/mywords` instead. For a single project, link into that project's `.claude/skills/` (or `.agents/skills/`) folder. You can also copy the folder, but then `git pull` won't update it.
+For a single project, link into that project's `.claude/skills/` folder instead.
 
-Restart Claude Code or Codex after installing. **Requirements:** none for the core skill. Python 3.8 or newer is only needed for the optional AI-tell checker, and `bash` only for the optional helper scripts (Git Bash is enough on Windows).
+Restart Claude Code, then type `/mywords`. Your voices are saved in `~/.claude/mywords/`.
+
+</details>
+
+<details>
+<summary><b>Codex</b></summary>
+
+<br>
+
+**Plugin**
+
+```bash
+codex plugin marketplace add kb019/mywords
+codex plugin add mywords@mywords
+```
+
+**npx skills**
+
+```bash
+npx skills add kb019/mywords -a codex
+```
+
+Add `-g` to install it for all your projects instead of the current one.
+
+**Manual**
+
+Codex finds skills in `.agents/skills` in your project and in `~/.agents/skills`. Clone the repo anywhere, then link its `skills/mywords` folder there.
+
+macOS / Linux:
+
+```bash
+git clone https://github.com/kb019/mywords ~/mywords
+ln -s ~/mywords/skills/mywords ~/.agents/skills/mywords
+```
+
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/kb019/mywords "$HOME\mywords"
+New-Item -ItemType Junction -Path "$HOME\.agents\skills\mywords" -Target "$HOME\mywords\skills\mywords"
+```
+
+Start a new Codex session, then type `$mywords` or pick it from `/skills`.
+
+Your voices are saved in `~/.codex/mywords/`. Codex's default sandbox only lets it write inside your project, so when mywords saves a voice there, approve the prompt, or let it save the voice in the project's `.codex/mywords/` folder instead.
+
+</details>
+
+Claude Code and Codex keep separate voices. A voice you set up in one is not visible in the other. You can also copy the skill folder instead of linking it, but then `git pull` won't update it.
+
+**Requirements:** none for the core skill. Python 3.8 or newer is only needed for the optional AI-tell checker, and `bash` only for the optional helper scripts (Git Bash is enough on Windows).
 
 ## Usage
 
