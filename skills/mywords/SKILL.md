@@ -1,6 +1,6 @@
 ---
 name: mywords
-description: Rewrites AI-sounding text in the user's own voice, including how they really write English. Use when the user asks to humanize text, "make this sound like me", or rewrite any draft in their voice. Also runs the first-time setup interview that builds their voice profile, so Claude can write like them.
+description: Rewrites AI-sounding text in the user's own voice, including how they really write English. Use when the user asks to humanize text, "make this sound like me", or rewrite any draft in their voice. Also runs the first-time setup interview that builds their voice profile, so the agent can write like them.
 ---
 
 # MyWords
