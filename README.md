@@ -12,7 +12,7 @@ Any topic. Any kind of text. Including how you really write English.
 ![Python](https://img.shields.io/badge/python-3.8%2B-3776AB.svg)
 ![Setup](https://img.shields.io/badge/setup-~10%20min-green.svg)
 
-[Why](#why) · [Before and after](#before-and-after) · [Uses](#uses) · [How it works](#how-it-works) · [Install](#install) · [Usage](#usage) · [AI-tell checker](#ai-tell-checker) · [Structure](#structure)
+[Why](#why) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Install](#install) · [Usage](#usage) · [AI-tell checker](#ai-tell-checker) · [Structure](#structure)
 
 </div>
 
@@ -155,28 +155,6 @@ mywords learns how you really write, keeps what makes you *you*, and removes onl
 
 </details>
 
-## Uses
-
-Anywhere you would otherwise paste an AI draft and then spend time making it sound like you.
-
-| Use | Example |
-|---|---|
-| Emails and replies | `/mywords rewrite this email in my voice: <text>` |
-| Messages and chats | `/mywords make this message sound like me: <text>` |
-| Posts, captions and comments | `/mywords rewrite this post in my voice: <text>` |
-| Scripts and longer drafts | `/mywords rewrite this script in my voice: <text>` |
-| Cover letters, bios and profiles | `/mywords rewrite my bio in my voice: <text>` |
-| Reviews, notes and essays | `/mywords make this sound like me: <text>` |
-| Options to pick from | `/mywords give me 5 versions that sound like me: <text>` |
-
-It also helps if:
-
-- **English is not your first language.** Keep the patterns that make you sound like you, and fix only the ones you call mistakes.
-- **You use AI for first drafts.** Get your own voice back without rewriting every line by hand.
-- **You want one consistent voice** across everything you write, whatever it is for.
-
-Some schools, employers and websites have rules about AI-written text. Following them is up to you.
-
 ## How it works
 
 1. **Interview** (first run, about 10 minutes). mywords asks small batches of 2 or 3 questions: your first language, how you describe your voice, 3 to 5 real things you wrote without AI, one live paragraph with no editing, and how you start and end things, the phrases you repeat and your word habits.
@@ -287,33 +265,48 @@ Claude Code and Codex keep separate voices. A voice you set up in one is not vis
 
 ## Usage
 
-First run, in Claude Code (in Codex, type `$mywords` instead of `/mywords`):
+### 1. Set up your voice (once)
+
+In Claude Code (in Codex, type `$mywords` instead of `/mywords`):
 
 ```
 /mywords set up my voice
 ```
 
-After that:
+mywords interviews you for about 10 minutes and saves your voice profile. You only do this once.
 
-```
-/mywords rewrite this in my voice: <paste text>
-/mywords make this sound like me, it's for my manager: <paste text>
-/mywords give me 5 options that sound like me: <paste text>
-/mywords edit my voice: <your edited version of a rewrite>
-/mywords delete my voice
-```
+### 2. Use it on any text
 
-You can also say "make this sound like me" and paste the text.
+Use it anywhere you would otherwise paste an AI draft and spend time making it sound like you. Paste the text after the command, for example `/mywords rewrite this in my voice: <text>`, or just say "make this sound like me" and paste it.
+
+Good places to use it:
+
+- Emails and replies
+- Slack, WhatsApp and other chats
+- Social posts, captions and comments
+- Scripts and longer drafts
+- Cover letters, bios and profiles
+- Reviews, notes and essays
+- A message for a specific person, such as your manager
+- When you want several versions to pick from
+
+It also helps if:
+
+- **English is not your first language.** Keep the patterns that make you sound like you, and fix only the ones you call mistakes.
+- **You use AI for first drafts.** Get your own voice back without rewriting every line by hand.
+- **You want one consistent voice** across everything you write, whatever it is for.
+
+Some schools, employers and websites have rules about AI-written text. Following them is up to you.
+
+### 3. Manage your voice
 
 | Command | What it does |
 |---|---|
-| `/mywords set up my voice` | Runs the interview and saves your profile |
-| `/mywords rewrite this in my voice: <text>` | Rewrites any text like you |
 | `/mywords edit my voice: <your edited version>` | After a rewrite, paste your own edit. mywords offers to save the change to your profile |
-| `/mywords delete my voice` | Shows the profile file, asks you to confirm and offers a backup |
 | `/mywords set up a voice called email` | Adds another voice, such as one for emails, LinkedIn or tweets |
 | `/mywords rewrite this in my email voice: <text>` | Rewrites using that voice |
 | `/mywords list my voices` | Shows every voice you have and what each one is for |
+| `/mywords delete my voice` | Shows the profile file, asks you to confirm and offers a backup |
 | `/mywords delete my email voice` | Deletes just that voice, after you confirm |
 
 ## AI-tell checker
