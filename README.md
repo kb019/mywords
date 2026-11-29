@@ -11,6 +11,7 @@ Any topic. Any kind of text. Including how you really write English.
 ![Claude Code and Codex skill](https://img.shields.io/badge/Claude%20Code%20%2B%20Codex-skill-orange.svg)
 ![Python](https://img.shields.io/badge/python-3.8%2B-3776AB.svg)
 ![Setup](https://img.shields.io/badge/setup-~10%20min-green.svg)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 
 [Why](#why) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Install](#install) · [Usage](#usage) · [AI-tell checker](#ai-tell-checker) · [Structure](#structure)
 
