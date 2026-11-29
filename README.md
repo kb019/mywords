@@ -280,7 +280,18 @@ mywords interviews you for about 10 minutes and saves your voice profile. You on
 
 Use it anywhere you would otherwise paste an AI draft and spend time making it sound like you. Paste the text after the command, for example `/mywords rewrite this in my voice: <text>`, or just say "make this sound like me" and paste it.
 
-Good places to use it:
+### 3. Manage your voice
+
+| Command | What it does |
+|---|---|
+| `/mywords edit my voice: <your edited version>` | After a rewrite, paste your own edit. mywords offers to save the change to your profile |
+| `/mywords set up a voice called email` | Adds another voice, such as one for emails, LinkedIn or tweets |
+| `/mywords rewrite this in my email voice: <text>` | Rewrites using that voice |
+| `/mywords list my voices` | Shows every voice you have and what each one is for |
+| `/mywords delete my voice` | Shows the profile file, asks you to confirm and offers a backup |
+| `/mywords delete my email voice` | Deletes just that voice, after you confirm |
+
+### Where to use it
 
 - Emails and replies
 - Slack, WhatsApp and other chats
@@ -298,17 +309,6 @@ It also helps if:
 - **You want one consistent voice** across everything you write, whatever it is for.
 
 Some schools, employers and websites have rules about AI-written text. Following them is up to you.
-
-### 3. Manage your voice
-
-| Command | What it does |
-|---|---|
-| `/mywords edit my voice: <your edited version>` | After a rewrite, paste your own edit. mywords offers to save the change to your profile |
-| `/mywords set up a voice called email` | Adds another voice, such as one for emails, LinkedIn or tweets |
-| `/mywords rewrite this in my email voice: <text>` | Rewrites using that voice |
-| `/mywords list my voices` | Shows every voice you have and what each one is for |
-| `/mywords delete my voice` | Shows the profile file, asks you to confirm and offers a backup |
-| `/mywords delete my email voice` | Deletes just that voice, after you confirm |
 
 ## AI-tell checker
 
