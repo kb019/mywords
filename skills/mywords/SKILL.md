@@ -7,4 +7,4 @@ description: Rewrites AI-sounding text in the user's own voice, including how th
 
 @AGENTS.md
 
-The full instructions are in `AGENTS.md`, in this skill's base directory (the folder this file is in). If its contents are not shown above, read that file now before doing anything else, and follow it exactly. It covers the four modes: Setup, Rewrite, Learn and Reset. Every other file it names, such as `interview/`, `profiles/`, `ai-tells/` and `scripts/`, is in the same folder.
+The full instructions are in `AGENTS.md`, in this skill's base directory (the folder this file is in). If its contents are not shown above, read that file now before doing anything else, and follow it exactly. It covers the five modes: Setup, Rewrite, Learn, List and Reset. Every other file it names, such as `interview/`, `profiles/`, `ai-tells/` and `scripts/`, is in the same folder.
