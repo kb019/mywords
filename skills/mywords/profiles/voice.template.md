@@ -4,6 +4,8 @@
 
 ## Basics
 
+<!-- "Use for" can be a kind of writing (work emails) or a project (my newsletter). -->
+
 - Voice name:
 - Use for:
 - Name:

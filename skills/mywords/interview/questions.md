@@ -6,8 +6,10 @@ Ask in small batches of 2 or 3 questions. Wait for the answers before moving on.
 
 ## Batch 0: which voice
 
-1. What is this voice for? For example: everything, emails, LinkedIn posts, tweets, or messages to friends.
+1. What is this voice for? For example: everything, emails, LinkedIn posts, tweets, messages to friends, work, or a project such as a newsletter or docs.
 2. What should I call it? Use one short word. For the user's first voice, suggest `default`, which makes it their main voice. They can choose another name.
+
+If the voice is for a project, also ask who reads it, and accept existing parts of the project as samples in Batch 2.
 
 If the user already has another voice, offer to reuse their name, first language, and keep and fix patterns from it, and skip those questions. Still ask for new samples of this kind of writing.
 

@@ -12,7 +12,7 @@ The setup interview is generic. It learns how the person writes, not where they 
 
 ## Voices
 
-A user can have more than one voice profile, for example one for emails and one for LinkedIn. Each voice is its own file in the same folder:
+A user can have more than one voice profile, for example one for emails and one for LinkedIn. A voice can also belong to a project instead of a person, such as a newsletter or a team's docs, so every part sounds like the same writer. Each voice is its own file in the same folder:
 
 - `voice.md` is the main voice, called `default`.
 - `voice.<name>.md` is a named voice, such as `voice.email.md` or `voice.linkedin.md`.
@@ -45,6 +45,7 @@ When you run one of the helper scripts, always pass `--agent claude` or `--agent
 |------------------------------------------------------------------------------------------------|---------|
 | `set up`, `set up a voice called <name>`, `add a voice for <name>`, or no profile exists yet   | Setup   |
 | Gives text and asks to humanize or rewrite it, optionally naming a voice (`in my email voice`) | Rewrite |
+| `check this against my voice`, `check these files for voice drift`, or asks if text sounds like them | Check   |
 | Pastes their own edit of a rewrite you gave them, or says `edit my voice: <text>`              | Learn   |
 | `list my voices`                                                                               | List    |
 | `delete my voice`, `delete my <name> voice`, `reset my profile`, or `start over`               | Reset   |
@@ -66,7 +67,7 @@ Always start here. Use your own file tools (read or glob), not a script.
 
 1. Read `interview/questions.md`. Start with Batch 0: what this voice is for and what to call it. For the user's first voice, suggest the name `default`, which makes it their main voice (`voice.md`). They can choose another name. If a voice with that name already exists, ask whether to replace it or choose another name. Then ask the other batches, 2 or 3 questions at a time, and wait for the answers before the next batch.
    - If the user already has another voice, offer to copy the answers that rarely change between voices (their name, first language, and keep and fix patterns), and only ask what is different. Always collect new samples of the kind of writing this voice is for.
-2. Collect 3 to 5 real writing samples the user wrote without AI, from different situations if possible, so you can see how they really write.
+2. Collect 3 to 5 real writing samples the user wrote without AI, from different situations if possible, so you can see how they really write. For a project voice, the samples can be existing parts of that project that the user is happy with.
 3. Ask for one paragraph written live, with no editing, using the prompt in `interview/questions.md`.
 4. Collect how they start and end what they write, phrases they repeat, favorite words, words they never use, emoji, slang and caps habits, and whether their voice changes with who they write to.
 5. Run keep-or-fix from `interview/keep-or-fix.md`. Show the 5 most noticeable patterns found in the samples, one at a time, and ask for each one: keep (part of my voice) or fix (a mistake)? Then say how many more you found and offer to go through them in batches. Never assume a non-native pattern is a mistake.
@@ -93,6 +94,22 @@ Always start here. Use your own file tools (read or glob), not a script.
    It lists remaining AI tells and skips every word in the profile's "Words they use". If Python is not available, skip this step. The rewrite does not depend on it.
 5. Reply with the rewrite first, then at most 3 short notes. Notes are for things the user needs to decide, such as a sentence you could not rewrite without changing a fact. If the user has more than one voice, one note says which voice you used.
 
+## Check
+
+Check finds where text drifts from a voice, without rewriting it. It helps keep a long piece, such as an essay, a paper or a series of posts, in one voice, and it works the same on text the user wrote by hand.
+
+1. Choose the voice as in Step 0.
+2. Read the text, or every file the user names. In files, check only the prose. Skip code, data, frontmatter and link targets.
+3. Compare each file or section with the profile and with the other files. Look for:
+   - Tone that is more formal or more casual than the profile, or than its "Voice by context" note for this reader.
+   - Words from "Words they never use", and AI tells from `ai-tells/words.md` and `ai-tells/patterns.md`.
+   - Fix patterns that appear, and openers, sign-offs or rhythm that do not match the profile.
+   - Differences between files: "we" on one page and "I" on another, a name or term spelled two ways, a different level of detail or formality.
+4. Report, grouped by file, the most drift first. Give one short line per finding: where it is, a short quote and what drifts. End each file with one word: `consistent`, `some drift` or `off-voice`.
+5. Change nothing. Offer to rewrite the parts you flagged. If the user agrees, follow Rewrite for those parts only, and keep everything else in the file as it is.
+
+Keep patterns are part of the voice, so never report them as drift. A pattern in neither the keep list nor the fix list is not drift either.
+
 ## Hard rules
 
 - Facts are frozen. If a rewrite would change a number, a claim, a link or a requirement, keep the original and add a note.
@@ -100,6 +117,7 @@ Always start here. Use your own file tools (read or glob), not a script.
 - A pattern in neither the keep list nor the fix list stays exactly as the user would write it. Do not correct it and do not add it.
 - Do not add jokes, hooks, catchphrases or stories the user did not give you.
 - No lecture and no long explanation. The rewrite is the answer.
+- Check never edits anything. It reports, then asks.
 - If the profile and the text clash on something small, the profile wins. If it is a fact, the text wins.
 
 ## Adapt to the text
@@ -159,7 +177,9 @@ mywords/
 │   └── keep-or-fix.md          how to find and ask about English patterns
 ├── profiles/
 │   ├── voice.template.md       blank profile to fill during setup
-│   └── examples/voice.example.md   a filled-in fictional person
+│   └── examples/               one fictional person with two voices:
+│       ├── voice.example.md        casual voice
+│       └── voice.essay.example.md  essay voice
 ├── ai-tells/
 │   ├── words.md                words and phrases that read as AI
 │   └── patterns.md             sentence-level AI patterns
