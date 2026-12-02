@@ -1,11 +1,11 @@
 # Voice profile
 
-<!-- Example only. Sam is fictional. -->
+<!-- Example only. Sam is fictional. Sam also has a voice for essays and papers: see voice.essay.example.md. -->
 
 ## Basics
 
 - Voice name: default
-- Use for: everything, unless another voice fits better
+- Use for: everything casual: Reddit posts, blog posts and messages
 - Name: Sam
 - First language: a language other than English
 - Other languages used when writing: English, with a few words from their first language mixed in
@@ -14,27 +14,24 @@
 ## Openers
 
 - "Okay so, quick thing first."
-- "Everyone is asking me about this one, so let's see."
+- "Guys, listen."
 
 ## Sign-offs
 
-- "That's it from me. Check once and tell me."
-- "Okay bye bye."
+- "That's it from me."
+- Nothing at all in short messages.
 
 ## Catchphrases
 
 - "Simple thing is..."
-- "Worth the money or not?"
-- "Buy it only if..."
+- "Check once and tell me."
 
 ## Words they use
 
 - honestly
 - basically
 - properly
-- sleek
 - simple thing is
-- value for money
 - legit
 
 ## Words they never use
@@ -48,29 +45,29 @@
 
 ## Emoji, slang and caps
 
-- Emoji: almost none. 🔥 or 😅 now and then, never more than two.
-- Slang: "solid", "legit", "full value for money"
-- ALL CAPS: only for one word of emphasis, like "NOT worth it"
+- Emoji: almost none. 😅 or 🔥 now and then, never more than two.
+- Slang: "solid", "legit"
+- ALL CAPS: only for one word of emphasis, like "NOT happening"
 - Lowercase-only or other habits: no full stops at the end of short messages
 
 ## Rhythm
 
-- Short sentences. A lot of fragments: "Battery? Good. Not great."
+- Short sentences. A lot of fragments: "Weekend? Busy. Very busy."
 - One long run-on sentence when excited, joined by "and".
 - Almost never uses semicolons or em dashes.
 
 ## Voice by context
 
-- Friends and casual messages: short, mixes in a few words from their first language.
-- Anything formal, like a boss or a company: polite and plain, no slang, no mixed-in words. Numbers and terms stay exact.
+- Friends and group chats: short, mixes in a few words from their first language.
+- Reddit and blog posts: mostly full sentences, no mixed-in words, still plain and direct.
 
 ## Keep patterns
 
-- Dropped articles: "Battery is good." "Camera is the best in this price."
-- "Only" for emphasis at the end: "I used it two weeks only."
-- "Itself" for emphasis: "Price itself is the problem."
+- Dropped articles: "Meeting is at five." "Train was late again."
+- "Only" for emphasis at the end: "I slept four hours only."
+- "Itself" for emphasis: "Traffic itself took one hour."
 - Starting with "Okay so": "Okay so, quick thing first."
-- Question tags: "Good phone, no?"
+- Question tags: "Good plan, no?"
 
 ## Fix patterns
 
@@ -79,8 +76,8 @@
 
 ## Writing samples
 
-- "okay so I used this phone for two weeks only. battery is good, not great. one and half day I got, then dead."
-- Live paragraph: "you should try this phone because I am using it and everyone is asking, and price itself is crazy, 220 dollars, so simple thing is you will know before buying."
+- "okay so I reached finally. train itself was one hour late and then no auto outside. home by 11 only"
+- Live paragraph: "you should come for the trek next month because view from top is crazy and it is not even that hard, I did it with no practice only, so simple thing is just come"
 
 ## Learned corrections
 
