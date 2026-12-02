@@ -1,7 +1,7 @@
 {
   "name": "mywords",
   "version": "1.0.0",
-  "description": "Learns how you really write, then makes the agent write like you instead of like a generic human.",
+  "description": "Learns how you really write, then keeps everything you write with AI in one consistent voice: yours.",
   "author": {
     "name": "Bhargav Kodali",
     "url": "https://github.com/kb019"
@@ -13,8 +13,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "mywords",
-    "shortDescription": "Rewrites AI drafts so they sound like you.",
-    "longDescription": "mywords learns how you really write through a short interview, keeps the English habits you say are yours, and rewrites AI drafts in your voice. You can keep several voices, such as one for email and one for LinkedIn.",
+    "shortDescription": "Keeps your AI drafts in one consistent voice, yours.",
+    "longDescription": "mywords learns how you really write through a short interview, keeps the English habits you say are yours, rewrites AI drafts in your voice and checks your drafts for voice drift. You can keep several voices, such as one for essays and one for everything else.",
     "developerName": "Bhargav Kodali",
     "category": "Writing",
     "capabilities": [],
@@ -22,6 +22,7 @@
     "defaultPrompt": [
       "Set up my voice.",
       "Rewrite this in my voice.",
+      "Check these files for voice drift.",
       "List my voices."
     ]
   }

@@ -4,13 +4,13 @@
     "name": "Bhargav Kodali"
   },
   "metadata": {
-    "description": "Claude skills that make Claude write in your own voice."
+    "description": "A skill that keeps everything you write with AI in your own voice."
   },
   "plugins": [
     {
       "name": "mywords",
       "source": "./",
-      "description": "Learns how you really write, then makes Claude write like you instead of like a generic human."
+      "description": "Learns how you really write, then keeps everything you write with AI in one consistent voice: yours."
     }
   ]
 }

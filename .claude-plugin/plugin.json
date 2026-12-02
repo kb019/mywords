@@ -1,6 +1,6 @@
 {
   "name": "mywords",
-  "description": "Learns how you really write, then makes Claude write like you instead of like a generic human.",
+  "description": "Learns how you really write, then keeps everything you write with AI in one consistent voice: yours.",
   "version": "1.0.0",
   "author": {
     "name": "Bhargav Kodali"

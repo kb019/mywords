@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="mywords: every repo humanizes the AI, this one makes it sound like you" width="100%">
+<img src="assets/banner.svg" alt="mywords: long drafts drift, mywords keeps them in one voice: yours" width="100%">
 
 <br>
 
-**A skill for Claude Code and Codex that learns how you really write, then writes like you.**<br>
-Any topic. Any kind of text. Including how you really write English.
+**A skill for Claude Code and Codex that keeps everything you write with AI in one consistent voice: yours.**<br>
+Every page, post and draft. Including how you really write English.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Claude Code and Codex skill](https://img.shields.io/badge/Claude%20Code%20%2B%20Codex-skill-orange.svg)
@@ -21,11 +21,15 @@ Any topic. Any kind of text. Including how you really write English.
 
 ## Why
 
-Most humanizer tools turn AI text into a smooth, generic "human". The people who know you can still tell it isn't you.
+AI makes a decent first draft easy. Keeping a long piece sounding like one writer is the hard part. Write an essay with AI's help and the opening sounds like you, the middle reads like a textbook, and the ending sounds like a speech. Each paragraph is fine alone, but read top to bottom, something is off. The longer the piece, the worse it gets.
+
+Most humanizer tools don't fix that. They turn AI text into a smooth, generic "human", a different one each time.
+
+You also don't write the same way everywhere. A paper doesn't sound like your Reddit posts, and both are still you. So mywords lets you keep more than one voice, such as one for essays and one for everything else.
 
 You say "only" where others say "just". You skip articles. You switch languages mid-sentence. Those aren't mistakes to sand off. They're why people recognize you in two seconds.
 
-mywords learns how you really write, keeps what makes you *you*, and removes only what makes text sound like AI.
+mywords learns how you really write once, saves it as a voice profile, and uses that same profile for every rewrite and every check. It keeps what makes you *you*, removes only what makes text sound like AI, and tells you where a draft drifts from your voice.
 
 |  | Generic humanizers | mywords |
 |---|---|---|
@@ -33,126 +37,93 @@ mywords learns how you really write, keeps what makes you *you*, and removes onl
 | Non-native English patterns | "Corrected" | **Kept, if you say so** |
 | Facts, links, numbers, terms | Sometimes reworded | **Never changed** |
 | Kinds of text | Tuned for one thing | **Any text, shaped by your profile** |
+| Same voice every time | Each run starts from scratch | **Saved profiles, plus a check for drift** |
+| Different voices for essays and casual posts | No | **Yes, as many as you need** |
 | Learns from your edits | No | **Yes** |
 
 ## Before and after
 
+All three examples come from one fictional person, Sam, who keeps two voices: one for essays and papers ([`voice.essay.example.md`](skills/mywords/profiles/examples/voice.essay.example.md)) and a casual one for Reddit, blogs and messages ([`voice.example.md`](skills/mywords/profiles/examples/voice.example.md)). Sam made different keep-or-fix choices in each. In the casual voice Sam keeps dropped articles and "Okay so". In essays Sam wants "the" and "a" back.
+
+<details open>
+<summary><b>A long essay where some parts came from AI</b> (essay voice)</summary>
+
+<br>
+
+Sam wrote the first paragraph of an essay and let AI draft the rest. Each paragraph is fine alone, but read top to bottom, it stops sounding like one writer. Sam asks for a check:
+
+```
+/mywords check library-essay.md against my essay voice
+```
+
+**Draft**
+
+> I think public libraries matter more now than ten years ago. People think of them as places for books, but most of my visits are for the wifi, a quiet desk and the printer. The building itself is the service.
+>
+> Furthermore, libraries serve as vital community hubs, fostering a sense of belonging and providing invaluable resources to diverse populations. In today's fast-paced world, their role cannot be overstated.
+>
+> In conclusion, libraries are not just buildings; they are beacons of hope that empower individuals and transform communities.
+
+**Check**
+
+```
+library-essay.md: some drift
+  paragraph 2: "Furthermore", "In today's fast-paced world" and "cannot be overstated" are on your never-use list
+  paragraph 2: general claims with no example, unlike paragraph 1
+  paragraph 3: "In conclusion" instead of your usual "So", and "not just X; they are Y" reads as AI
+```
+
+Paragraph 1 isn't flagged. "The building itself" is one of Sam's keep patterns, so it counts as Sam's voice.
+
+**After** (Sam said yes, so only paragraphs 2 and 3 are rewritten)
+
+> Libraries are also a meeting point. People from very different backgrounds use the same rooms and the same resources, and many of them feel they belong there. That role is easy to miss.
+>
+> So a library is more than its building. It helps people do things they could not do alone, and it changes the neighbourhood around it.
+
+- **Claims stay put:** libraries as a meeting point, belonging, shared resources, helping people and changing the area around them.
+- **One writer again:** plain first-person sentences, one point per paragraph, and Sam's "So" ending.
+- **AI-tell check:** score 7 ("noticeable") before, score 0 ("reads natural") after.
+
+</details>
+
 <details>
-<summary><b>A casual message</b></summary>
+<summary><b>A paragraph from a paper</b> (essay voice)</summary>
 
 <br>
 
 **Before**
 
-> I recently purchased this sleek smartphone, and I must say that it delivers a seamless experience. Moreover, the camera is stunning and the battery life is robust. At a price of $220, it truly is a game-changer for budget-conscious buyers.
+> This study delves into the impact of sleep duration on exam performance among undergraduate students. Our findings underscore a pivotal relationship: students who slept fewer than six hours scored, on average, 12% lower. These results highlight the crucial importance of prioritizing rest.
 
 **After**
 
-> Okay so, I bought this phone recently and honestly, it is sleek, camera is very good and battery is solid. Price itself is $220 only. For budget buyers, full value for money, no?
+> This study looks at how sleep affects exam scores for undergraduate students. Students who slept fewer than six hours scored 12% lower on average. The result itself points to one thing: students need rest before exams.
 
-- **Facts stay put:** the phone, the $220, the camera, the battery and the budget buyers.
-- **AI tells are gone:** "seamless", "moreover", "stunning", "robust" and "game-changer".
-- **Voice kept:** "sleek" (a word the voice really uses), the dropped articles, "price itself", "only", "value for money" and the question tag "no?".
+- **Facts stay put:** undergraduate students, fewer than six hours, 12% lower and "on average".
+- **AI tells are gone:** "delves", "underscore", "pivotal", "crucial" and "prioritizing".
+- **Voice kept:** Sam's paper opener ("This study looks at...") and "itself" for emphasis.
 - **AI-tell check:** score 5 ("noticeable") before, score 0 ("reads natural") after.
 
 </details>
 
 <details>
-<summary><b>A work email</b></summary>
+<summary><b>A Reddit post asking for advice</b> (casual voice)</summary>
 
 <br>
 
 **Before**
 
-> I hope this email finds you well. I wanted to reach out to inform you that the project timeline has been extended by two weeks due to unforeseen circumstances. Furthermore, we would greatly appreciate your continued support during this transition.
+> Hello everyone! I'm currently navigating a challenging decision regarding my career trajectory. I've received two compelling offers: one from a renowned tech giant and another from an innovative early-stage startup. The tech giant offers stability, while the startup offers equity and the opportunity to wear many hats. I'd greatly appreciate any insights you might have. Thank you in advance!
 
 **After**
 
-> Hi, quick update. The project timeline is now two weeks longer, because of some problems we did not expect. Please keep supporting us during this time. Thanks.
+> Okay so, need some help deciding. I got two offers, one from big tech company and one from early-stage startup. Big tech is stable, startup gives equity and I will do many different things there. Which one would you pick and why? Thanks
 
-- **Facts stay put:** the timeline, the two extra weeks and the request for support.
-- **Tone follows the context:** this is for a work reader, so it is plain and polite, with no slang and no mixed-in words.
-- **AI tells are gone:** the stock opener, "furthermore", "unforeseen circumstances" and "continued support during this transition".
-- **AI-tell check:** score 3 ("light") before, score 0 ("reads natural") after.
-
-</details>
-
-<details>
-<summary><b>A LinkedIn post</b></summary>
-
-<br>
-
-**Before**
-
-> I'm thrilled to announce that I have successfully completed my certification in data analytics! This journey has been transformative, and I'm incredibly grateful to my mentors for their unwavering support. Here's what I learned: consistency is key, curiosity drives growth, and community matters. Agree? #growth #learning
-
-**After**
-
-> I completed my data analytics certification. Thank you to my mentors for all the support, it helped a lot. What I learned: be consistent, stay curious, and community itself matters a lot. #growth #learning
-
-- **Facts stay put:** the certification, the mentors, the three lessons and the hashtags.
-- **AI tells are gone:** "thrilled to announce", "transformative", "incredibly grateful", "unwavering", "here's what I learned" and the "Agree?" closer.
-- **Voice kept:** "itself" for emphasis, and plain wording for a work audience.
-- **AI-tell check:** score 5 ("noticeable") before, score 0 ("reads natural") after.
-
-</details>
-
-<details>
-<summary><b>A tweet</b></summary>
-
-<br>
-
-**Before**
-
-> Unlock your potential! In today's fast-paced world, consistency is the game-changer that empowers you to thrive. Small steps lead to big results. 🚀 #growth
-
-**After**
-
-> Consistency is what helps you grow. Small steps, big results, no? #growth
-
-- **Facts stay put:** consistency, small steps leading to big results, and the hashtag.
-- **AI tells are gone:** "unlock your potential", "in today's fast-paced world", "game-changer" and "empowers".
-- **Voice kept:** short and direct, the question tag "no?", and almost no emoji.
-- **AI-tell check:** score 4 ("noticeable") before, score 0 ("reads natural") after.
-
-</details>
-
-<details>
-<summary><b>A WhatsApp message</b></summary>
-
-<br>
-
-**Before**
-
-> Hey! I hope you're doing well. I just wanted to let you know that I won't be able to make it to dinner tonight due to an unexpected work commitment that came up at the last minute. I truly apologize for any inconvenience this may cause, especially since we've been planning this for a while. I was really looking forward to catching up and hearing all about your trip to the mountains. Let's definitely reschedule for sometime next week, maybe Thursday or Friday? Let me know what works best for you, and I'll make sure to keep that evening free. Thanks so much for understanding!
-
-**After**
-
-> Okay so, bad news 😅 can't come for dinner tonight, work came up last minute. Sorry, I know we planned this for long time and honestly I was waiting to hear about your mountains trip itself. Next week for sure. Thursday or Friday? Tell me which day works, I'll keep that evening free. Thanks for understanding
-
-- **Facts stay put:** missing dinner tonight, the last-minute work reason, the long-planned plan, wanting to hear about the trip, next Thursday or Friday, keeping that evening free, and the thanks.
-- **AI tells are gone:** "I hope you're doing well", "I just wanted to let you know", "I truly apologize for any inconvenience", "definitely" and "Thanks so much for understanding!".
-- **Voice kept:** "Okay so", one 😅, the dropped article in "for long time", "trip itself", a short fragment ("Next week for sure."), and no full stop at the end.
-
-</details>
-
-<details>
-<summary><b>A Reddit comment</b></summary>
-
-<br>
-
-**Before**
-
-> Great question! When it comes to choosing a budget phone, there are several crucial factors to consider. Firstly, battery life plays a pivotal role in your overall experience, so look for at least 5,000 mAh. Additionally, camera quality and display are essential, and a 120Hz screen makes a noticeable difference in everyday use. It's worth noting that software updates matter more than most people think. Ultimately, I would recommend the Pixel 7a, as it offers a seamless experience, a great camera and long software support at a reasonable price. If your budget is tighter, the Galaxy A35 is a solid alternative. Hope this helps!
-
-**After**
-
-> Okay so, for budget phone I check battery first, honestly that matters most. Look for 5,000 mAh at least. Then camera and screen, and 120Hz screen is legit big difference in daily use. Software updates also matter more than people think. Simple thing is, Pixel 7a. Smooth to use, camera is very good, updates come for long time, and price itself is not crazy, value for money, no? If budget is tighter, Galaxy A35 is solid option.
-
-- **Facts stay put:** battery first and at least 5,000 mAh, camera and screen, the 120Hz screen, software updates, the Pixel 7a recommendation and why, and the Galaxy A35 for a tighter budget.
-- **AI tells are gone:** "Great question!", "when it comes to", "crucial", "pivotal", "additionally", "it's worth noting", "seamless" and "Hope this helps!".
-- **Voice kept:** "Okay so", dropped articles ("for budget phone", "120Hz screen is"), "honestly", "legit", "simple thing is", "price itself", "value for money" and the question tag "no?".
-- **AI-tell check:** score 6 ("noticeable") before, score 0 ("reads natural") after.
+- **Facts stay put:** two offers, big tech versus an early-stage startup, stability versus equity and a wide role, and asking for advice.
+- **Same person, different voice:** this is Sam too, but casual, not the essay voice.
+- **Voice kept:** "Okay so", the dropped articles in "big tech company" and "early-stage startup", the "and" run-on and no full stop at the end.
+- **AI-tell check:** score 2 ("light") before, score 0 ("reads natural") after.
 
 </details>
 
@@ -162,7 +133,8 @@ mywords learns how you really write, keeps what makes you *you*, and removes onl
 2. **Keep or fix.** mywords shows the 5 most noticeable English patterns it found in your writing, like dropped articles, "only" and "itself" for emphasis, tense mixing, code-switching and fillers. For each one you decide: part of my voice (keep) or a mistake (fix). If it found more, it tells you how many and goes through them in batches only if you want. It never assumes a non-native pattern is a mistake, and patterns you never answered stay exactly as you write them.
 3. **Profile.** Your answers are saved as a voice profile that every later run reads.
 4. **Rewrite.** Give it any text. You get the rewrite first, then at most 3 short notes.
-5. **Learn.** Edit a rewrite and paste it back. mywords offers to save the change to your profile and logs it.
+5. **Check.** Point it at a draft or a set of files. It lists where each one drifts from your voice and from the others, and changes nothing unless you ask.
+6. **Learn.** Edit a rewrite and paste it back. mywords offers to save the change to your profile and logs it.
 
 Your voice profile does the work, so there are no separate rules per platform or kind of text. mywords picks the tone from the text and your profile's "Voice by context" notes. Spoken text stays easy to say out loud, short text stays short, and money, dates, contracts and legal terms stay exact. If it can't tell who the text is for, it asks one short question.
 
@@ -285,21 +257,32 @@ Use it anywhere you would otherwise paste an AI draft and spend time making it s
 | Command | What it does |
 |---|---|
 | `/mywords edit my voice: <your edited version>` | After a rewrite, paste your own edit. mywords offers to save the change to your profile |
-| `/mywords set up a voice called email` | Adds another voice, such as one for emails, LinkedIn or tweets |
-| `/mywords rewrite this in my email voice: <text>` | Rewrites using that voice |
+| `/mywords set up a voice called essay` | Adds another voice, such as one for essays, Reddit posts or a blog |
+| `/mywords rewrite this in my essay voice: <text>` | Rewrites using that voice |
+| `/mywords check this against my voice: <text>` | Lists where the text drifts from your voice, without changing it |
+| `/mywords check essay.md against my essay voice` | Checks a file, or several files, against one voice and against each other |
 | `/mywords list my voices` | Shows every voice you have and what each one is for |
 | `/mywords delete my voice` | Shows the profile file, asks you to confirm and offers a backup |
-| `/mywords delete my email voice` | Deletes just that voice, after you confirm |
+| `/mywords delete my essay voice` | Deletes just that voice, after you confirm |
+
+### Check instead of rewrite
+
+If you wrote most of a draft yourself, or you want to keep a long essay or paper in one voice, ask for a check instead of a rewrite:
+
+```
+/mywords check essay.md against my essay voice
+```
+
+You get a short report per file, ending in `consistent`, `some drift` or `off-voice`. Nothing changes until you say so, and then mywords rewrites only the lines it flagged. See the [essay example](#before-and-after).
 
 ### Where to use it
 
-- Emails and replies
-- Slack, WhatsApp and other chats
-- Social posts, captions and comments
-- Scripts and longer drafts
-- Cover letters, bios and profiles
-- Reviews, notes and essays
-- A message for a specific person, such as your manager
+- Essays, papers and reports, especially when AI drafted some of the parts
+- Long Reddit posts, blog posts and newsletters
+- A series of posts that should sound like one writer
+- Scripts and other long drafts
+- Cover letters, bios and statements of purpose
+- Comments and replies
 - When you want several versions to pick from
 
 It also helps if:
@@ -307,6 +290,7 @@ It also helps if:
 - **English is not your first language.** Keep the patterns that make you sound like you, and fix only the ones you call mistakes.
 - **You use AI for first drafts.** Get your own voice back without rewriting every line by hand.
 - **You want one consistent voice** across everything you write, whatever it is for.
+
 
 Some schools, employers and websites have rules about AI-written text. Following them is up to you.
 
@@ -342,7 +326,7 @@ It checks words from [`ai-tells/words.md`](skills/mywords/ai-tells/words.md) and
 | `--json` | Machine-readable output |
 | `--fail-over N` | Exit with code 1 if the score is above N |
 | `--agent claude` or `--agent codex` | Whose voice folder to read your profile from. Inside Claude Code it defaults to `claude` |
-| `--voice NAME` | Use a named voice, such as `email` |
+| `--voice NAME` | Use a named voice, such as `essay` |
 
 ### Where the AI-tell lists come from
 
@@ -364,18 +348,18 @@ Claude Code and Codex each keep their own voices:
 | | Claude Code | Codex |
 |---|---|---|
 | Main voice, shared across all projects | `~/.claude/mywords/voice.md` | `~/.codex/mywords/voice.md` |
-| Extra named voices, such as `voice.email.md` | `~/.claude/mywords/voice.<name>.md` | `~/.codex/mywords/voice.<name>.md` |
+| Extra named voices, such as `voice.essay.md` | `~/.claude/mywords/voice.<name>.md` | `~/.codex/mywords/voice.<name>.md` |
 | Project-level voices, which override the shared ones | `.claude/mywords/` | `.codex/mywords/` |
 
 ### More than one voice
 
-You can keep a separate voice for each kind of writing, for example one for emails, one for LinkedIn and one for tweets. Set each one up with `/mywords set up a voice called <name>`. If you already have a voice, mywords can reuse the answers that rarely change, like your first language and keep-or-fix choices, and only ask for new samples.
+You can keep a separate voice for each kind of writing, for example one for essays and papers, one for Reddit and one for your blog. Set each one up with `/mywords set up a voice called <name>`. If you already have a voice, mywords can reuse the answers that rarely change, like your first language and keep-or-fix choices, and only ask for new samples.
 
-When you rewrite, name the voice (`in my email voice`). If you don't, mywords uses the voice whose "Use for" line fits the text and tells you which one, or asks if it's not clear.
+When you rewrite, name the voice (`in my essay voice`). If you don't, mywords uses the voice whose "Use for" line fits the text and tells you which one, or asks if it's not clear.
 
-The skill finds your profile by checking these folders itself, so no scripts are needed. If you want to check by hand, `bash skills/mywords/scripts/find_profile.sh` does the same lookup and prints the profile in use, or `NONE`. Pass `--agent claude` or `--agent codex` to choose whose folders to check, and `--name email` for a named voice.
+The skill finds your profile by checking these folders itself, so no scripts are needed. If you want to check by hand, `bash skills/mywords/scripts/find_profile.sh` does the same lookup and prints the profile in use, or `NONE`. Pass `--agent claude` or `--agent codex` to choose whose folders to check, and `--name essay` for a named voice.
 
-Start from [`profiles/voice.template.md`](skills/mywords/profiles/voice.template.md), or look at a filled-in [example](skills/mywords/profiles/examples/voice.example.md).
+Start from [`profiles/voice.template.md`](skills/mywords/profiles/voice.template.md), or look at the two filled-in examples for one person: an [essay voice](skills/mywords/profiles/examples/voice.essay.example.md) and a [casual voice](skills/mywords/profiles/examples/voice.example.md).
 
 ## Structure
 
@@ -386,7 +370,7 @@ mywords/
 │       ├── SKILL.md      skill entry point, points to AGENTS.md
 │       ├── AGENTS.md     the full workflow and folder map
 │       ├── interview/    setup questions and keep-or-fix guide
-│       ├── profiles/     voice template and a filled-in example
+│       ├── profiles/     voice template and two example voices
 │       ├── ai-tells/     AI words and patterns to remove
 │       └── scripts/      optional helpers: find_profile.sh, reset_profile.sh, ai_tell_check.py
 ├── tests/                sample drafts for the checker
